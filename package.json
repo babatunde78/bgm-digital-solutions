@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
-    "build": "node scripts/build.js && node scripts/budget-cashflow-one-time-publish.mjs",
+    "build": "node scripts/build.js",
     "check": "node scripts/check.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js"
   },

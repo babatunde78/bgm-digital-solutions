@@ -272,8 +272,8 @@
     "amounts": {
       "NGN": 1500000
     },
-    "status": "draft",
-    "delivery_ready": false,
+    "status": "published",
+    "delivery_ready": true,
     "blob_pathnames": [
       "budget-cashflow-planning/v1.0.0/budget-cashflow-planning-v1.0.0-customer.zip"
     ]
