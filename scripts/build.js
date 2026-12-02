@@ -30,6 +30,7 @@ const productMockups = [
   'aluminium-job-costing.jpg',
   'paint-job-ledger-mockup.png',
   'rent-clear-mockup.png',
+  'interactive-customer-sales-order-receivables-v1.jpg',
 ];
 for (const file of productMockups) fs.copyFileSync(path.resolve(__dirname, '../assets', file), path.join(output, 'assets', file));
 fs.copyFileSync(path.resolve(__dirname, '../assets/campus-documents-pdf-mockup-v0.1.1.png'), path.join(output, 'assets/campus-documents-pdf-mockup-v0.1.1.png'));

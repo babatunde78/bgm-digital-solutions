@@ -278,4 +278,29 @@
       "budget-cashflow-planning/v1.0.0/budget-cashflow-planning-v1.0.0-customer.zip"
     ]
   }
+,
+    {
+        "id":  "interactive-customer-sales-order-receivables",
+        "name":  "Interactive Customer, Sales Order and Receivables Management System in Excel",
+        "category":  "Business Software",
+        "short":  "Link customer records, quotes, orders, invoices, payments and follow-ups; review open balances from one macro-free Excel system.",
+        "description":  "A linked customer-to-cash workbook for small wholesalers, service providers, distributors, project businesses and sellers. Create the customer once, then reference its ID across contacts, quotes, orders, deliveries, invoices, payments and follow-ups. Use the dashboard and linked reports to review open work, receivables, ageing, collections and exceptions.\r\n\r\nThe download includes a clean macro-free workbook, a separate fictional demonstration with review exceptions, Excel/CSV import templates, a local CSV Power Query preview companion, quick-start instructions, KPI definitions, tests, screen previews and limitations. The workbook uses Excel Tables and formulas designed for desktop Microsoft Excel 2016 or later. Native Windows Excel acceptance is pending; Mac and Excel for the web are untested. The workbook is local and does not provide real-time multi-user CRM/database behavior, accounting integration or automatic inventory posting.\r\n\r\nOne-time download: NGN 20,000. Approximate US$14.45 uses the reported CBN NFEM closing rate of NGN 1,384 per US dollar on 2 December 2026. This is a dated display reference only; checkout charges in NGN and provider conversion may differ. Download after confirmed payment in the original browser. The existing BGM purchase/access support and published seven-day digital-product refund policy apply.",
+        "features":  [
+                         "Customer and contact master records linked by stable customer IDs",
+                         "Quote, order, order-line, delivery, invoice, payment and follow-up registers",
+                         "Dashboard for quote conversion, order pipeline, invoicing, collections and receivables",
+                         "Outstanding balance, ageing and due-action review with drill-down links",
+                         "Import staging and Excel/CSV templates with field mapping and review flags",
+                         "Macro-free offline Excel workbook, fictional demonstration and optional local Power Query CSV preview",
+                         "Quick-start guide, KPI definitions, checks, print/export guidance and known limitations"
+                     ],
+        "amounts":  {
+                        "NGN":  2000000
+                    },
+        "status":  "draft",
+        "delivery_ready":  false,
+        "blob_pathnames":  [
+                               "interactive-customer-sales-order-receivables/v1.0.0/interactive-customer-sales-order-receivables-v1.0.0-customer.zip"
+                           ]
+    }
 ]

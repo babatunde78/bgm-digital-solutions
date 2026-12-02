@@ -8,6 +8,7 @@ const port = Number(process.env.PORT || 3000);
 const cataloguePreview = process.argv.includes('--preview-catalogue');
 const images = new Set(['bgm-guides-mockup','business-prompts','ai-side-hustles','remote-jobs','scholarships','upwork','five-guide-bundle','collections-bank'].map(name => 'assets/' + name + '.jpg'));
 images.add('assets/campus-documents-pilot.png');
+images.add('assets/interactive-customer-sales-order-receivables-v1.jpg');
 const samples = new Set(['receipt', 'statement', 'voucher'].map(name => 'assets/campus-documents-samples/' + name + '.pdf'));
 for (const file of require('./public-pdf-samples')) samples.add(file);
 process.env.SITE_URL ||= `http://localhost:${port}`;
