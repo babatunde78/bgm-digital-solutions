@@ -3,6 +3,43 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('format filters combine with task, category and search while preserving catalogue order',()=>{
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example/?task=rent',runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=[
+    ['rent-workbook-new','Rent workbook','Track rent in Excel','Business Software'],
+    ['rent-app','Rent Windows app','Track rent and export PDF statements','Business Software'],
+    ['rent-workbook-old','Rent workbook classic','Track rent in an Excel workbook','Business Software'],
+    ['stock-workbook','Stock workbook','Track inventory in Excel','Business Software'],
+    ['rent-guide','Rent PDF guide','A PDF guide for landlords','Business Resources']
+  ].map(([id,name,short,category])=>({id,name,short,category,features:[],price:'NGN 10,000',status:'live'}));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const {document}=window;
+  const results=()=>[...document.querySelectorAll('#product-grid h3')].map(item=>item.textContent);
+  const filter=document.querySelector('#format');
+  const change=(element,value,event='change')=>{
+    element.value=value;
+    element.dispatchEvent(new window.Event(event));
+  };
+  change(filter,'excel');
+  assert.deepEqual(results(),['Rent workbook','Rent workbook classic']);
+  change(document.querySelector('#search'),'classic','input');
+  assert.deepEqual(results(),['Rent workbook classic']);
+  change(document.querySelector('#category'),'Business Resources');
+  assert.deepEqual(results(),[]);
+  document.querySelector('[data-task="stock"]').click();
+  assert.deepEqual(results(),['Stock workbook']);
+  assert.equal(filter.value,'excel');
+  document.querySelector('[data-task="rent"]').click();
+  change(filter,'windows');
+  assert.deepEqual(results(),['Rent Windows app']);
+  change(filter,'guides');
+  assert.deepEqual(results(),['Rent PDF guide']);
+  document.querySelector('#clear-filters').click();
+  assert.equal(filter.value,'all');
+  assert.equal(results().length,5);
+  dom.window.close();
+});
 test('related products show up to three published products sharing a task in catalogue order',()=>{
   const current='rental-income-arrears-ledger';
   const dom=new JSDOM(fs.readFileSync('product.html','utf8'),{url:'https://store.example/product.html?id='+current,runScripts:'outside-only'});

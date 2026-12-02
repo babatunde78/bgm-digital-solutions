@@ -1,7 +1,7 @@
 'use strict';
 const products = window.PRODUCTS || [];
 const $ = selector => document.querySelector(selector);
-const grid = $('#product-grid'), search = $('#search'), category = $('#category');
+const grid = $('#product-grid'), search = $('#search'), category = $('#category'), format = $('#format');
 const comparison = $('#compare-products'), comparisonTable = $('#comparison-table');
 const comparedIds = new Set();
 const comparisonLimit = 3;
@@ -208,10 +208,28 @@ function matchesTask(product, task) {
   return tasks[task].includes(product.id) || (product.status !== 'service' &&
     taskKeywords[task].test(`${product.name} ${product.short} ${product.category}`));
 }
+function matchesFormat(product, selectedFormat) {
+  if (selectedFormat === 'all') return true;
+  if (product.status === 'service') return false;
+  const label = presentations[product.id]?.format || '';
+  const summary = [label, product.name, product.short].join(' ');
+  const details = [summary, product.description, ...(product.features || [])].join(' ');
+  if (selectedFormat === 'windows') {
+    return /\b(?:windows (?:\w+ ){0,3}(?:apps?|software|installers?)|windows \d+(?:\/\d+)? x64|windows desktop tool)\b/i.test(details);
+  }
+  if (selectedFormat === 'excel') {
+    return /\b(?:workbooks?|excel)\b/i.test(label) ||
+      /\bexcel (?:\w+ ){0,2}(?:workbooks?|toolkits?|templates?|ledgers?|dashboards?)\b/i.test(details) ||
+      /\bexcel\b/i.test(summary) && !/\b(?:windows (?:app|software)|import|export)\b/i.test(summary);
+  }
+  return /\b(?:career|education) guides\b/i.test(product.category) ||
+    /\b(?:guide(?: collection| bundle)?|pdf (?:guide|ebook|resource|pack|worksheets?))\b/i.test(summary);
+}
 function render() {
   if (!grid) return;
   const query = search.value.toLowerCase().trim();
   const items = products.filter(p => (category.value === 'all' || p.category === category.value) &&
+    matchesFormat(p, format.value) &&
     (Object.hasOwn(tasks, audience) ? matchesTask(p, audience) :
       audience === 'all' || (audience === 'learning' ? ['Career Guides', 'Education Guides', 'Bundles'].includes(p.category) : ['Business Resources', 'Business Software', 'Bundles'].includes(p.category))) &&
     `${p.name} ${p.short} ${p.category}`.toLowerCase().includes(query));
@@ -562,6 +580,7 @@ form.addEventListener('submit', async event => {
   }
 });
 search?.addEventListener('input', render); category?.addEventListener('change', render);
+format?.addEventListener('change', render);
 const filterButtons = document.querySelectorAll('[data-filter], [data-task]');
 function selectAudience(next) {
   audience = next;
@@ -581,7 +600,10 @@ for (const element of document.querySelectorAll('[data-filter], [data-audience],
     selectAudience(element.dataset.task && audience === next ? 'all' : next);
   });
 }
-$('#clear-filters')?.addEventListener('click', () => selectAudience('all'));
+$('#clear-filters')?.addEventListener('click', () => {
+  format.value = 'all';
+  selectAudience('all');
+});
 const linkedTask = new URLSearchParams(location.search).get('task');
 if (grid && Object.hasOwn(tasks, linkedTask)) {
   selectAudience(linkedTask);
