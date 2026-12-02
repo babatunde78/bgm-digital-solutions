@@ -17,6 +17,7 @@ const productMockups = [
   'questionnaire-research-design-alignment-mockup.jpg',
   'questionnaire-scale-scoring-dashboard.jpg',
   'questionnaire-data-checking-mockup-v1.png',
+  'interactive-sales-business-performance-tracker-dashboard.png',
   'nigeria-small-employer-payroll-mockup-v1.png',
   'client-pack-assembler-mockup.png',
   'sales-settlement-reconciler-mockup.png',

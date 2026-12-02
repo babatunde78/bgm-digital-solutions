@@ -230,5 +230,26 @@
     "blob_pathnames": [
       "campus-bursary-documents/v0.1.1/campus-bursary-documents-setup-0.1.1.exe"
     ]
+  },
+  {
+    "id": "interactive-sales-business-performance-tracker",
+    "name": "Interactive Sales and Business Performance Tracker in Excel",
+    "category": "Business Software",
+    "short": "Record sales once, review margins and returns, compare targets, and investigate customers and products in a macro-free Excel workbook.",
+    "description": "For small businesses, retailers, distributors, service firms and owner-managers who need to understand what is selling, which customers return and where gross profit or targets need attention. Record each order once, link its sold items, review returns and investigate results through dashboard filters and supporting analyses.\n\nThe download includes a clean macro-free workbook, a separate fictional demonstration, CSV import template, optional local Power Query CSV query, quick-start guide and an actual workbook dashboard preview. The prepared input areas contain 500 rows each. The manual import path stages rows, provides mapping guidance and flags issues for review; it does not automatically map arbitrary export formats. Power Query reads a local CSV, but its native Excel workflow is untested.\n\nThe workbook targets desktop Excel 2016 or later, but native compatibility has not been tested in Windows Excel, Mac Excel or Excel for the web. Confirm compatibility in your Excel installation before operational use. It works offline, does not synchronize concurrent users and does not report net income: gross profit is revenue less recorded line costs, while expenses are tracked separately. Review accounting treatment, tax and unusual adjustments with a qualified professional.\n\nOne-time download: ₦15,000. Approximate reference: US$10.87 at the reported CBN NAFEM selling rate of ₦1,380.55 per US dollar on 2 December 2026. Checkout charges in NGN; your bank or payment provider may use a different rate or fees. Download after confirmed payment in the original browser. BGM purchase/access support and the published seven-day digital-product refund policy apply.",
+    "features": [
+      "Macro-free clean workbook and separate fictional demonstration",
+      "Sales transaction and sales-line registers with customers, products/services, salespeople, targets, costs, expenses and returns",
+      "Dashboard KPIs, monthly revenue trend, date and dimension filters, analysis views and management questions",
+      "Paste-based CSV import staging with column mapping guidance and validation flags",
+      "Optional local Power Query CSV refresh query, import template and customer quick-start guide",
+      "Offline workbook processing; no real-time multi-user synchronization"
+    ],
+    "amounts": { "NGN": 1500000 },
+    "status": "published",
+    "delivery_ready": true,
+    "blob_pathnames": [
+      "interactive-sales-business-performance-tracker/v1.0.0/interactive-sales-business-performance-tracker-v1.0.0-customer.zip"
+    ]
   }
 ]
