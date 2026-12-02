@@ -50,3 +50,8 @@
 .sample-statement :is(th,td):last-child{text-align:right;white-space:nowrap}
 .sample-statement tfoot{font-weight:700;background:var(--soft)}
 @media print{.sample-statement{max-width:none;padding:0}.sample-statement .sample-navigation{display:none}}
+.related-products{margin-top:2rem}
+.related-products ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;padding:0;list-style:none}
+.related-products li{padding:1rem;border:1px solid var(--line);background:var(--white)}
+.related-products h3{font-size:1.1rem;margin:0 0 .5rem}
+.related-products li p{margin:.5rem 0 0}

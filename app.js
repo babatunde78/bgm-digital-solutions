@@ -200,13 +200,15 @@ function renderComparison() {
   }
   comparisonTable.replaceChildren(head, body);
 }
+function matchesTask(product, task) {
+  return tasks[task].includes(product.id) || (product.status !== 'service' &&
+    taskKeywords[task].test(`${product.name} ${product.short} ${product.category}`));
+}
 function render() {
   if (!grid) return;
   const query = search.value.toLowerCase().trim();
-  const taskProducts = tasks[audience];
-  const taskPattern = taskKeywords[audience];
   const items = products.filter(p => (category.value === 'all' || p.category === category.value) &&
-    (taskProducts ? taskProducts.includes(p.id) || (p.status !== 'service' && taskPattern.test(`${p.name} ${p.short} ${p.category}`)) :
+    (Object.hasOwn(tasks, audience) ? matchesTask(p, audience) :
       audience === 'all' || (audience === 'learning' ? ['Career Guides', 'Education Guides', 'Bundles'].includes(p.category) : ['Business Resources', 'Business Software', 'Bundles'].includes(p.category))) &&
     `${p.name} ${p.short} ${p.category}`.toLowerCase().includes(query));
   grid.replaceChildren(...items.map(p => {
@@ -438,6 +440,27 @@ function renderDetail() {
     }
   }
   target.replaceChildren(intro, content);
+  if (product.status !== 'live') return;
+  const sharedTasks = Object.keys(tasks).filter(task => matchesTask(product, task));
+  if (!sharedTasks.length) return;
+  const related = products.filter(item => item.id !== product.id && item.status === 'live' &&
+    sharedTasks.some(task => matchesTask(item, task))).slice(0, 3);
+  if (!related.length) return;
+
+  const section = node('section', undefined, 'related-products'), heading = node('h2', 'Related products');
+  section.id = 'related-products';
+  heading.id = 'related-products-title';
+  section.setAttribute('aria-labelledby', heading.id);
+  const relatedList = node('ul');
+  for (const item of related) {
+    const entry = node('li'), title = node('h3'), link = node('a', item.name, 'text-link');
+    link.href = 'product.html?id=' + encodeURIComponent(item.id);
+    title.append(link);
+    entry.append(title, node('p', item.short), node('p', displayPrice(item), 'small'));
+    relatedList.append(entry);
+  }
+  section.append(heading, relatedList);
+  target.append(section);
 }
 function show(dialog) {
   lastFocus = document.activeElement;

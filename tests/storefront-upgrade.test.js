@@ -64,7 +64,7 @@ test('bundle savings use current published amounts and exclude the business tool
   const bundle = { ...product, id: 'five-guide-bundle', amounts: { NGN: 3500000 }, price: '₦35,000' };
   const dom = store('product.html', '?id=five-guide-bundle', [...guides, bundle, { ...product, id: 'bgm-collections-bank', amounts: { NGN: 5490000 } }]);
   assert.equal(dom.window.document.querySelector('.bundle-saving').textContent, 'Bought separately: ₦50,000. Bundle: ₦35,000. Save ₦15,000.');
-  assert.equal(dom.window.document.querySelectorAll('#product-detail a[href^="product.html?id="]').length, 5);
+  assert.equal(dom.window.document.querySelectorAll('.detail-content a[href^="product.html?id="]').length, 5);
   dom.window.close();
   const missingGuide = store('product.html', '?id=five-guide-bundle', [bundle, ...guides.slice(1)]);
   assert.equal(missingGuide.window.document.querySelector('.bundle-saving'), null);

@@ -3,6 +3,24 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('related products show up to three published products sharing a task in catalogue order',()=>{
+  const current='rental-income-arrears-ledger';
+  const dom=new JSDOM(fs.readFileSync('product.html','utf8'),{url:'https://store.example/product.html?id='+current,runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=[
+    ['new-rent-tool','Track rent and tenants','live'],
+    ['unrelated','Track inventory','live'],
+    ['rent-service','Rent advice','service'],
+    [current,'Monitor arrears','live'],
+    ['rental-payout-dashboard','Reconcile payouts','live'],
+    ['owner-statements','Prepare rental income reports','live'],
+    ['rent-clear','Track rent','live']
+  ].map(([id,short,status])=>({id,name:id,short,status,category:'Business Software',description:short,features:[],price:'NGN 10,000'}));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const links=[...window.document.querySelectorAll('#related-products a')];
+  assert.deepEqual(links.map(link=>new URL(link.href).searchParams.get('id')),['new-rent-tool','rental-payout-dashboard','owner-statements']);
+  dom.window.close();
+});
 test('a new product displays its public PDF sample only when the file exists',async()=>{
   for (const available of [true,false]) {
     const id='new-pdf-guide';
