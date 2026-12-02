@@ -34,9 +34,13 @@ async function main() {
   const options = process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN
     ? { storeId: process.env.BLOB_STORE_ID, oidcToken: process.env.VERCEL_OIDC_TOKEN }
     : process.env.BLOB_READ_WRITE_TOKEN ? { token: process.env.BLOB_READ_WRITE_TOKEN } : null;
-  if (!encodedKey || !options || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    throw new Error('Release environment is incomplete.');
-  }
+  const missing = [
+    ['BUDGET_CASHFLOW_PACKAGE_KEY', encodedKey],
+    ['BLOB_STORE_ID and VERCEL_OIDC_TOKEN or BLOB_READ_WRITE_TOKEN', options],
+    ['SUPABASE_URL', process.env.SUPABASE_URL],
+    ['SUPABASE_SERVICE_ROLE_KEY', process.env.SUPABASE_SERVICE_ROLE_KEY]
+  ].filter(([, value]) => !value).map(([name]) => name);
+  if (missing.length) throw new Error(`Release environment is incomplete: ${missing.join(', ')}.`);
 
   const encrypted = readFileSync(new URL('./.product-release/budget-cashflow-planning.zip.enc', import.meta.url));
   const key = Buffer.from(encodedKey, 'base64');
