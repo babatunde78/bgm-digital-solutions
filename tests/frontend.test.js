@@ -3,6 +3,45 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('task shortcuts preserve catalogue order and clear with the existing filters',()=>{
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
+  const {window}=dom;
+  const ids=['interactive-inventory-stock','nigeria-small-employer-payroll','drinks-stock-customer-book'];
+  window.PRODUCTS=ids.map(id=>({id,name:id,category:'Business Software',short:'Example',price:'NGN 10,000'}));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const titles=()=>Array.from(window.document.querySelectorAll('#product-grid h3'),item=>item.textContent);
+  const shortcut=window.document.querySelector('[data-task="stock"]');
+  shortcut.click();
+  assert.deepEqual(titles(),[ids[0],ids[2]]);
+  assert.equal(shortcut.getAttribute('aria-pressed'),'true');
+  window.document.querySelector('[data-filter="all"]').click();
+  assert.deepEqual(titles(),ids);
+  assert.equal(shortcut.getAttribute('aria-pressed'),'false');
+  dom.window.close();
+});
+test('purchase recovery links open the recovery section',()=>{
+  const page=new JSDOM(fs.readFileSync('payment-success.html','utf8'));
+  assert.equal(page.window.document.querySelector('#find-purchase h2').textContent,'Find my purchase');
+  page.window.close();
+  for(const file of ['index.html','support.html','product.html']){
+    const dom=new JSDOM(fs.readFileSync(file,'utf8'));
+    assert.ok(dom.window.document.querySelector('a[href="payment-success.html#find-purchase"]'));
+    dom.window.close();
+  }
+});
+test('payroll detail links to requirements and opens the fictional payslip preview',()=>{
+  const id='nigeria-small-employer-payroll';
+  const dom=new JSDOM(fs.readFileSync('product.html','utf8'),{url:'https://store.example/product.html?id='+id,runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=[{id,name:'Payroll',category:'Business Software',short:'Payroll workbook',description:'Payroll workbook',features:['Payslips'],price:'NGN 10,000',amounts:{NGN:1000000},status:'live'}];
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const {document}=window;
+  assert.ok(document.querySelector('.detail-summary a[href="#requirements"]'));
+  assert.match(document.querySelector('#requirements').textContent,/Excel 2016/);
+  assert.match(document.querySelector('.detail-visual a').href,/nigeria-small-employer-payroll-mockup-v1\.1\.webp$/);
+  assert.match(document.querySelector('.detail-visual img').alt,/Fictional payroll dashboard/);
+  dom.window.close();
+});
 test('catalogue strings cannot inject HTML or inline JavaScript and currencies follow the product',()=>{
   const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
   const {window}=dom;
