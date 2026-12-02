@@ -38,3 +38,15 @@
 .compare-choice{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.75rem}
 .compare-choice label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
 .compare-choice input{accent-color:var(--accent)}
+.product-samples{margin-block:1rem;padding:1rem;border:1px solid var(--line);background:var(--soft)}
+.product-samples h2{font:700 1rem system-ui;margin:0 0 .5rem}
+.product-samples p{margin:0}
+.product-samples ul{margin:.5rem 0 0;padding-left:1.2rem}
+.product-samples li+li{margin-top:.4rem}
+.sample-statement{max-width:48rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+.sample-statement h1{font-size:clamp(2rem,6vw,3rem)}
+.sample-statement table{width:100%;border-collapse:collapse;margin-block:1rem}
+.sample-statement :is(th,td){padding:.65rem .4rem;border-bottom:1px solid var(--line);text-align:left}
+.sample-statement :is(th,td):last-child{text-align:right;white-space:nowrap}
+.sample-statement tfoot{font-weight:700;background:var(--soft)}
+@media print{.sample-statement{max-width:none;padding:0}.sample-statement .sample-navigation{display:none}}

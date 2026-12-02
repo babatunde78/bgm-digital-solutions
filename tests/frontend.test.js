@@ -3,6 +3,22 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('product pages offer only the public samples for the selected product',()=>{
+  for (const [id, files] of [
+    ['campus-bursary-documents',['assets/campus-documents-samples/receipt.pdf','assets/campus-documents-samples/statement.pdf','assets/campus-documents-samples/voucher.pdf']],
+    ['rent-collection-owner-payout-manager',['rent-owner-statement-sample.html']],
+    ['nigeria-small-employer-payroll',[]]
+  ]) {
+    const dom=new JSDOM(fs.readFileSync('product.html','utf8'),{url:'https://store.example/product.html?id='+id,runScripts:'outside-only'});
+    const {window}=dom;
+    window.PRODUCTS=[{id,name:id,category:'Business Software',short:'Example',description:'Example',features:[],price:'NGN 10,000',status:'live'}];
+    window.eval(fs.readFileSync('app.js','utf8'));
+    const links=[...window.document.querySelectorAll('#product-samples a')];
+    assert.deepEqual(links.map(link=>link.getAttribute('href')),files);
+    for (const link of links.filter(link=>link.href.endsWith('.pdf'))) assert.ok(link.hasAttribute('download'));
+    dom.window.close();
+  }
+});
 test('comparison retains selections across filters and limits the table to three products',()=>{
   const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
   const {window}=dom;

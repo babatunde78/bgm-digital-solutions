@@ -63,6 +63,16 @@ const campusDashboardPreviews = {
   'campus-bursary-package-b': ['campus-package-b-dashboard.jpg', 'Budget and payment control'],
   'campus-bursary-full-excel': ['campus-full-excel-dashboard.jpg', 'Bursar’s overview and ledger control checks']
 };
+const productSamples = {
+  'campus-bursary-documents': [
+    ['Download sample receipt (PDF)', 'assets/campus-documents-samples/receipt.pdf'],
+    ['Download sample student statement (PDF)', 'assets/campus-documents-samples/statement.pdf'],
+    ['Download sample payment voucher (PDF)', 'assets/campus-documents-samples/voucher.pdf']
+  ],
+  'rent-collection-owner-payout-manager': [
+    ['View sample owner statement', 'rent-owner-statement-sample.html']
+  ]
+};
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -288,6 +298,20 @@ function renderDetail() {
     summary.append(links);
   }
   summary.append(node('div', displayPrice(product), 'detail-price'), purchaseAction(product, 'btn primary buy'));
+  if (Object.hasOwn(productSamples, product.id)) {
+    const samples = node('section', undefined, 'product-samples');
+    samples.id = 'product-samples';
+    const list = node('ul');
+    for (const [label, href] of productSamples[product.id]) {
+      const item = node('li'), link = node('a', label, 'text-link');
+      link.href = href;
+      if (href.endsWith('.pdf')) link.download = '';
+      item.append(link);
+      list.append(item);
+    }
+    samples.append(node('h2', 'Sample documents'), node('p', 'These examples use fictional data.'), list);
+    summary.append(samples);
+  }
   if ((product.usdReference || presentation?.usdReference) && !product.amounts?.USD) {
     const rateDate = product.usdRateDate || presentation?.usdRateDate;
     const rateSource = presentation?.usdRateSource;
