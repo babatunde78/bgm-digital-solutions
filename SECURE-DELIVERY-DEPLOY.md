@@ -68,6 +68,8 @@ For an optional public PDF preview, add the approved sample to `assets/product-s
 
 Upload ZIPs into the connected **private** store and use actual pathnames, not temporary URLs. Use immutable/versioned paths such as `guide/v1/buyer.zip`; never overwrite or delete an asset still referenced by orders. New checkout checks every asset exists, is nonempty and has a private storage URL. Bundles store all their paths and expose each authorized file separately.
 
+Run the read-only launch check with `node --env-file-if-exists=.env.local scripts/check-product-launch.js PRODUCT_ID`. Use operator credentials for the target Supabase and private Blob store and set `SITE_URL` to the matching storefront. It compares the approved release price, checks that private buyer files can be read and confirms the public listing can be purchased. It exits with status 1 if any check fails, including a missing public listing before publication. Run it again after publication to verify the launch.
+
 Only currencies in both product amounts and `PAYSTACK_CURRENCIES` appear at checkout. Do not enable USD until the account is approved for it. Catalogue publication is shared across Preview and Production; coordinate changes accordingly. Unpublishing stops new sales while existing paid-order access stays available.
 
 ## 6. Configure and test Paystack
