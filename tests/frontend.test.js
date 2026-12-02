@@ -3,17 +3,43 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('comparison retains selections across filters and limits the table to three products',()=>{
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=['Payroll','Stock','Rent','Careers'].map(name=>({
+    id:name.toLowerCase(),name,category:'Business Software',short:'For '+name,features:[name+' example'],price:'NGN 10,000',status:'live'
+  }));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const {document}=window;
+  const choices=()=>[...document.querySelectorAll('#product-grid input[type="checkbox"]')];
+  choices()[0].click();
+  choices()[1].click();
+  choices()[2].click();
+  assert.equal(choices()[3].disabled,true);
+  assert.deepEqual([...document.querySelectorAll('#comparison-table thead a')].map(link=>link.textContent),['Payroll','Stock','Rent']);
+  const search=document.querySelector('#search');
+  search.value='Careers';
+  search.dispatchEvent(new window.Event('input'));
+  assert.equal(choices()[0].disabled,true);
+  assert.match(document.querySelector('#comparison-table').textContent,/Stock example/);
+  document.querySelector('#clear-comparison').click();
+  assert.equal(choices()[0].disabled,false);
+  assert.equal(document.querySelector('#comparison-table').closest('[hidden]')!==null,true);
+  dom.window.close();
+});
 test('task shortcuts preserve catalogue order and clear with the existing filters',()=>{
   const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
   const {window}=dom;
-  const ids=['interactive-inventory-stock','nigeria-small-employer-payroll','drinks-stock-customer-book'];
-  window.PRODUCTS=ids.map(id=>({id,name:id,category:'Business Software',short:'Example',price:'NGN 10,000'}));
+  const ids=['new-workbook','interactive-inventory-stock','nigeria-small-employer-payroll','drinks-stock-customer-book','stock-market-guide'];
+  window.PRODUCTS=ids.map(id=>({id,name:id,category:'Business Software',short:id==='new-workbook'?'Track inventory and payroll':'Example',price:'NGN 10,000'}));
   window.eval(fs.readFileSync('app.js','utf8'));
   const titles=()=>Array.from(window.document.querySelectorAll('#product-grid h3'),item=>item.textContent);
   const shortcut=window.document.querySelector('[data-task="stock"]');
   shortcut.click();
-  assert.deepEqual(titles(),[ids[0],ids[2]]);
+  assert.deepEqual(titles(),[ids[0],ids[1],ids[3]]);
   assert.equal(shortcut.getAttribute('aria-pressed'),'true');
+  window.document.querySelector('[data-task="payroll"]').click();
+  assert.deepEqual(titles(),[ids[0],ids[2]]);
   window.document.querySelector('[data-filter="all"]').click();
   assert.deepEqual(titles(),ids);
   assert.equal(shortcut.getAttribute('aria-pressed'),'false');

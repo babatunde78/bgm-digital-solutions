@@ -2,6 +2,9 @@
 const products = window.PRODUCTS || [];
 const $ = selector => document.querySelector(selector);
 const grid = $('#product-grid'), search = $('#search'), category = $('#category');
+const comparison = $('#compare-products'), comparisonTable = $('#comparison-table');
+const comparedIds = new Set();
+const comparisonLimit = 3;
 const modal = $('#modal'), checkoutModal = $('#checkout-modal');
 const form = $('#checkout-form'), errorBox = $('#checkout-error'), submit = $('#checkout-submit');
 let selection = null, requestVersion = 0, lastFocus, audience = 'all';
@@ -11,6 +14,13 @@ const tasks = {
   rent: ['rent-collection-owner-payout-manager', 'rental-payout-dashboard', 'rental-income-arrears-ledger', 'rent-clear'],
   schools: ['school-fee-reconciliation', 'bgm-collections-bank', 'campus-bursary-package-a', 'campus-bursary-package-b', 'campus-bursary-full-excel', 'campus-bursary-documents'],
   careers: ['remote-job-2026-2027', 'first-upwork-client', 'scholarships-abroad', 'five-guide-bundle']
+};
+const taskKeywords = {
+  payroll: /\b(?:payroll|payslips?|pay slips?)\b/i,
+  stock: /\b(?:inventory|stock (?:tracking|management|levels?|counts?|movements?|control|valuation)|track(?:ing)? stock|reorder (?:levels?|points?))\b/i,
+  rent: /\b(?:rent|rental income|rental payouts?|tenants?|landlords?|short[- ]lets?)\b/i,
+  schools: /\b(?:school (?:fees?|finances?|billing|accounts?)|bursar(?:y|ies|s)?|(?:student|tuition) fees?|student accounts?)\b/i,
+  careers: /\b(?:career guides?|job (?:search|applications?|seekers?)|remote jobs?|upwork|scholarships?)\b/i
 };
 const presentations = {
   'rent-collection-owner-payout-manager': { image: 'rent-collection-owner-payout-manager-v1', usdReference: 34.87, usdRateDate: '2026-11-27', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'Excel payout review and sample approved owner statement', format: 'Offline rent collection and owner payout workbook', audience: 'For property managers and letting agents who collect rent from tenants and reconcile transfers to property owners.' },
@@ -100,12 +110,93 @@ function cover(product) {
   } else wrapper.append(node('span', product.name));
   return wrapper;
 }
+function productRequirements(product) {
+  if (product.id === 'campus-bursary-documents') {
+    return ['Requires Windows 11 x64. The one-time licence covers one institution and one computer. Eligible Campus Excel buyers receive access at no extra charge.'];
+  }
+  if (product.id.startsWith('campus-bursary-')) {
+    return [
+      'Microsoft 365 Excel for Windows 64-bit is the tested target. These are single-writer pilot workbooks, not secure multi-user accounting software. Review the operating guide, institution mappings and controls before use. Mac, Excel for the web and other versions are unverified.',
+      'The displayed first-year amount includes the annual licence and standard setup. Storefront checkout is a one-time NGN payment; automatic renewal billing is not implemented. Renewal terms must be agreed before the licence term ends. The USD figure is a dated approximate equivalent.'
+    ];
+  }
+  if (product.id === 'bgm-collections-bank') {
+    return [
+      'This is an offline Excel toolkit. It compares receipts, Paystack records, settlements, bank deposits and cashbook entries. It does not connect to your bank account.',
+      'Ask BGM to confirm compatibility with your Excel version, input files and intended use before buying.'
+    ];
+  }
+  if (product.id === 'nigeria-small-employer-payroll') {
+    return ['Designed for desktop Microsoft Excel 2016 or later. Compatibility has yet to be verified in desktop Excel, Excel for the web and LibreOffice.'];
+  }
+  if (product.id === 'interactive-inventory-stock') {
+    return ['This product is an offline Excel workbook. Ask BGM to confirm compatibility with your Excel version before buying.'];
+  }
+  return [product.status === 'service'
+    ? 'Describe your workflow and required output. Scope, delivery and project terms are discussed in a proposal.'
+    : 'Ask BGM about supported software, file formats or fit for your workflow before buying.'];
+}
+function renderComparison() {
+  const selected = products.filter(product => comparedIds.has(product.id));
+  const count = selected.length;
+  $('#comparison-status').textContent = count === 0 ? 'Select up to three products using the checkboxes below.'
+    : count === 1 ? 'One product selected. Select one more to compare.'
+      : count + ' of ' + comparisonLimit + ' products selected.';
+  $('#clear-comparison').hidden = count === 0;
+  comparisonTable.parentElement.hidden = count < 2;
+  for (const choice of grid.querySelectorAll('input[data-compare]')) {
+    choice.checked = comparedIds.has(choice.value);
+    choice.disabled = count >= comparisonLimit && !choice.checked;
+    choice.closest('.compare-choice').querySelector('a').hidden = !choice.checked || count < 2;
+  }
+  if (count < 2) {
+    comparisonTable.replaceChildren();
+    return;
+  }
+  const head = node('thead'), header = node('tr'), feature = node('th', 'Details');
+  feature.scope = 'col';
+  header.append(feature);
+  for (const product of selected) {
+    const cell = node('th'), link = node('a', product.name);
+    cell.scope = 'col';
+    link.href = 'product.html?id=' + encodeURIComponent(product.id);
+    cell.append(link);
+    header.append(cell);
+  }
+  head.append(header);
+  const body = node('tbody');
+  for (const [label, values] of [
+    ['Best for', product => [presentations[product.id]?.audience || product.short]],
+    ['Price', product => [displayPrice(product)]],
+    ['Requirements', productRequirements],
+    ['What’s included', product => product.features]
+  ]) {
+    const row = node('tr'), heading = node('th', label);
+    heading.scope = 'row';
+    row.append(heading);
+    for (const product of selected) {
+      const cell = node('td');
+      const details = values(product);
+      if (label === 'What’s included' && details.length) {
+        const list = node('ul');
+        list.append(...details.map(detail => node('li', detail)));
+        cell.append(list);
+      } else {
+        cell.append(...(details.length ? details : ['See product details.']).map(detail => node('p', detail)));
+      }
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  comparisonTable.replaceChildren(head, body);
+}
 function render() {
   if (!grid) return;
   const query = search.value.toLowerCase().trim();
   const taskProducts = tasks[audience];
+  const taskPattern = taskKeywords[audience];
   const items = products.filter(p => (category.value === 'all' || p.category === category.value) &&
-    (taskProducts ? taskProducts.includes(p.id) :
+    (taskProducts ? taskProducts.includes(p.id) || (p.status !== 'service' && taskPattern.test(`${p.name} ${p.short} ${p.category}`)) :
       audience === 'all' || (audience === 'learning' ? ['Career Guides', 'Education Guides', 'Bundles'].includes(p.category) : ['Business Resources', 'Business Software', 'Bundles'].includes(p.category))) &&
     `${p.name} ${p.short} ${p.category}`.toLowerCase().includes(query));
   grid.replaceChildren(...items.map(p => {
@@ -117,13 +208,39 @@ function render() {
     const title = node('h3'); title.append(titleLink);
     actions.append(link, purchaseAction(p, 'buy'));
     body.append(node('span', presentations[p.id]?.format || p.category, 'tag'), title, node('p', p.short), node('div', displayPrice(p), 'price'), actions);
+    if (comparison && p.status !== 'service') {
+      const controls = node('div', undefined, 'compare-choice'), label = node('label'), choice = node('input');
+      choice.type = 'checkbox';
+      choice.value = p.id;
+      choice.dataset.compare = '';
+      choice.setAttribute('aria-label', 'Compare ' + p.name);
+      choice.addEventListener('change', () => {
+        if (choice.checked && comparedIds.size < comparisonLimit) comparedIds.add(p.id);
+        else comparedIds.delete(p.id);
+        renderComparison();
+      });
+      const jump = node('a', 'View comparison', 'text-link');
+      jump.href = '#comparison-title';
+      label.append(choice, ' Compare');
+      controls.append(label, jump);
+      body.append(controls);
+    }
     const artwork = node('a', undefined, 'cover-link'); artwork.href = link.href; artwork.setAttribute('aria-label', 'View ' + p.name); artwork.append(cover(p));
     card.append(artwork, body); return card;
   }));
   $('#empty').hidden = items.length > 0;
   $('#product-count').textContent = items.length + (items.length === 1 ? ' resource' : ' resources');
   grid.setAttribute('aria-busy', 'false');
+  if (comparison) {
+    comparison.hidden = !products.some(product => product.status !== 'service');
+    renderComparison();
+  }
 }
+$('#clear-comparison')?.addEventListener('click', () => {
+  comparedIds.clear();
+  renderComparison();
+  $('#comparison-title').focus();
+});
 if (grid) grid.before(node('p', 'USD values are for reference. Checkout charges Nigerian naira (NGN); your bank’s conversion may differ. Product images are illustrative mockups.', 'small collection-note'));
 function renderDetail() {
   const target = $('#product-detail');
@@ -194,21 +311,7 @@ function renderDetail() {
   const requirements = node('section');
   requirements.id = 'requirements';
   requirements.append(node('h2', 'Requirements'));
-  if (product.id === 'campus-bursary-documents') {
-    requirements.append(node('p', 'Requires Windows 11 x64. The one-time licence covers one institution and one computer. Eligible Campus Excel buyers receive access at no extra charge.'));
-  } else if (product.id.startsWith('campus-bursary-')) {
-    requirements.append(node('p', 'Microsoft 365 Excel for Windows 64-bit is the tested target. These are single-writer pilot workbooks, not secure multi-user accounting software. Review the operating guide, institution mappings and controls before use. Mac, Excel for the web and other versions are unverified.'),
-      node('p', 'The displayed first-year amount includes the annual licence and standard setup. Storefront checkout is a one-time NGN payment; automatic renewal billing is not implemented. Renewal terms must be agreed before the licence term ends. The USD figure is a dated approximate equivalent.'));
-  } else if (product.id === 'bgm-collections-bank') {
-    requirements.append(node('p', 'This is an offline Excel toolkit. It compares receipts, Paystack records, settlements, bank deposits and cashbook entries. It does not connect to your bank account.'),
-      node('p', 'Ask BGM to confirm compatibility with your Excel version, input files and intended use before buying.'));
-  } else if (product.id === 'nigeria-small-employer-payroll') {
-    requirements.append(node('p', 'Designed for desktop Microsoft Excel 2016 or later. Compatibility has yet to be verified in desktop Excel, Excel for the web and LibreOffice.'));
-  } else if (product.id === 'interactive-inventory-stock') {
-    requirements.append(node('p', 'This product is an offline Excel workbook. Ask BGM to confirm compatibility with your Excel version before buying.'));
-  } else if (product.status !== 'service') {
-    requirements.append(node('p', 'Ask BGM about supported software, file formats or fit for your workflow before buying.'));
-  } else requirements.append(node('p', 'Describe your workflow and required output. Scope, delivery and project terms are discussed in a proposal.'));
+  requirements.append(...productRequirements(product).map(detail => node('p', detail)));
   requirements.append(enquiry(product, 'text-link'));
   const access = node('section');
   access.append(node('h2', 'Your files & support'), node('p', 'After payment, return to the confirmation page to download your files. Keep the page in the same browser. For access on another device, contact support with your payment reference and checkout email.'));

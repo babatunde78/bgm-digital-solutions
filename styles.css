@@ -25,3 +25,16 @@
 .dashboard-preview figure{margin:0}.dashboard-preview img{display:block;width:100%;height:auto;border:1px solid var(--line)}.dashboard-preview figcaption{font-size:.85rem;color:var(--muted);margin-top:.75rem}
 
 .task-shortcuts{align-items:center;margin-bottom:1rem}.task-shortcuts>span{flex-basis:100%;font-weight:700}.detail-jump-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem}.detail-visual>.text-link{display:inline-block;margin-top:.5rem}
+.comparison-panel{margin:1rem 0 1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line);background:var(--white)}
+.comparison-panel h3,.comparison-panel p{margin:0 0 .5rem}
+.comparison-scroll{overflow:auto;margin-top:1rem}
+.comparison-scroll table{width:100%;border-collapse:collapse;text-align:left}
+.comparison-scroll :is(th,td){padding:.75rem;vertical-align:top;border:1px solid var(--line)}
+.comparison-scroll thead,.comparison-scroll tbody th{background:var(--soft)}
+.comparison-scroll td{min-width:12rem}
+.comparison-scroll :is(p,ul){margin:0}
+.comparison-scroll p+p{margin-top:.5rem}
+.comparison-scroll ul{padding-left:1.1rem}
+.compare-choice{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.75rem}
+.compare-choice label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.compare-choice input{accent-color:var(--accent)}
