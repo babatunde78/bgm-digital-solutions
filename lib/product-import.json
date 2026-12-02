@@ -245,11 +245,37 @@
       "Optional local Power Query CSV refresh query, import template and customer quick-start guide",
       "Offline workbook processing; no real-time multi-user synchronization"
     ],
-    "amounts": { "NGN": 1500000 },
+    "amounts": {
+      "NGN": 1500000
+    },
     "status": "published",
     "delivery_ready": true,
     "blob_pathnames": [
       "interactive-sales-business-performance-tracker/v1.0.0/interactive-sales-business-performance-tracker-v1.0.0-customer.zip"
+    ]
+  },
+  {
+    "id": "budget-cashflow-planning",
+    "name": "Interactive Budgeting, Cashflow and Financial Planning Workbook",
+    "category": "Business Software",
+    "short": "Plan a small business budget, record cash activity once and review monthly cashflow in a macro-free Excel workbook. ₦15,000; approx. US$11.14 at the CBN reference rate dated 30 Oct 2026.",
+    "description": "A macro-free Excel planning and recordkeeping workbook for Nigerian small businesses and owner-managers. Set up accounts, categories, monthly budgets and goals; record transactions and transfers; reconcile activity; and review monthly and annual cashflow, budget variances and forecast balances. Transfers and credit-card settlements are handled separately from income and expense to avoid double-counting.\n\nIncludes a clean workbook, a separate fictional business demonstration, a sample bank CSV, quick-start and import guides, calculation notes, an optional Power Query CSV starter, test results and buyer-facing screen previews. The workbook uses Excel Tables and formulas designed for desktop Excel 2016 or later. Windows, Mac, Excel for the web, printing and larger-volume native acceptance have not been completed; see the included Checks sheet and known limitations. The macro-free workbook works offline. Optional Power Query refresh requires a compatible desktop Excel installation and has not been natively acceptance-tested.\n\nDesigned for single-user planning and recordkeeping, not a live multi-user accounting or banking system. It does not connect to banks, post accounting entries, provide professional financial advice or guarantee privacy or regulatory compliance. Review source statements, imported mappings and flagged records. Protect records with dated backups. Worksheet protection is not security.\n\nOne-time download: NGN 15,000. Approximate US$11.14 uses the CBN NFEM rate of NGN 1,346.2565 per USD on 30 October 2026. This is a dated display reference; checkout is in NGN and a buyer's bank conversion may differ. Download after confirmed payment in the original browser. Existing BGM purchase/access support and the published seven-day digital-product refund policy apply.",
+    "features": [
+      "Budget, account, category, transaction, transfer, recurring-item, reconciliation and goal registers",
+      "Monthly and annual dashboards with budget-versus-actual, cashflow, savings and forecast views",
+      "Separate transfer and credit-card settlement treatment to avoid double-counting expenses",
+      "CSV import staging, column mapping, type checks, duplicate checks and exception review",
+      "Reconciliation PASS/FAIL controls and fictional demonstration with intentional exceptions",
+      "Macro-free offline Excel workbook, sample CSV, guides, calculation notes and screen previews",
+      "Optional Power Query CSV starter with separate setup instructions"
+    ],
+    "amounts": {
+      "NGN": 1500000
+    },
+    "status": "draft",
+    "delivery_ready": false,
+    "blob_pathnames": [
+      "budget-cashflow-planning/v1.0.0/budget-cashflow-planning-v1.0.0-customer.zip"
     ]
   }
 ]

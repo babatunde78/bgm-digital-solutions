@@ -22,6 +22,7 @@ const productMockups = [
   'client-pack-assembler-mockup.png',
   'sales-settlement-reconciler-mockup.png',
   'furniture-quote-invoice-mockup.png',
+  'budget-cashflow-planning-v1.0.0.png',
   'training-certificate-generator-v1.1.0.png',
   'rental-income-arrears-ledger-mockup-v2.jpg',
   'drinks-stock-customer-book-mockup-v2.jpg',
