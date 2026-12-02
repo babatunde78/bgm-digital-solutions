@@ -31,6 +31,7 @@ const presentations = {
   'questionnaire-data-checking': { image: 'questionnaire-data-checking-mockup-v1', extension: 'png', width: 1536, height: 1024, usdReference: 10.8, usdRateDate: '2026-11-20', usdRateSource: 'CBN central reference' },
   'nigeria-small-employer-payroll': { image: 'nigeria-small-employer-payroll-mockup-v1.1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Fictional payroll dashboard and individual payslip from the Excel workbook', audience: 'For small Nigerian employers who prepare payroll and payslips in Excel.', usdReference: 18.09, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar'},
   'interactive-inventory-stock': { image: 'interactive-inventory-stock-mockup-v1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Inventory Excel dashboard with fictional stock, valuation and reorder figures', audience: 'For small businesses tracking stock movements and reorder needs across locations.', usdReference: 14.47, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar' },
+  'interactive-sales-business-performance-tracker': { image: 'interactive-sales-business-performance-tracker-dashboard', extension: 'png', width: 1545, height: 870, imageAlt: 'Actual workbook dashboard with fictional sales, gross profit, monthly trend, filters and review flags', audience: 'For small businesses, retailers, distributors, service firms and owner-managers reviewing sales and gross profit.', format: 'Macro-free sales and business performance workbook · Excel', usdReference: 10.87, usdRateDate: '2026-12-02', usdRateSource: 'CBN NAFEM selling reference reported by ForexNaira: ₦1,380.55/USD on 2 December 2026' },
   'client-pack-assembler': { image: 'client-pack-assembler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 18.45, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference displayed by Canjean'},
   'sales-settlement-reconciler': { image: 'sales-settlement-reconciler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 11.07, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference, displayed by Canjean'},
   'furniture-quote-invoice': { image: 'furniture-quote-invoice-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 14.82, usdRateDate: '2026-11-17', usdRateSource: 'ForexInvestors indicative USD/NGN reference'},
@@ -141,6 +142,9 @@ function productRequirements(product) {
   }
   if (product.id === 'interactive-inventory-stock') {
     return ['This product is an offline Excel workbook. Ask BGM to confirm compatibility with your Excel version before buying.'];
+  }
+  if (product.id === 'interactive-sales-business-performance-tracker') {
+    return ['Targets desktop Excel 2016 or later, but native Excel compatibility is unverified on Windows, Mac and the web. The Power Query workflow is also untested; use the macro-free paste-and-review import path unless you can validate it in your Excel installation.'];
   }
   return [product.status === 'service'
     ? 'Describe your workflow and required output. Scope, delivery and project terms are discussed in a proposal.'
