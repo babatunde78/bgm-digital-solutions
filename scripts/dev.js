@@ -9,6 +9,7 @@ const cataloguePreview = process.argv.includes('--preview-catalogue');
 const images = new Set(['bgm-guides-mockup','business-prompts','ai-side-hustles','remote-jobs','scholarships','upwork','five-guide-bundle','collections-bank'].map(name => 'assets/' + name + '.jpg'));
 images.add('assets/campus-documents-pilot.png');
 const samples = new Set(['receipt', 'statement', 'voucher'].map(name => 'assets/campus-documents-samples/' + name + '.pdf'));
+for (const file of require('./public-pdf-samples')) samples.add(file);
 process.env.SITE_URL ||= `http://localhost:${port}`;
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.txt':'text/plain', '.xml':'application/xml; charset=utf-8', '.jpg':'image/jpeg', '.pdf':'application/pdf' };
 http.createServer(async (req,res) => {
@@ -44,5 +45,6 @@ http.createServer(async (req,res) => {
   const found=assets.has(file)||images.has(file)||samples.has(file);
   res.statusCode=found?200:404;
   res.setHeader('Content-Type', path.extname(file) === '.png' && found ? 'image/png' : types[path.extname(found?file:'404.html')]);
+  if (req.method === 'HEAD') { res.end(); return; }
   fs.createReadStream(path.resolve(__dirname,'..',found?file:'404.html')).pipe(res);
 }).listen(port,'127.0.0.1',()=>console.log(`Store running at http://localhost:${port}. Checkout stays disabled until configuration is complete.`));

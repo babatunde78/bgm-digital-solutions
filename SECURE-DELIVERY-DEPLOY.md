@@ -64,6 +64,8 @@ Use Supabase `products`; do not edit static browser prices or legacy `_products.
 
 Required fields: stable slug `id`, name, category, short, description, string-array features, integer-subunit `amounts` (for example `{"NGN":750000}`), `status='published'`, `delivery_ready=true`, and nonempty `blob_pathnames` containing private asset paths.
 
+For an optional public PDF preview, add the approved sample to `assets/product-samples/<product-id>.pdf` and include it in the storefront deployment. Use the published catalogue ID exactly. The product page detects the sample automatically. This directory is public, so keep complete paid files and private records in private storage.
+
 Upload ZIPs into the connected **private** store and use actual pathnames, not temporary URLs. Use immutable/versioned paths such as `guide/v1/buyer.zip`; never overwrite or delete an asset still referenced by orders. New checkout checks every asset exists, is nonempty and has a private storage URL. Bundles store all their paths and expose each authorized file separately.
 
 Only currencies in both product amounts and `PAYSTACK_CURRENCIES` appear at checkout. Do not enable USD until the account is approved for it. Catalogue publication is shared across Preview and Production; coordinate changes accordingly. Unpublishing stops new sales while existing paid-order access stays available.

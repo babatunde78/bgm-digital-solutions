@@ -246,6 +246,34 @@ function render() {
     renderComparison();
   }
 }
+async function renderProductSamples(product, buyButton) {
+  const existingSamples = Object.hasOwn(productSamples, product.id) ? productSamples[product.id] : null;
+  let files = existingSamples;
+  if (!files) {
+    if (product.status !== 'live' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id)) return;
+    const href = 'assets/product-samples/' + product.id + '.pdf';
+    try {
+      const response = await fetch(href, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
+      if (!response.ok || !/^application\/pdf(?:\s*;|$)/i.test(response.headers.get('Content-Type') || '')) return;
+    } catch {
+      return;
+    }
+    files = [['Download sample (PDF)', href]];
+  }
+  const samples = node('section', undefined, 'product-samples');
+  samples.id = 'product-samples';
+  const list = node('ul');
+  for (const [label, href] of files) {
+    const item = node('li'), link = node('a', label, 'text-link');
+    link.href = href;
+    if (href.endsWith('.pdf')) link.download = '';
+    item.append(link);
+    list.append(item);
+  }
+  samples.append(node('h2', 'Sample documents'),
+    node('p', existingSamples ? 'These examples use fictional data.' : 'Preview the product before buying.'), list);
+  buyButton.after(samples);
+}
 $('#clear-comparison')?.addEventListener('click', () => {
   comparedIds.clear();
   renderComparison();
@@ -297,21 +325,9 @@ function renderDetail() {
     }
     summary.append(links);
   }
-  summary.append(node('div', displayPrice(product), 'detail-price'), purchaseAction(product, 'btn primary buy'));
-  if (Object.hasOwn(productSamples, product.id)) {
-    const samples = node('section', undefined, 'product-samples');
-    samples.id = 'product-samples';
-    const list = node('ul');
-    for (const [label, href] of productSamples[product.id]) {
-      const item = node('li'), link = node('a', label, 'text-link');
-      link.href = href;
-      if (href.endsWith('.pdf')) link.download = '';
-      item.append(link);
-      list.append(item);
-    }
-    samples.append(node('h2', 'Sample documents'), node('p', 'These examples use fictional data.'), list);
-    summary.append(samples);
-  }
+  const buy = purchaseAction(product, 'btn primary buy');
+  summary.append(node('div', displayPrice(product), 'detail-price'), buy);
+  void renderProductSamples(product, buy);
   if ((product.usdReference || presentation?.usdReference) && !product.amounts?.USD) {
     const rateDate = product.usdRateDate || presentation?.usdRateDate;
     const rateSource = presentation?.usdRateSource;

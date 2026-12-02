@@ -3,6 +3,25 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
+test('a new product displays its public PDF sample only when the file exists',async()=>{
+  for (const available of [true,false]) {
+    const id='new-pdf-guide';
+    const dom=new JSDOM(fs.readFileSync('product.html','utf8'),{url:'https://store.example/product.html?id='+id,runScripts:'outside-only'});
+    const {window}=dom;
+    window.PRODUCTS=[{id,name:'New guide',category:'Career Guides',short:'Example',description:'Example',features:[],price:'NGN 10,000',status:'live'}];
+    const requests=[];
+    window.fetch=async (url, options)=>{
+      requests.push([url,options.method]);
+      return {ok:available,headers:new Headers({'Content-Type':available?'application/pdf':'text/html'})};
+    };
+    window.eval(fs.readFileSync('app.js','utf8'));
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(requests,[['assets/product-samples/new-pdf-guide.pdf','HEAD']]);
+    const sample=window.document.querySelector('#product-samples a[download]');
+    assert.equal(sample?.getAttribute('href'),available?'assets/product-samples/new-pdf-guide.pdf':undefined);
+    dom.window.close();
+  }
+});
 test('product pages offer only the public samples for the selected product',()=>{
   for (const [id, files] of [
     ['campus-bursary-documents',['assets/campus-documents-samples/receipt.pdf','assets/campus-documents-samples/statement.pdf','assets/campus-documents-samples/voucher.pdf']],

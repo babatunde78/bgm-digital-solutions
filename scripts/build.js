@@ -48,4 +48,9 @@ for (const [, file] of dashboardPreviewBlock[1].matchAll(/: \['([^']+\.jpg)'/g))
 const sampleDir = path.join(output, 'assets', 'campus-documents-samples');
 fs.mkdirSync(sampleDir, { recursive: true });
 for (const name of ['receipt', 'statement', 'voucher']) fs.copyFileSync(path.resolve(__dirname, '../assets/campus-documents-samples', name + '.pdf'), path.join(sampleDir, name + '.pdf'));
+for (const file of require('./public-pdf-samples')) {
+  const destination = path.join(output, file);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.resolve(__dirname, '..', file), destination);
+}
 console.log(`Built ${assets.length} public assets. Server code, SQL, tests and documentation are excluded.`);
