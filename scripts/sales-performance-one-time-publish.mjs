@@ -1,5 +1,6 @@
-import { createHash } from "node:crypto";
+import { createHash, createDecipheriv } from "node:crypto";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import { BlobNotFoundError, get, head, put } from "@vercel/blob";
 
 const require = createRequire(import.meta.url);
@@ -10,19 +11,24 @@ const expectedHash = "71dc912be8f488962ee272469eda266a6a2bcf0d17d2020b1dbf6a3596
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 async function main() {
-  const sourceUrl = process.env.SALES_TRACKER_PACKAGE_URL;
+  const encodedKey = process.env.SALES_TRACKER_PACKAGE_KEY;
   const auth = process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN
     ? { storeId: process.env.BLOB_STORE_ID, oidcToken: process.env.VERCEL_OIDC_TOKEN }
     : process.env.BLOB_READ_WRITE_TOKEN ? { token: process.env.BLOB_READ_WRITE_TOKEN } : null;
-  if (!sourceUrl || !auth || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!encodedKey || !auth || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     throw new Error("Release environment is incomplete.");
   }
 
-  const response = await fetch(sourceUrl, { signal: AbortSignal.timeout(120000) });
-  if (!response.ok) throw new Error("Private source download failed.");
-  const bytes = Buffer.from(await response.arrayBuffer());
+  const encrypted = readFileSync(new URL("./.product-release/sales-package.zip.enc", import.meta.url));
+  const key = Buffer.from(encodedKey, "base64");
+  if (key.length !== 32 || encrypted.length < 28) throw new Error("Encrypted package is incomplete.");
+  const decipher = createDecipheriv("aes-256-gcm", key, encrypted.subarray(0, 12));
+  decipher.setAuthTag(encrypted.subarray(12, 28));
+  let bytes;
+  try { bytes = Buffer.concat([decipher.update(encrypted.subarray(28)), decipher.final()]); }
+  catch { throw new Error("Encrypted package could not be opened."); }
   if (bytes.readUInt32LE(0) !== 0x04034b50 || sha256(bytes) !== expectedHash) {
-    throw new Error(`Buyer package mismatch: status=${response.status}; type=${response.headers.get("content-type")}; length=${bytes.length}; signature=${bytes.subarray(0, 4).toString("hex")}; digest=${sha256(bytes)}`);
+    throw new Error("Buyer package checksum did not match.");
   }
 
   const select = `products?id=eq.${definition.id}&select=id,name,category,short,description,features,amounts,status,delivery_ready,blob_pathnames`;
