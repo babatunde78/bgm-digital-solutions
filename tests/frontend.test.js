@@ -28,20 +28,22 @@ test('comparison retains selections across filters and limits the table to three
   dom.window.close();
 });
 test('task shortcuts preserve catalogue order and clear with the existing filters',()=>{
-  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example/?task=stock&utm_source=whatsapp#products',runScripts:'outside-only'});
   const {window}=dom;
   const ids=['new-workbook','interactive-inventory-stock','nigeria-small-employer-payroll','drinks-stock-customer-book','stock-market-guide'];
   window.PRODUCTS=ids.map(id=>({id,name:id,category:'Business Software',short:id==='new-workbook'?'Track inventory and payroll':'Example',price:'NGN 10,000'}));
   window.eval(fs.readFileSync('app.js','utf8'));
   const titles=()=>Array.from(window.document.querySelectorAll('#product-grid h3'),item=>item.textContent);
   const shortcut=window.document.querySelector('[data-task="stock"]');
-  shortcut.click();
   assert.deepEqual(titles(),[ids[0],ids[1],ids[3]]);
   assert.equal(shortcut.getAttribute('aria-pressed'),'true');
   window.document.querySelector('[data-task="payroll"]').click();
   assert.deepEqual(titles(),[ids[0],ids[2]]);
+  assert.equal(window.location.search,'?task=payroll&utm_source=whatsapp');
   window.document.querySelector('[data-filter="all"]').click();
   assert.deepEqual(titles(),ids);
+  assert.equal(window.location.search,'?utm_source=whatsapp');
+  assert.equal(window.location.hash,'#products');
   assert.equal(shortcut.getAttribute('aria-pressed'),'false');
   dom.window.close();
 });

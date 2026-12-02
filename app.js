@@ -496,19 +496,28 @@ form.addEventListener('submit', async event => {
 });
 search?.addEventListener('input', render); category?.addEventListener('change', render);
 const filterButtons = document.querySelectorAll('[data-filter], [data-task]');
+function selectAudience(next) {
+  audience = next;
+  category.value = 'all'; search.value = '';
+  const url = new URL(location.href);
+  if (Object.hasOwn(tasks, audience)) url.searchParams.set('task', audience);
+  else if (url.searchParams.has('task')) url.searchParams.delete('task');
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  for (const tab of filterButtons) {
+    tab.setAttribute('aria-pressed', String((tab.dataset.filter || tab.dataset.task) === audience));
+  }
+  render();
+}
 for (const element of document.querySelectorAll('[data-filter], [data-audience], [data-task]')) {
   element.addEventListener('click', () => {
     const next = element.dataset.filter || element.dataset.audience || element.dataset.task;
-    audience = element.dataset.task && audience === next ? 'all' : next;
-    category.value = 'all'; search.value = '';
-    for (const tab of filterButtons) tab.setAttribute('aria-pressed', String((tab.dataset.filter || tab.dataset.task) === audience));
-    render();
+    selectAudience(element.dataset.task && audience === next ? 'all' : next);
   });
 }
-$('#clear-filters')?.addEventListener('click', () => {
-  audience = 'all'; search.value = ''; category.value = 'all';
-  for (const tab of filterButtons) tab.setAttribute('aria-pressed', String(tab.dataset.filter === 'all'));
-  render();
-});
-render();
+$('#clear-filters')?.addEventListener('click', () => selectAudience('all'));
+const linkedTask = new URLSearchParams(location.search).get('task');
+if (grid && Object.hasOwn(tasks, linkedTask)) {
+  selectAudience(linkedTask);
+  if (!location.hash) $('#products').scrollIntoView?.();
+} else render();
 renderDetail();
