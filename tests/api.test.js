@@ -141,6 +141,7 @@ test('published catalogue selects status and enables checkout without exposing p
   Object.assign(process.env,{CHECKOUT_ENABLED:'true',BLOB_STORE_ID:'store_synthetic',CRON_SECRET:'synthetic',PAYSTACK_CURRENCIES:'NGN'});
   const product={id:'guide',name:'Guide',category:'Resources',short:'Guide',description:'Guide',features:[],amounts:{NGN:750000},status:'published',delivery_ready:true,blob_pathnames:['private/v1.zip']};
   global.fetch=async address=>{
+    assert.equal(new URL(address).searchParams.get('order'),'created_at.desc,id.asc');
     const selected=new URL(address).searchParams.get('select').split(',');
     return reply([Object.fromEntries(selected.map(field=>[field,product[field]]))]);
   };
