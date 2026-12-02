@@ -1,4 +1,4 @@
-﻿import { createHash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { BlobNotFoundError, get, head, put } from "@vercel/blob";
 
@@ -22,7 +22,7 @@ async function main() {
   if (!response.ok) throw new Error("Private source download failed.");
   const bytes = Buffer.from(await response.arrayBuffer());
   if (bytes.readUInt32LE(0) !== 0x04034b50 || sha256(bytes) !== expectedHash) {
-    throw new Error("Buyer package checksum did not match.");
+    throw new Error(`Buyer package mismatch: status=${response.status}; type=${response.headers.get("content-type")}; length=${bytes.length}; signature=${bytes.subarray(0, 4).toString("hex")}; digest=${sha256(bytes)}`);
   }
 
   const select = `products?id=eq.${definition.id}&select=id,name,category,short,description,features,amounts,status,delivery_ready,blob_pathnames`;
