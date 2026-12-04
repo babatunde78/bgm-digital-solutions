@@ -50,24 +50,61 @@ test('store and purchase support links use the supplied WhatsApp number',()=>{
     dom.window.close();
   }
 });
-test('help box opens the comparison and returns focus to the toggle on Escape',()=>{
+test('help box links to the collection and returns focus to the toggle on Escape',()=>{
   const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
   const {window}=dom;
   const document=window.document;
   window.eval(fs.readFileSync('site.js','utf8'));
   const help=document.querySelector('#store-help');
-  const comparison=document.querySelector('#compare');
-  comparison.hidden=false;
   help.open=true;
-  help.querySelector('a[href="#compare"]').click();
-  assert.equal(comparison.open,true);
+  help.querySelector('a[href="#products"]').click();
   assert.equal(help.open,false);
-  assert.equal(document.activeElement,comparison.querySelector('summary'));
   help.open=true;
   const faqLink=help.querySelector('a[href="#faq"]');
   faqLink.focus();
   faqLink.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   assert.equal(help.open,false);
   assert.equal(document.activeElement,help.querySelector('summary'));
+  dom.window.close();
+});
+test('format and task filters preserve catalogue order and combine with search',()=>{
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example/?task=rent',runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=[
+    ['rent-workbook-new','Rent workbook','Track rent in Excel','Business Software'],
+    ['rent-app','Rent Windows app','Track rent and export PDF statements','Business Software'],
+    ['rent-workbook-old','Rent workbook classic','Track rent in an Excel workbook','Business Software'],
+    ['stock-workbook','Stock workbook','Track inventory in Excel','Business Software'],
+    ['rent-guide','Rent PDF guide','A PDF guide for landlords','Business Resources']
+  ].map(([id,name,short,category])=>({id,name,short,category,features:[],price:'NGN 10,000',status:'live'}));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const {document}=window;
+  const results=()=>[...document.querySelectorAll('#product-grid h3')].map(item=>item.textContent);
+  const change=(element,value,event='change')=>{element.value=value;element.dispatchEvent(new window.Event(event));};
+  change(document.querySelector('#format'),'excel');
+  assert.deepEqual(results(),['Rent workbook','Rent workbook classic']);
+  change(document.querySelector('#search'),'classic','input');
+  assert.deepEqual(results(),['Rent workbook classic']);
+  document.querySelector('[data-task="stock"]').click();
+  assert.deepEqual(results(),['Stock workbook']);
+  document.querySelector('[data-task="rent"]').click();
+  change(document.querySelector('#format'),'guides');
+  assert.deepEqual(results(),['Rent PDF guide']);
+  dom.window.close();
+});
+test('comparison lets buyers select up to three products and shows their details and prices',()=>{
+  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://store.example',runScripts:'outside-only'});
+  const {window}=dom;
+  window.PRODUCTS=['payroll','stock','rent','career'].map((id,index)=>({id,name:id,category:'Business Software',short:id+' example',description:id,features:[id+' feature'],price:'NGN '+(index+1)+',000',status:'live'}));
+  window.eval(fs.readFileSync('app.js','utf8'));
+  const {document}=window;
+  const choices=()=>[...document.querySelectorAll('input[data-compare]')];
+  choices()[0].click();choices()[1].click();choices()[2].click();
+  assert.equal(document.querySelector('#comparison-table thead a').textContent,'payroll');
+  assert.match(document.querySelector('#comparison-table').textContent,/payroll feature/);
+  assert.match(document.querySelector('#comparison-table').textContent,/NGN 1,000/);
+  assert.equal(choices()[3].disabled,true);
+  document.querySelector('#clear-comparison').click();
+  assert.equal(choices()[3].disabled,false);
   dom.window.close();
 });

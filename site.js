@@ -34,16 +34,6 @@ if (storeHelp) {
     const link = event.target.closest('a');
     if (!link) return;
     storeHelp.open = false;
-    if (link.hash === '#compare') {
-      const comparison = document.querySelector('#compare');
-      if (comparison.hidden) {
-        event.preventDefault();
-        document.querySelector('#search').focus();
-        return;
-      }
-      comparison.open = true;
-      comparison.querySelector('summary').focus();
-    }
     if (link.hash === '#faq') document.querySelector('#faq-heading').focus();
   });
   storeHelp.addEventListener('keydown', event => {

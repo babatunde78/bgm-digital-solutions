@@ -1,10 +1,27 @@
 'use strict';
 const products = window.PRODUCTS || [];
 const $ = selector => document.querySelector(selector);
-const grid = $('#product-grid'), search = $('#search'), category = $('#category');
+const grid = $('#product-grid'), search = $('#search'), category = $('#category'), format = $('#format');
 const modal = $('#modal'), checkoutModal = $('#checkout-modal');
 const form = $('#checkout-form'), errorBox = $('#checkout-error'), submit = $('#checkout-submit');
 let selection = null, requestVersion = 0, lastFocus, audience = 'all';
+const comparison = $('#compare-products'), comparisonTable = $('#comparison-table');
+const comparedIds = new Set();
+const comparisonLimit = 3;
+const tasks = {
+  payroll: ['nigeria-small-employer-payroll'],
+  stock: ['interactive-inventory-stock', 'drinks-stock-customer-book'],
+  rent: ['rent-collection-owner-payout-manager', 'rental-payout-dashboard', 'rental-income-arrears-ledger', 'rent-clear'],
+  schools: ['school-fee-reconciliation', 'bgm-collections-bank', 'campus-bursary-package-a', 'campus-bursary-package-b', 'campus-bursary-full-excel', 'campus-bursary-documents'],
+  careers: ['remote-job-2026-2027', 'first-upwork-client', 'scholarships-abroad', 'five-guide-bundle']
+};
+const taskKeywords = {
+  payroll: /\b(?:payroll|payslips?|pay slips?)\b/i,
+  stock: /\b(?:inventory|stock (?:tracking|management|levels?|counts?|movements?|control|valuation)|track(?:ing)? stock|reorder (?:levels?|points?))\b/i,
+  rent: /\b(?:rent|rental income|rental payouts?|tenants?|landlords?|short[- ]lets?)\b/i,
+  schools: /\b(?:school (?:fees?|finances?|billing|accounts?)|bursar(?:y|ies|s)?|(?:student|tuition) fees?|student accounts?)\b/i,
+  careers: /\b(?:career guides?|job (?:search|applications?|seekers?)|remote jobs?|upwork|scholarships?)\b/i
+};
 const presentations = {
   'rent-collection-owner-payout-manager': { image: 'rent-collection-owner-payout-manager-v1', usdReference: 34.87, usdRateDate: '2026-11-27', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'Excel payout review and sample approved owner statement', format: 'Offline rent collection and owner payout workbook', audience: 'For property managers and letting agents who collect rent from tenants and reconcile transfers to property owners.' },
   'rental-payout-dashboard': { image: 'rental-payout-dashboard-v17', usdReference: 48.85, usdRateDate: '2026-11-26', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'BGM Rental Payout Dashboard overview and approved owner statement with fictional December data', format: 'Offline short-let reconciliation dashboard', audience: 'For short-let managers who reconcile booking platform payouts against bank receipts and prepare statements for property owners.' },
@@ -38,6 +55,7 @@ const presentations = {
   'herbal-plant-research-workbook': { image: 'herbal-plant-research-workbook-dashboard', extension: 'png', width: 2424, height: 1003, imageAlt: 'Research dashboard preview from the fictional-data Excel workbook', usdReference: 25.33, usdRateDate: '2026-12-02', usdRateSource: 'CBN NFEM closing rate of NGN 1,381.54 per US dollar', format: 'Ethnobotanical research records and evidence dashboard · Excel', audience: 'For university researchers, postgraduate students, pharmacognosists, ethnobotanists and natural-product research teams.' },
   'nigeria-small-employer-payroll': { image: 'nigeria-small-employer-payroll-mockup-v1.1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Fictional payroll dashboard and individual payslip from the Excel workbook', usdReference: 18.09, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar', format: 'Offline payroll and payslips · Excel', audience: 'For small Nigerian employers organising monthly payroll and reviewed deductions before professional sign-off.' },
   'interactive-inventory-stock': { image: 'interactive-inventory-stock-mockup-v1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Inventory Excel dashboard with fictional stock, valuation and reorder figures', usdReference: 14.47, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar', format: 'Offline inventory and reorder management · Excel', audience: 'For small businesses tracking stock movements and reorder needs across locations.' },
+  'interactive-sales-business-performance-tracker': { image: 'interactive-sales-business-performance-tracker-dashboard', extension: 'png', width: 1545, height: 870, imageAlt: 'Actual workbook dashboard with fictional sales, gross profit, monthly trend, filters and review flags', audience: 'For small businesses, retailers, distributors, service firms and owner-managers reviewing sales and gross profit.', format: 'Macro-free sales and business performance workbook · Excel', usdReference: 10.87, usdRateDate: '2026-12-02', usdRateSource: 'CBN NAFEM selling reference reported by ForexNaira: ₦1,380.55 per US dollar on 2 December 2026' },
   'questionnaire-data-checking': { image: 'questionnaire-data-checking-mockup-v1', extension: 'png', width: 1536, height: 1024, format: 'Research data checking · Excel + offline browser companion', audience: 'For first-time student researchers preparing rectangular questionnaire datasets.', usdReference: 10.8, usdRateDate: '2026-11-20', usdRateSource: 'CBN central reference' },
   'questionnaire-research-design-alignment': { image: 'questionnaire-research-design-alignment-mockup', width: 1536, height: 1024, imageAlt: 'Illustrative mockup of the Questionnaire Research Design Alignment Pack cover and printable worksheets', usdReference: 5.38, usdRateDate: '2026-11-23', usdRateSource: 'reported Nigerian Foreign Exchange Market closing rate of ₦1,394.01 per US dollar', format: 'Editable DOCX, printable A4 PDF and offline planning dashboard', audience: 'For students planning their first questionnaire-based study.' },
   'questionnaire-scale-scoring': { image: 'questionnaire-scale-scoring-dashboard', width: 1536, height: 1024, imageAlt: 'Excel dashboard showing scale results for a fictional questionnaire', usdReference: 10.76, usdRateDate: '2026-11-24', usdRateSource: 'CBN central USD/NGN reference', format: 'Macro-free offline Excel workbook', audience: 'For researchers who have a documented questionnaire scoring specification.' },
@@ -50,6 +68,16 @@ const campusDashboardPreviews = {
   'campus-bursary-full-excel': ['campus-full-excel-dashboard.jpg', 'Bursar’s overview and ledger control checks']
 };
 const isCampusWorkbook = id => Object.hasOwn(campusDashboardPreviews, id) && id !== 'campus-bursary-documents';
+const productSamples = {
+  'campus-bursary-documents': [
+    ['Download sample receipt (PDF)', 'assets/campus-documents-samples/receipt.pdf'],
+    ['Download sample student statement (PDF)', 'assets/campus-documents-samples/statement.pdf'],
+    ['Download sample payment voucher (PDF)', 'assets/campus-documents-samples/voucher.pdf']
+  ],
+  'rent-collection-owner-payout-manager': [
+    ['View sample owner statement', 'rent-owner-statement-sample.html']
+  ]
+};
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -97,31 +125,118 @@ function cover(product) {
   } else wrapper.append(node('span', product.name));
   return wrapper;
 }
+function productRequirements(product) {
+  if (product.id === 'campus-bursary-documents') {
+    return ['Requires Windows 11 x64. The one-time licence covers one institution and one computer. Eligible Campus Excel buyers receive access at no extra charge.'];
+  }
+  if (product.id.startsWith('campus-bursary-')) {
+    return [
+      'Microsoft 365 Excel for Windows 64-bit is the tested target. These are single-writer pilot workbooks, not secure multi-user accounting software. Review the operating guide, institution mappings and controls before use. Mac, Excel for the web and other versions are unverified.',
+      'The displayed first-year amount includes the annual licence and standard setup. Storefront checkout is a one-time NGN payment; automatic renewal billing is not implemented. Renewal terms must be agreed before the licence term ends. The USD figure is a dated approximate equivalent.'
+    ];
+  }
+  if (product.id === 'bgm-collections-bank') {
+    return [
+      'This is an offline Excel toolkit. It compares receipts, Paystack records, settlements, bank deposits and cashbook entries. It does not connect to your bank account.',
+      'Ask BGM to confirm compatibility with your Excel version, input files and intended use before buying.'
+    ];
+  }
+  if (product.id === 'nigeria-small-employer-payroll') {
+    return ['Designed for desktop Microsoft Excel 2016 or later. Compatibility has yet to be verified in desktop Excel, Excel for the web and LibreOffice.'];
+  }
+  if (product.id === 'interactive-inventory-stock') {
+    return ['This product is an offline Excel workbook. Ask BGM to confirm compatibility with your Excel version before buying.'];
+  }
+  if (product.id === 'interactive-sales-business-performance-tracker') {
+    return ['Targets desktop Excel 2016 or later, but native Excel compatibility is unverified on Windows, Mac and the web. The Power Query workflow is also untested; use the macro-free paste-and-review import path unless you can validate it in your Excel installation.'];
+  }
+  return [product.status === 'service'
+    ? 'Describe your workflow and required output. Scope, delivery and project terms are discussed in a proposal.'
+    : 'Ask BGM about supported software, file formats or fit for your workflow before buying.'];
+}
+function renderComparison() {
+  const selected = products.filter(product => comparedIds.has(product.id));
+  const count = selected.length;
+  $('#comparison-status').textContent = count === 0 ? 'Select up to three products using the checkboxes below.'
+    : count === 1 ? 'One product selected. Select one more to compare.'
+      : count + ' of ' + comparisonLimit + ' products selected.';
+  $('#clear-comparison').hidden = count === 0;
+  comparisonTable.parentElement.hidden = count < 2;
+  for (const choice of grid.querySelectorAll('input[data-compare]')) {
+    choice.checked = comparedIds.has(choice.value);
+    choice.disabled = count >= comparisonLimit && !choice.checked;
+    choice.closest('.compare-choice').querySelector('a').hidden = !choice.checked || count < 2;
+  }
+  if (count < 2) {
+    comparisonTable.replaceChildren();
+    return;
+  }
+  const head = node('thead'), header = node('tr'), feature = node('th', 'Details');
+  feature.scope = 'col';
+  header.append(feature);
+  for (const product of selected) {
+    const cell = node('th'), link = node('a', product.name);
+    cell.scope = 'col';
+    link.href = 'product.html?id=' + encodeURIComponent(product.id);
+    cell.append(link);
+    header.append(cell);
+  }
+  head.append(header);
+  const body = node('tbody');
+  for (const [label, values] of [
+    ['Best for', product => [presentations[product.id]?.audience || product.short]],
+    ['Price', product => [displayPrice(product)]],
+    ['Requirements', productRequirements],
+    ['What’s included', product => product.features || []]
+  ]) {
+    const row = node('tr'), heading = node('th', label);
+    heading.scope = 'row';
+    row.append(heading);
+    for (const product of selected) {
+      const cell = node('td');
+      const details = values(product);
+      if (label === 'What’s included' && details.length) {
+        const list = node('ul');
+        list.append(...details.map(detail => node('li', detail)));
+        cell.append(list);
+      } else {
+        cell.append(...(details.length ? details : ['See product details.']).map(detail => node('p', detail)));
+      }
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  comparisonTable.replaceChildren(head, body);
+}
+function matchesTask(product, task) {
+  return tasks[task].includes(product.id) || (product.status !== 'service' &&
+    taskKeywords[task].test(`${product.name} ${product.short} ${product.category}`));
+}
+function matchesFormat(product, selectedFormat) {
+  if (selectedFormat === 'all') return true;
+  if (product.status === 'service') return false;
+  const label = presentations[product.id]?.format || '';
+  const summary = [label, product.name, product.short].join(' ');
+  const details = [summary, product.description, ...(product.features || [])].join(' ');
+  if (selectedFormat === 'windows') {
+    return /\b(?:windows (?:\w+ ){0,3}(?:apps?|software|installers?)|windows \d+(?:\/\d+)? x64|windows desktop tool)\b/i.test(details);
+  }
+  if (selectedFormat === 'excel') {
+    return /\b(?:workbooks?|excel)\b/i.test(label) ||
+      /\bexcel (?:\w+ ){0,2}(?:workbooks?|toolkits?|templates?|ledgers?|dashboards?)\b/i.test(details) ||
+      /\bexcel\b/i.test(summary) && !/\b(?:windows (?:app|software)|import|export)\b/i.test(summary);
+  }
+  return /\b(?:career|education) guides\b/i.test(product.category) ||
+    /\b(?:guide(?: collection| bundle)?|pdf (?:guide|ebook|resource|pack|worksheets?))\b/i.test(summary);
+}
 function render() {
   if (!grid) return;
   const query = search.value.toLowerCase().trim();
   const items = products.filter(p => (category.value === 'all' || p.category === category.value) &&
-    (audience === 'all' || (audience === 'learning' ? ['Career Guides', 'Education Guides', 'Bundles'].includes(p.category) : ['Business Resources', 'Business Software', 'Bundles'].includes(p.category))) &&
+    matchesFormat(p, format?.value || 'all') &&
+    (Object.hasOwn(tasks, audience) ? matchesTask(p, audience) :
+      audience === 'all' || (audience === 'learning' ? ['Career Guides', 'Education Guides', 'Bundles'].includes(p.category) : ['Business Resources', 'Business Software', 'Bundles'].includes(p.category))) &&
     `${p.name} ${p.short} ${p.category}`.toLowerCase().includes(query));
-  const comparison = $('#compare');
-  if (comparison) {
-    const rows = items.filter(product => product.status === 'live').map(product => {
-      const presentation = presentations[product.id];
-      const link = node('a', product.name);
-      link.href = 'product.html?id=' + encodeURIComponent(product.id);
-      const heading = node('th');
-      heading.scope = 'row';
-      heading.append(link);
-      const use = node('td', product.short);
-      if (presentation?.audience) use.append(node('p', presentation.audience));
-      const row = node('tr');
-      row.append(heading, use, node('td', presentation?.format || product.category),
-        node('td', displayPrice(product) || 'See product details'));
-      return row;
-    });
-    $('#comparison-rows').replaceChildren(...rows);
-    comparison.hidden = rows.length === 0;
-  }
   grid.replaceChildren(...items.map(p => {
     const card = node('article', undefined, 'card'), body = node('div', undefined, 'card-body');
     const actions = node('div', undefined, 'card-actions');
@@ -132,12 +247,61 @@ function render() {
     actions.append(link, purchaseAction(p, 'buy'));
     body.append(node('span', presentations[p.id]?.format || p.category, 'tag'), title, node('p', p.short), node('div', displayPrice(p), 'price'), actions);
     if (isCampusWorkbook(p.id)) body.insertBefore(node('p', 'Step-by-step PDF user guide included in your product ZIP.', 'small'), actions);
+    if (comparison && p.status !== 'service') {
+      const controls = node('div', undefined, 'compare-choice'), label = node('label'), choice = node('input');
+      choice.type = 'checkbox';
+      choice.value = p.id;
+      choice.dataset.compare = '';
+      choice.setAttribute('aria-label', 'Compare ' + p.name);
+      choice.addEventListener('change', () => {
+        if (choice.checked && comparedIds.size < comparisonLimit) comparedIds.add(p.id);
+        else comparedIds.delete(p.id);
+        renderComparison();
+      });
+      const jump = node('a', 'View comparison', 'text-link');
+      jump.href = '#comparison-title';
+      label.append(choice, ' Compare');
+      controls.append(label, jump);
+      body.append(controls);
+    }
     const artwork = node('a', undefined, 'cover-link'); artwork.href = link.href; artwork.setAttribute('aria-label', 'View ' + p.name); artwork.append(cover(p));
     card.append(artwork, body); return card;
   }));
   $('#empty').hidden = items.length > 0;
   $('#product-count').textContent = items.length + (items.length === 1 ? ' resource' : ' resources');
   grid.setAttribute('aria-busy', 'false');
+  if (comparison) {
+    comparison.hidden = !products.some(product => product.status !== 'service');
+    renderComparison();
+  }
+}
+async function renderProductSamples(product, buyButton) {
+  const existingSamples = Object.hasOwn(productSamples, product.id) ? productSamples[product.id] : null;
+  let files = existingSamples;
+  if (!files) {
+    if (product.status !== 'live' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id)) return;
+    const href = 'assets/product-samples/' + product.id + '.pdf';
+    try {
+      const response = await fetch(href, { method: 'HEAD', signal: AbortSignal.timeout(5000) });
+      if (!response.ok || !/^application\/pdf(?:\s*;|$)/i.test(response.headers.get('Content-Type') || '')) return;
+    } catch {
+      return;
+    }
+    files = [['Download sample (PDF)', href]];
+  }
+  const samples = node('section', undefined, 'product-samples');
+  samples.id = 'product-samples';
+  const list = node('ul');
+  for (const [label, href] of files) {
+    const item = node('li'), link = node('a', label, 'text-link');
+    link.href = href;
+    if (href.endsWith('.pdf')) link.download = '';
+    item.append(link);
+    list.append(item);
+  }
+  samples.append(node('h2', 'Sample documents'),
+    node('p', existingSamples ? 'These examples use fictional data.' : 'Preview the product before buying.'), list);
+  buyButton.after(samples);
 }
 if (grid) grid.before(node('p', 'USD values are for reference. Checkout charges Nigerian naira (NGN); your bank’s conversion may differ. Product images are illustrative mockups.', 'small collection-note'));
 function trackStorefront(event, productId) {
@@ -211,6 +375,7 @@ function renderDetail() {
     actions.append(buy, sampleLink);
     summary.append(actions);
   } else summary.append(buy);
+  void renderProductSamples(product, buy);
   if ((product.usdReference || presentation?.usdReference) && !product.amounts?.USD) {
     const rateDate = product.usdRateDate || presentation?.usdRateDate;
     const rateSource = presentation?.usdRateSource;
@@ -472,18 +637,38 @@ form.addEventListener('submit', async event => {
   }
 });
 search?.addEventListener('input', render); category?.addEventListener('change', render);
+format?.addEventListener('change', render);
+$('#clear-comparison')?.addEventListener('click', () => {
+  comparedIds.clear();
+  renderComparison();
+  $('#comparison-title').focus();
+});
+const filterButtons = document.querySelectorAll('[data-filter], [data-task]');
+function selectAudience(next) {
+  audience = next;
+  category.value = 'all'; search.value = '';
+  const url = new URL(location.href);
+  if (Object.hasOwn(tasks, audience)) url.searchParams.set('task', audience);
+  else if (url.searchParams.has('task')) url.searchParams.delete('task');
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  for (const tab of filterButtons) {
+    tab.setAttribute('aria-pressed', String((tab.dataset.filter || tab.dataset.task) === audience));
+  }
+  render();
+}
 for (const element of document.querySelectorAll('[data-filter], [data-audience], [data-task]')) {
   element.addEventListener('click', () => {
-    audience = element.dataset.filter || element.dataset.audience || 'all';
-    category.value = 'all'; search.value = element.dataset.task || '';
-    for (const tab of document.querySelectorAll('[data-filter]')) tab.setAttribute('aria-pressed', String(tab.dataset.filter === audience));
-    render();
+    const next = element.dataset.filter || element.dataset.audience || element.dataset.task;
+    selectAudience(element.dataset.task && audience === next ? 'all' : next);
   });
 }
 $('#clear-filters')?.addEventListener('click', () => {
-  audience = 'all'; search.value = ''; category.value = 'all';
-  for (const tab of document.querySelectorAll('[data-filter]')) tab.setAttribute('aria-pressed', String(tab.dataset.filter === 'all'));
-  render();
+  if (format) format.value = 'all';
+  selectAudience('all');
 });
-render();
+const linkedTask = new URLSearchParams(location.search).get('task');
+if (grid && Object.hasOwn(tasks, linkedTask)) {
+  selectAudience(linkedTask);
+  if (!location.hash) $('#products').scrollIntoView?.();
+} else render();
 renderDetail();
