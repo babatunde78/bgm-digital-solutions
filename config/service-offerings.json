@@ -1,0 +1,120 @@
+{
+  "packages": [
+    {
+      "id": "excel-essentials",
+      "name": "Excel Automation Essentials",
+      "ngn": 45000,
+      "usd": 59,
+      "problem": "A small team spends too much time copying figures into the same report.",
+      "deliverables": "A workbook with guided input, validation and a repeatable summary, plus a quick-start guide.",
+      "scope": "Excel edition confirmed at scoping. One workbook and one main workflow. Platform-specific functions and macros need separate validation."
+    },
+    {
+      "id": "advanced-excel",
+      "name": "Advanced Excel Business Automation",
+      "ngn": 125000,
+      "usd": 179,
+      "problem": "Multiple sheets or exports turn weekly reporting into manual reconciliation.",
+      "deliverables": "A linked workbook, documented import steps, reporting dashboard and checks against agreed examples.",
+      "scope": "Confirm your Excel edition and connectors. Scope one reporting cycle. Shared editing and live connectors require separate review."
+    },
+    {
+      "id": "invoice-pdf",
+      "name": "Invoice and PDF Automation",
+      "ngn": 150000,
+      "usd": 199,
+      "problem": "Staff retype the same customer and transaction records into branded documents.",
+      "deliverables": "A mapped input template, validation report, branded document layout and a single or batch PDF workflow.",
+      "scope": "Scope one document type and one input format first. Desktop support depends on the agreed environment. Regulatory e-invoicing and payment integrations are separate."
+    },
+    {
+      "id": "accounting-workflows",
+      "name": "Accounting Workflow Automation",
+      "ngn": 250000,
+      "usd": 349,
+      "problem": "Finance teams struggle to trace differences between sales, settlements and bank deposits.",
+      "deliverables": "A mapped import, matching rules, exception queue and a reconciliation report for review.",
+      "scope": "Scope one reconciliation cycle and named data sources. Confirm file formats. Live feeds and statutory assurance are separate."
+    },
+    {
+      "id": "desktop-software",
+      "name": "Custom Desktop Software",
+      "ngn": 350000,
+      "usd": 499,
+      "problem": "A repeatable operational task has outgrown shared spreadsheets.",
+      "deliverables": "A scoped desktop prototype, local data model, operator guide and reviewed sample workflow.",
+      "scope": "Start with one operator workflow and a named OS version. Multi-user access, signing and deployment are scoped separately."
+    },
+    {
+      "id": "institutional",
+      "name": "Institutional Automation",
+      "ngn": 500000,
+      "usd": 749,
+      "problem": "Teams need consistent financial records and handoffs across a department.",
+      "deliverables": "A workflow map, agreed controls and a single-department pilot with sample reports and handoff notes.",
+      "scope": "Confirm departmental roles, data formats and access needs. Rollout, integrations and adoption across units need a separate scope."
+    }
+  ],
+  "topics": [
+    {
+      "id": "excel-automation",
+      "title": "Customized Excel automation",
+      "description": "Replace repetitive copying, validation and reporting with an Excel workflow designed around your source files.",
+      "packageId": "excel-essentials",
+      "productId": "contractor-cash-flow-planner",
+      "productName": "Contractor Cash Flow Planner",
+      "sample": "/assets/contractor-cash-flow-planner-mockup.jpg",
+      "sampleLabel": "Illustrative cash-flow workbook preview"
+    },
+    {
+      "id": "invoice-pdf-automation",
+      "title": "Invoice and PDF automation",
+      "description": "Turn customer and transaction files into consistent branded invoices and PDFs, with an exception report before issue.",
+      "packageId": "invoice-pdf",
+      "productId": "furniture-quote-invoice",
+      "productName": "Furniture Quote & Invoice workbook",
+      "sample": "/assets/service-invoice-example.pdf",
+      "sampleLabel": "Fictional invoice PDF"
+    },
+    {
+      "id": "accounting-bank-reconciliation",
+      "title": "Accounting and bank reconciliation",
+      "description": "Match sales and settlements to bank deposits, then review differences with a traceable exception report.",
+      "packageId": "accounting-workflows",
+      "productId": "sales-settlement-reconciler",
+      "productName": "Sales Settlement Reconciler",
+      "sample": "/assets/sales-settlement-reconciler-mockup.png",
+      "sampleLabel": "Illustrative settlement workbook preview"
+    },
+    {
+      "id": "payroll-payslip-automation",
+      "title": "Payroll and payslip automation",
+      "description": "Standardize approved payroll inputs and prepare clear payslips for review and controlled distribution.",
+      "packageId": "advanced-excel",
+      "productId": "nigeria-small-employer-payroll",
+      "productName": "Nigeria Small Employer Payroll",
+      "sample": "/assets/nigeria-small-employer-payroll-mockup-v1.png",
+      "sampleLabel": "Illustrative payroll workbook preview"
+    },
+    {
+      "id": "inventory-management-automation",
+      "title": "Inventory management automation",
+      "description": "Bring stock receipts, sales and reorder checks into a repeatable workflow with validated units and opening balances.",
+      "packageId": "advanced-excel",
+      "productId": "interactive-inventory-stock",
+      "productName": "Interactive Inventory & Stock Manager",
+      "sample": "/assets/interactive-inventory-stock-mockup-v1.webp",
+      "sampleLabel": "Illustrative stock management workbook preview"
+    },
+    {
+      "id": "institutional-financial-systems",
+      "title": "Institutional financial systems",
+      "description": "Map financial approvals and handoffs for student fees, bursary documents or departmental reporting.",
+      "packageId": "institutional",
+      "productId": "campus-bursary-documents",
+      "productName": "Campus Bursary Documents",
+      "sample": "/assets/campus-documents-samples/statement.pdf",
+      "sampleLabel": "Fictional bursary statement PDF"
+    }
+  ]
+}
