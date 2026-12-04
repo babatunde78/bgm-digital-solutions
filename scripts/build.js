@@ -15,7 +15,7 @@ fs.copyFileSync(path.resolve(__dirname, '../assets/campus-documents-pdf-mockup-v
 for (const name of ['paint-job-ledger-mockup','rent-clear-mockup']) fs.copyFileSync(path.resolve(__dirname, '../assets', name + '.png'), path.join(output, 'assets', name + '.png'));
 fs.copyFileSync(path.resolve(__dirname, '../assets/nigeria-small-employer-payroll-mockup-v1.png'), path.join(output, 'assets', 'nigeria-small-employer-payroll-mockup-v1.png'));
 fs.copyFileSync(path.resolve(__dirname, '../assets/payroll-sample-payslip.png'), path.join(output, 'assets', 'payroll-sample-payslip.png'));
-for (const file of ['client-pack-assembler-mockup.png', 'furniture-quote-invoice-mockup.png', 'sales-settlement-reconciler-mockup.png', 'social-seller-bookkeeping.jpg', 'training-certificate-generator-v1.1.0.png']) {
+for (const file of ['client-pack-assembler-mockup.png', 'furniture-quote-invoice-mockup.png', 'sales-settlement-reconciler-mockup.png', 'sales-to-bank-reconciliation-assistant-mockup.png', 'social-seller-bookkeeping.jpg', 'training-certificate-generator-v1.1.0.png']) {
   fs.copyFileSync(path.resolve(__dirname, '../assets', file), path.join(output, 'assets', file));
 }
 const sampleDir = path.join(output, 'assets', 'campus-documents-samples');
