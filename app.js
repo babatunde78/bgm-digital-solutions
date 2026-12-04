@@ -45,7 +45,7 @@ const presentations = {
   'rent-clear': { image: 'rent-clear-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 29},
   'batch-and-balance': { image: 'batch-and-balance', usdReference: 16.57, usdRateDate: '2026-11-11', usdRateSource: 'CBN central rate'},
   'contractor-cash-flow-planner': { image: 'contractor-cash-flow-planner-mockup', extension: 'jpg', width: 1200, height: 800, usdReference: 11.05, usdRateDate: '2026-11-17', usdRateSource: 'Proshare daily NAFEM rate (FMDQ source)'},
-  'school-fee-reconciliation': { image: 'school-fee-reconciliation', usdReference: 7.39, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)'},
+  'school-fee-reconciliation': { image: 'schoolhouse-dashboard-v1.3.0', extension: 'png', width: 1440, height: 1100, imageAlt: 'Schoolhouse student and fee management dashboard showing fictional student and collection data', imageCaption: 'Actual Schoolhouse software dashboard with fictional sample data. The download includes the established Excel workbook and browser app files.', usdReference: 7.39, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)', format: 'School management system · Excel + local browser app', audience: 'For Nigerian private secondary-school proprietors, bursars, administrators and authorised staff.' },
   'social-seller-bookkeeping': { image: 'social-seller-bookkeeping', usdReference: 11.01, usdRateDate: '2026-11-18', usdRateSource: 'Approximate equivalent at CBN central reference of NGN 1,362.73/USD' },
   '500-business-prompts': { image: 'business-prompts', usdReference: 9, format: 'Business resource', audience: 'For business owners planning, marketing and running their business.' },
   'ai-side-hustles': { image: 'ai-side-hustles', usdReference: 15, format: 'Business guide', audience: 'For people exploring and validating an AI-assisted service offer.' },
@@ -303,7 +303,7 @@ function renderDetail() {
   const presentation = presentations[product.id];
   const intro = node('div', undefined, 'detail-intro'), summary = node('div', undefined, 'detail-summary');
   const visual = node('figure', undefined, 'detail-visual'); visual.append(cover(product));
-  if (product.status !== 'service') visual.append(node('figcaption', 'Illustrative mockup. Digital download; no physical product.'));
+  if (product.status !== 'service') visual.append(node('figcaption', presentation?.imageCaption || 'Illustrative mockup. Digital download; no physical product.'));
   const detailImage = visual.querySelector('img');
   if (detailImage) {
     detailImage.loading = 'eager'; detailImage.fetchPriority = 'high';
@@ -333,6 +333,13 @@ function renderDetail() {
   }
   const buy = purchaseAction(product, 'btn primary buy');
   summary.append(node('div', displayPrice(product), 'detail-price'), buy);
+  if (product.id === 'school-fee-reconciliation') {
+    const preview = node('a', 'Try the interactive software preview', 'text-link');
+    preview.href = '/schoolhouse/';
+    preview.target = '_blank';
+    preview.rel = 'noopener noreferrer';
+    summary.append(preview);
+  }
   void renderProductSamples(product, buy);
   if ((product.usdReference || presentation?.usdReference) && !product.amounts?.USD) {
     const rateDate = product.usdRateDate || presentation?.usdRateDate;

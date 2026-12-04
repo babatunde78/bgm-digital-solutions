@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Schoolhouse">
+  <rect width="512" height="512" rx="112" fill="#18362d"/>
+  <path d="M88 215 256 104l168 111v188a28 28 0 0 1-28 28H116a28 28 0 0 1-28-28z" fill="#e8f0e8"/>
+  <path d="M64 218 256 88l192 130" fill="none" stroke="#c2d5b9" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"/>
+  <path d="M200 431V285h112v146M144 250h54v58h-54zm170 0h54v58h-54z" fill="#47785a"/>
+  <path d="M226 317h60" stroke="#e8f0e8" stroke-linecap="round" stroke-width="9"/>
+</svg>

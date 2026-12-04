@@ -7,6 +7,12 @@ const output = path.resolve(__dirname, '../public');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 for (const file of assets) fs.copyFileSync(path.resolve(__dirname, '..', file), path.join(output, file));
+const schoolhouseFiles = ['index.html', 'app.js', 'model.js', 'styles.css', 'manifest.webmanifest', 'sw.js', 'icons/schoolhouse.svg'];
+for (const file of schoolhouseFiles) {
+  const destination = path.join(output, 'schoolhouse', file);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.resolve(__dirname, '../schoolhouse', file), destination);
+}
 fs.copyFileSync(path.resolve(__dirname, '../site.js'), path.join(output, 'site.js'));
 const images = ['bgm-guides-mockup','business-prompts','ai-side-hustles','remote-jobs','scholarships','upwork','five-guide-bundle','collections-bank','campus-bursary-a','campus-bursary-b','campus-bursary-full-excel','batch-and-balance','contractor-cash-flow-planner-mockup','school-fee-reconciliation','social-seller-bookkeeping'];
 fs.mkdirSync(path.join(output, 'assets'), { recursive: true });

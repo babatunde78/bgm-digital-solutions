@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18362d">
+  <meta name="description" content="Offline-first school operations workspace for student records, fees, receipts, reports and checks.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/schoolhouse.svg" type="image/svg+xml">
+  <title>Schoolhouse | Secondary School Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" data-view="Dashboard"><span class="brand-mark">S</span><span><b>Schoolhouse</b><small>OFFLINE SCHOOL OPERATIONS</small></span></a>
+      <div class="school-switch"><span class="school-icon">GL</span><span><b id="school-name-side">Greenfield Learning Centre</b><small id="school-period-side">2026 / 2027 · Term 1</small></span><span class="chevron">⌄</span></div>
+      <nav class="main-nav" aria-label="Main menu">
+        <span class="nav-label">OVERVIEW</span>
+        <a href="#dashboard" class="nav-link active" data-view="Dashboard"><span>◫</span> Dashboard</a>
+        <a href="#reports" class="nav-link" data-view="Reports"><span>▤</span> Reports</a>
+        <span class="nav-label">SCHOOL RECORDS</span>
+        <a href="#students" class="nav-link" data-view="Students"><span>♧</span> Students <i id="student-count-nav">0</i></a>
+        <a href="#guardians" class="nav-link" data-view="Guardians"><span>⌂</span> Parents & guardians</a>
+        <a href="#classes" class="nav-link" data-view="Classes"><span>▦</span> Classes & arms</a>
+        <a href="#staff" class="nav-link" data-view="Staff"><span>♙</span> Staff</a>
+        <a href="#attendance" class="nav-link" data-view="Attendance"><span>◷</span> Attendance</a>
+        <a href="#results" class="nav-link" data-view="Results"><span>▧</span> Results summary</a>
+        <span class="nav-label">FEES & COLLECTIONS</span>
+        <a href="#fee-setup" class="nav-link" data-view="Fee Setup"><span>⚙</span> Fee setup</a>
+        <a href="#billing" class="nav-link" data-view="Billing"><span>▤</span> Student billing</a>
+        <a href="#payments" class="nav-link" data-view="Payments"><span>↙</span> Payment entry</a>
+        <a href="#reconciliation" class="nav-link" data-view="Reconciliation"><span>⊙</span> Reconciliation <i class="nav-alert" id="exceptions-nav">0</i></a>
+        <span class="nav-label">WORKSPACE</span>
+        <a href="#imports" class="nav-link" data-view="Imports"><span>⇧</span> Import & export</a>
+        <a href="#settings" class="nav-link" data-view="Settings"><span>☷</span> School settings</a>
+        <a href="#instructions" class="nav-link" data-view="Instructions"><span>ⓘ</span> Help & instructions</a>
+      </nav>
+      <div class="sidebar-foot"><span class="local-dot"></span><span><b>Local workspace</b><small>Your records stay on this device</small></span><button id="sidebar-toggle" aria-label="Toggle sidebar">‹</button></div>
+    </aside>
+    <main class="main-area" id="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>School Operations</span><span>/</span><b id="crumb-current">Dashboard</b></div>
+        <div class="top-actions"><span class="offline-pill"><i></i> Local data</span><button class="install-app" id="install-app" hidden>Install app</button><button class="demo-reset" id="start-blank">Start blank</button><button class="demo-reset" id="reset-demo">↻ Reset demo</button><span class="user-avatar">AD</span><div class="user-label"><b>School Admin</b><small>Local administrator</small></div></div>
+      </header>
+      <div class="page-content" id="view-root" tabindex="-1"></div>
+      <footer class="app-footer"><span>Schoolhouse · Offline school operations</span><span>Fictional demonstration data · One local workspace at a time</span><a href="#dashboard" data-view="Dashboard">Return to dashboard ↑</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="edit-dialog"><form method="dialog" id="record-form"><div class="dialog-head"><div><span class="eyebrow" id="dialog-kicker">RECORD</span><h2 id="dialog-title">Add record</h2></div><button type="button" class="close-dialog" id="close-dialog" aria-label="Close">×</button></div><div class="form-grid" id="dialog-fields"></div><p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-dialog">Cancel</button><button type="submit" class="btn primary">Save record</button></div></form></dialog>
+  <dialog id="import-dialog"><form method="dialog" id="import-form"><div class="dialog-head"><div><span class="eyebrow">GUIDED IMPORT</span><h2>Review before loading</h2></div><button type="button" class="close-dialog" id="close-import" aria-label="Close">×</button></div><div id="import-panel"></div><div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-import">Cancel</button><button type="button" class="btn primary" id="apply-import" disabled>Load reviewed rows</button></div></form></dialog>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+﻿{
+  "name": "Schoolhouse | Secondary School Management",
+  "short_name": "Schoolhouse",
+  "description": "Offline-first school records and fee management workspace",
+  "lang": "en-NG",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#18362d",
+  "icons": [
+    { "src": "icons/schoolhouse.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
