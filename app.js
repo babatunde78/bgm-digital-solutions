@@ -6,21 +6,19 @@ const modal = $('#modal'), checkoutModal = $('#checkout-modal');
 const form = $('#checkout-form'), errorBox = $('#checkout-error'), submit = $('#checkout-submit');
 let selection = null, requestVersion = 0, lastFocus, audience = 'all';
 const presentations = {
-  'questionnaire-data-checking': { image: 'questionnaire-data-checking-mockup-v1', extension: 'png', width: 1536, height: 1024, usdReference: 10.80, usdRateDate: '2026-11-20', usdRateSource: 'CBN central reference', format: 'Research data checking · Excel + offline browser companion', audience: 'For first-time student researchers preparing rectangular questionnaire datasets.' },
-  'client-pack-assembler': { image: 'client-pack-assembler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 18.45, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference displayed by Canjean' },
-  'contractor-cash-flow-planner': { image: 'contractor-cash-flow-planner-mockup', extension: 'jpg', width: 1200, height: 800, usdReference: 11.05, usdRateDate: '2026-11-17', usdRateSource: 'Proshare daily NAFEM rate (FMDQ source)' },
-  'drinks-stock-customer-book': { image: 'drinks-stock-customer-book-mockup-v2', extension: 'jpg', width: 1200, height: 800, usdReference: 9.24, usdRateDate: '2026-11-15', usdRateSource: 'CEII USD/NGN mid-market reference' },
-  'furniture-quote-invoice': { image: 'furniture-quote-invoice-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 14.82, usdRateDate: '2026-11-17', usdRateSource: 'ForexInvestors indicative USD/NGN reference' },
-  'rental-income-arrears-ledger': { image: 'rental-income-arrears-ledger-mockup-v2', extension: 'jpg', width: 1200, height: 800, usdReference: 9.30, usdRateDate: '2026-11-15', usdRateSource: 'Public USD/NGN exchange-rate reference' },
-  'sales-settlement-reconciler': { image: 'sales-settlement-reconciler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 11.07, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference displayed by Canjean' },
-  'sales-to-bank-reconciliation-assistant': { image: 'sales-to-bank-reconciliation-assistant-mockup', extension: 'png', width: 1536, height: 1024, imageAlt: 'Illustrative Excel workbook mockup showing settlement reconciliation dashboard and batch review', format: 'Offline sales, processor and bank reconciliation workbook · Excel', audience: 'For SMEs, retailers and accountants reviewing sales through processor payouts and bank credits.' },
-  'social-seller-bookkeeping': { image: 'social-seller-bookkeeping', extension: 'jpg', width: 1200, height: 800, usdReference: 11.01, usdRateDate: '2026-11-18', usdRateSource: 'Approximate equivalent at CBN central reference of NGN 1,362.73/USD' },
+  'rent-collection-owner-payout-manager': { image: 'rent-collection-owner-payout-manager-v1', usdReference: 34.87, usdRateDate: '2026-11-27', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'Excel payout review and sample approved owner statement', format: 'Offline rent collection and owner payout workbook', audience: 'For property managers and letting agents who collect rent from tenants and reconcile transfers to property owners.' },
+  'rental-payout-dashboard': { image: 'rental-payout-dashboard-v17', usdReference: 48.85, usdRateDate: '2026-11-26', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'BGM Rental Payout Dashboard overview and approved owner statement with fictional December data', format: 'Offline short-let reconciliation dashboard', audience: 'For short-let managers who reconcile booking platform payouts against bank receipts and prepare statements for property owners.' },
+  'bakery-recipe-costing': { image: 'bakery-recipe-costing', width: 1536, height: 1024, usdReference: 18.49, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)' },
   'training-certificate-generator': { image: 'training-certificate-generator-v1.1.0', extension: 'png', width: 1536, height: 1024, usdReference: 33.02, usdRateDate: '2026-11-18', usdRateSource: 'Approximate equivalent at CBN central reference of NGN 1,362.73/USD' },
-  'bakery-recipe-costing': { image: 'bakery-recipe-costing', width: 1536, height: 1024, usdReference: 18.49, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)', format: 'Bakery recipe costing - Excel', audience: 'For Nigerian small bakers and caterers updating ingredient prices and checking products due for repricing.' },
+  'social-seller-bookkeeping': { image: 'social-seller-bookkeeping', usdReference: 11.01, usdRateDate: '2026-11-18', usdRateSource: 'Approximate equivalent at CBN central reference of NGN 1,362.73/USD' },
+  'client-pack-assembler': { image: 'client-pack-assembler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 18.45, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference displayed by Canjean', format: 'Local Windows PDF pack utility', audience: 'For small accounting and professional-services teams assembling repeatable client or project document packs.' },
+  'drinks-stock-customer-book': { image: 'drinks-stock-customer-book-mockup-v2', extension: 'jpg', width: 1200, height: 800, usdReference: 9.24, usdRateDate: '2026-11-15', usdRateSource: 'CEII USD/NGN mid-market reference', format: 'Beverage stock & customer credit · Excel', audience: 'For Nigerian beverage wholesalers tracking stock, customer balances and returnable bottles or crates.' },
   'aluminium-job-costing': { image: 'aluminium-job-costing', width: 1536, height: 1024, usdReference: 18.49, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)', format: 'Fabricator costing and quotations - Excel', audience: 'For small Nigerian aluminium window and door workshops connecting measurements, quote versions, variations and actual job costs.' },
-  'school-fee-reconciliation': { image: 'school-fee-reconciliation', usdReference: 7.39, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)', format: 'School fee reconciliation - Excel', audience: 'For Nigerian private-school proprietors and bursars allocating family payments across siblings, charges and terms.' },
-  'paint-job-ledger': { image: 'paint-job-ledger-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 29, format: 'Painting estimates and cost tracking - Excel', audience: 'For small residential painting contractors estimating measured surfaces and reviewing actual job costs.' },
-  'rent-clear': { image: 'rent-clear-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 29, format: 'Rental payment ledger - Excel', audience: 'For landlords managing 1 to 20 units with partial, irregular, monthly, quarterly or annual rent payments.' },
+  'school-fee-reconciliation': { image: 'school-fee-reconciliation', usdReference: 39.72, usdRateDate: '2026-12-04', usdRateSource: 'CBN displayed USD exchange rate of NGN 1,384.56 per US dollar', format: 'School fee reconciliation - Excel', audience: 'For Nigerian private-school proprietors and bursars allocating family payments across siblings, charges and terms.' },
+  'paint-job-ledger': { image: 'paint-job-ledger-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 29, format: 'Painting estimates & cost tracking · Excel', audience: 'For small residential painting contractors estimating measured surfaces and reviewing actual job costs.' },
+  'rent-clear': { image: 'rent-clear-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 29, format: 'Rental payment ledger · Excel', audience: 'For landlords managing 1–20 units with partial, irregular, monthly, quarterly or annual rent payments.' },
+  'rental-income-arrears-ledger': { image: 'rental-income-arrears-ledger-mockup-v2', extension: 'jpg', width: 1200, height: 800, usdReference: 9.30, usdRateDate: '2026-11-15', usdRateSource: 'Public USD/NGN exchange-rate reference', format: 'Rent, arrears & property ledger · Excel', audience: 'For small Nigerian landlords and property managers tracking rent schedules, service charges, deposits and owner payouts.' },
+  'furniture-quote-invoice': { image: 'furniture-quote-invoice-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 14.82, usdRateDate: '2026-11-17', usdRateSource: 'ForexInvestors indicative USD/NGN reference', format: 'Furniture costing & quotations · Excel', audience: 'For small Nigerian furniture workshops connecting editable job costs, quote revisions and staged invoices.' },
   '500-business-prompts': { image: 'business-prompts', usdReference: 9, format: 'Business resource', audience: 'For business owners planning, marketing and running their business.' },
   'ai-side-hustles': { image: 'ai-side-hustles', usdReference: 15, format: 'Business guide', audience: 'For people exploring and validating an AI-assisted service offer.' },
   'remote-job-2026-2027': { image: 'remote-jobs', usdReference: 12, format: 'Career guide', audience: 'For job seekers preparing applications and screening remote opportunities.' },
@@ -31,10 +29,27 @@ const presentations = {
   'campus-bursary-package-a': { image: 'campus-bursary-a', format: 'Student revenue & treasury · Excel', audience: 'For student-accounts and treasury teams that need traceable schedules from fee billing through receipt allocation and settlement review.' },
   'campus-bursary-package-b': { image: 'campus-bursary-b', format: 'Budget & expenditure control · Excel', audience: 'For bursary teams reviewing budgets, commitments, supplier bills, payments, advances and actual expenditure.' },
   'campus-bursary-full-excel': { image: 'campus-bursary-full-excel', format: 'Full bursary suite · Excel', audience: 'For institutions that want both operational packages plus manual ledger and control-account review schedules.' },
-  'nigeria-small-employer-payroll': { image: 'nigeria-small-employer-payroll-mockup-v1', extension: 'png', width: 1536, height: 1024, usdReference: 18.35, usdRateDate: '2026-11-18', usdRateSource: 'CBN central reference reported at ₦1,362.73/USD', format: 'Offline payroll and payslips · Excel', audience: 'For small Nigerian employers organising monthly payroll and reviewed deductions before professional sign-off.' },
   'campus-bursary-documents': { image: 'campus-documents-pdf-mockup-v0.1.1', extension: 'png', imageFit: 'contain', width: 1102, height: 1378, usdReference: 148.11, usdRateDate: '2026-11-10', usdRateSource: 'CBN central rate', format: 'Offline Windows document software', audience: 'A focused offline Windows tool for receipts, student statements and payment vouchers; separate from the broader Campus Excel suites.' },
-  'batch-and-balance': { image: 'batch-and-balance', format: 'Excel costing toolkit', audience: 'For custom cake sellers and small home bakeries already fulfilling paid orders.' }
+  'batch-and-balance': { image: 'batch-and-balance', usdReference: 16.57, usdRateDate: '2026-11-11', usdRateSource: 'CBN central rate', format: 'Excel costing toolkit', audience: 'For custom cake sellers and small home bakeries already fulfilling paid orders.' },
+  'contractor-cash-flow-planner': { image: 'contractor-cash-flow-planner-mockup', extension: 'jpg', width: 1200, height: 800, usdReference: 11.05, usdRateDate: '2026-11-17', usdRateSource: 'Proshare daily NAFEM rate (FMDQ source)', format: '13-week project cash forecast · Excel', audience: 'For small Nigerian installation and construction businesses planning cash between customer milestones and project costs.' },
+  'budget-cashflow-planning': { image: 'budget-cashflow-planning-v1.0.0', extension: 'png', width: 1536, height: 1024, usdReference: 11.14, usdRateDate: '2026-10-30', usdRateSource: 'Approximate equivalent at the latest reported CBN NFEM reference rate of NGN 1,346.2565 per US dollar', imageAlt: 'Illustrative BGM digital workbook thumbnail with fictional budget dashboard figures', format: 'Macro-free budgeting and cashflow workbook · Excel', audience: 'For Nigerian small businesses and owner-managers who plan budgets, record transactions and review monthly cashflow.' },
+  'sales-settlement-reconciler': { image: 'sales-settlement-reconciler-mockup', extension: 'png', width: 1536, height: 1024, usdReference: 11.07, usdRateDate: '2026-11-17', usdRateSource: 'CBN central reference, displayed by Canjean', format: 'Local Windows reconciliation utility', audience: 'For accountants comparing sales registers against bank or payment-settlement exports.' },
+  'sales-to-bank-reconciliation-assistant': { image: 'sales-to-bank-reconciliation-assistant-mockup', extension: 'png', width: 1536, height: 1024, imageAlt: 'Illustrative Excel workbook mockup showing settlement reconciliation dashboard and batch review', usdReference: 25.28, usdRateDate: '2026-12-03', usdRateSource: 'CBN NFEM closing reference of NGN 1,384.56 per US dollar', format: 'Offline sales, processor and bank reconciliation workbook · Excel', audience: 'For SMEs, retailers and accountants reviewing sales through processor payouts and bank credits.' },
+  'herbal-plant-research-workbook': { image: 'herbal-plant-research-workbook-dashboard', extension: 'png', width: 2424, height: 1003, imageAlt: 'Research dashboard preview from the fictional-data Excel workbook', usdReference: 25.33, usdRateDate: '2026-12-02', usdRateSource: 'CBN NFEM closing rate of NGN 1,381.54 per US dollar', format: 'Ethnobotanical research records and evidence dashboard · Excel', audience: 'For university researchers, postgraduate students, pharmacognosists, ethnobotanists and natural-product research teams.' },
+  'nigeria-small-employer-payroll': { image: 'nigeria-small-employer-payroll-mockup-v1.1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Fictional payroll dashboard and individual payslip from the Excel workbook', usdReference: 18.09, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar', format: 'Offline payroll and payslips · Excel', audience: 'For small Nigerian employers organising monthly payroll and reviewed deductions before professional sign-off.' },
+  'interactive-inventory-stock': { image: 'interactive-inventory-stock-mockup-v1', extension: 'webp', imageFit: 'contain', width: 1448, height: 1086, imageAlt: 'Inventory Excel dashboard with fictional stock, valuation and reorder figures', usdReference: 14.47, usdRateDate: '2026-12-01', usdRateSource: 'reported Nigerian FX market close of ₦1,382 per US dollar', format: 'Offline inventory and reorder management · Excel', audience: 'For small businesses tracking stock movements and reorder needs across locations.' },
+  'questionnaire-data-checking': { image: 'questionnaire-data-checking-mockup-v1', extension: 'png', width: 1536, height: 1024, format: 'Research data checking · Excel + offline browser companion', audience: 'For first-time student researchers preparing rectangular questionnaire datasets.', usdReference: 10.8, usdRateDate: '2026-11-20', usdRateSource: 'CBN central reference' },
+  'questionnaire-research-design-alignment': { image: 'questionnaire-research-design-alignment-mockup', width: 1536, height: 1024, imageAlt: 'Illustrative mockup of the Questionnaire Research Design Alignment Pack cover and printable worksheets', usdReference: 5.38, usdRateDate: '2026-11-23', usdRateSource: 'reported Nigerian Foreign Exchange Market closing rate of ₦1,394.01 per US dollar', format: 'Editable DOCX, printable A4 PDF and offline planning dashboard', audience: 'For students planning their first questionnaire-based study.' },
+  'questionnaire-scale-scoring': { image: 'questionnaire-scale-scoring-dashboard', width: 1536, height: 1024, imageAlt: 'Excel dashboard showing scale results for a fictional questionnaire', usdReference: 10.76, usdRateDate: '2026-11-24', usdRateSource: 'CBN central USD/NGN reference', format: 'Macro-free offline Excel workbook', audience: 'For researchers who have a documented questionnaire scoring specification.' },
+  'interactive-customer-sales-order-receivables': { image: 'interactive-customer-sales-order-receivables-v1', extension: 'png', width: 1456, height: 1024, imageAlt: 'Illustrative Excel product mockup showing a customer-to-cash workflow with a dated approximate USD reference', usdReference: 14.45, usdRateDate: '2026-12-02', usdRateSource: 'reported CBN NFEM closing rate of NGN 1,384 per US dollar', format: 'Customer, sales order and receivables system · Excel', audience: 'For small wholesalers, distributors, service providers and sellers managing customer records, orders and receivables.' }
 };
+const campusDashboardPreviews = {
+  'campus-bursary-documents': ['campus-documents-dashboard.jpg', 'Document work queue'],
+  'campus-bursary-package-a': ['campus-package-a-dashboard.jpg', 'Collections and reconciliation'],
+  'campus-bursary-package-b': ['campus-package-b-dashboard.jpg', 'Budget and payment control'],
+  'campus-bursary-full-excel': ['campus-full-excel-dashboard.jpg', 'Bursar’s overview and ledger control checks']
+};
+const isCampusWorkbook = id => Object.hasOwn(campusDashboardPreviews, id) && id !== 'campus-bursary-documents';
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -75,7 +90,7 @@ function cover(product) {
   if (presentation?.image) {
     const image = document.createElement('img');
     image.src = 'assets/' + presentation.image + '.' + (presentation.extension || 'jpg');
-    image.alt = product.name + ' — illustrative product mockup';
+    image.alt = presentation.imageAlt || product.name + ' — illustrative product mockup';
     if (presentation.imageFit === 'contain') image.classList.add('cover-contained');
     image.width = presentation.width || 1200; image.height = presentation.height || 800; image.loading = 'lazy'; image.decoding = 'async';
     wrapper.append(image);
@@ -101,7 +116,7 @@ function render() {
       if (presentation?.audience) use.append(node('p', presentation.audience));
       const row = node('tr');
       row.append(heading, use, node('td', presentation?.format || product.category),
-        node('td', product.price || 'See product details'));
+        node('td', displayPrice(product) || 'See product details'));
       return row;
     });
     $('#comparison-rows').replaceChildren(...rows);
@@ -116,6 +131,7 @@ function render() {
     const title = node('h3'); title.append(titleLink);
     actions.append(link, purchaseAction(p, 'buy'));
     body.append(node('span', presentations[p.id]?.format || p.category, 'tag'), title, node('p', p.short), node('div', displayPrice(p), 'price'), actions);
+    if (isCampusWorkbook(p.id)) body.insertBefore(node('p', 'Step-by-step PDF user guide included in your product ZIP.', 'small'), actions);
     const artwork = node('a', undefined, 'cover-link'); artwork.href = link.href; artwork.setAttribute('aria-label', 'View ' + p.name); artwork.append(cover(p));
     card.append(artwork, body); return card;
   }));
@@ -178,15 +194,19 @@ function renderDetail() {
     } : {})
   });
   document.head.append(structuredData);
-  summary.append(node('p', product.category, 'eyebrow'), node('h1', product.name), node('p', product.short, 'page-intro'));
+  const isHerbalWorkbook = product.id === 'herbal-plant-research-workbook';
+  const price = node('div', displayPrice(product), 'detail-price');
+  summary.append(node('p', product.category, 'eyebrow'), node('h1', product.name));
+  if (isHerbalWorkbook) summary.append(price);
+  summary.append(node('p', product.short, 'page-intro'));
   if (presentation) summary.append(node('p', presentation.audience, 'audience-description'));
   const isPayrollWorkbook = product.id === 'nigeria-small-employer-payroll';
   const buy = purchaseAction(product, 'btn primary buy');
-  summary.append(node('div', displayPrice(product), 'detail-price'));
-  if (isPayrollWorkbook) {
-    const sampleLink = node('a', 'View sample', 'btn');
-    sampleLink.href = '#payroll-sample';
-    sampleLink.addEventListener('click', () => trackStorefront('payroll_sample_opened', product.id));
+  if (!isHerbalWorkbook) summary.append(price);
+  if (isPayrollWorkbook || isHerbalWorkbook) {
+    const sampleLink = node('a', isHerbalWorkbook ? 'View demo dashboard' : 'View sample', 'btn');
+    sampleLink.href = isHerbalWorkbook ? '#herbal-dashboard' : '#payroll-sample';
+    if (isPayrollWorkbook) sampleLink.addEventListener('click', () => trackStorefront('payroll_sample_opened', product.id));
     const actions = node('div', undefined, 'actions');
     actions.append(buy, sampleLink);
     summary.append(actions);
@@ -209,29 +229,49 @@ function renderDetail() {
   intro.append(visual, summary);
   const content = node('div', undefined, 'detail-content'), included = node('section'), list = node('ul', undefined, 'included-list');
   list.append(...product.features.map(feature => node('li', feature)));
-  included.append(node('p', 'Inside this resource', 'eyebrow'), node('h2', 'What you get'), node('p', product.description), list);
+  if (isCampusWorkbook(product.id)) list.append(node('li', 'Beginner-friendly PDF user guide included in your product ZIP, with step-by-step help for setup, worksheets, reports and troubleshooting.'));
+  included.append(node('p', 'Inside this resource', 'eyebrow'), node('h2', 'What you get'), node('p', product.description, 'product-description'), list);
   const requirements = node('section');
   requirements.append(node('h2', 'Before you buy'));
-  if (product.id.startsWith('campus-bursary-')) {
+  if (isCampusWorkbook(product.id)) {
     requirements.append(node('p', 'Microsoft 365 Excel for Windows 64-bit is the tested target. These are single-writer pilot workbooks, not secure multi-user accounting software. Review the operating guide, institution mappings and controls before use. Mac, Excel for the web and other versions are unverified.'),
       node('p', 'The displayed first-year amount includes the annual licence and standard setup. Storefront checkout is a one-time NGN payment; automatic renewal billing is not implemented. Renewal terms must be agreed before the licence term ends. The USD figure is a dated approximate equivalent.'));
-  } else if (product.id === 'aluminium-job-costing') {
-    requirements.append(node('p', 'Macro-free workbook tested in Windows desktop Excel 16.0, build 13127. Other versions, Mac, web and mobile are unverified. One writer, NGN only, and separate Excel licensing costs.'),
-      node('p', 'All example fabrication rules, supplier prices and jobs are fictional and require competent fabricator review. This is a costing estimator, not engineering design, a cutting list, stock optimisation or validated manufacturer-system software. Pooled purchase quantities do not prove that actual cuts will fit the stock.'),
-      node('p', 'Quote snapshots, customer approvals, printing and PDF export are manual. Worksheet protection prevents accidents and is not data security or immutable history. No tax engine, bank connection, inventory, supplier feed or CNC output is included. Review the stated fixed capacities and record complete actual costs before relying on job profit.'));
-  } else if (product.id === 'bakery-recipe-costing') {
-    requirements.append(node('p', 'Macro-free workbook tested in Windows desktop Excel 16.0, build 13127. Other versions and platforms are unverified. One writer, NGN only; Excel licence separate.'), node('p', 'Pack contents, recipe quantities, densities, yields and allocations are user inputs. Fictional examples are not production or food-safety advice. Manual snapshots, printing and PDF export. Sheet protection is not data security.'), node('p', 'No inventory, tax, nutrition, allergen, banking or food-safety system. Actual profit depends on complete costs.'));
-  } else if (product.id === 'school-fee-reconciliation') {
-    requirements.append(node('p', 'Macro-free offline workbook tested in Microsoft Excel desktop for Windows 16.0, build 13127. Other Excel releases, Mac, web and mobile are unverified. One school and one writer per file; an Excel licence may be required.'),
-      node('p', 'Prepared capacity: 100 rows per master table, 500 charges and allocations each, and 300 payments, credits, releases and returns each. Fees, optional charges, allocations, printing and PDF export are manual. Worksheet protection prevents accidental edits and is not data security.'),
-      node('p', 'Unallocated family credit is shown separately from student debt. Reconcile against actual bank and cash evidence. No bank connection, online school-fee collection, automated reminders or secure multi-user access is included.'));
+  } else if (product.id === 'campus-bursary-documents') {
+    const installation = node('a', 'Read the Windows installation instructions');
+    installation.href = 'campus-documents.html#installation';
+    requirements.append(node('p', 'Windows 11 x64 on one computer. The installer is unsigned and may show a publisher warning. The app works offline without Excel.'), installation);
   } else if (isPayrollWorkbook) {
     requirements.append(
       node('p', 'Designed for desktop Microsoft Excel 2016 or later. The workbook is macro-free and works offline for one user. Native Excel, Excel for the web and LibreOffice compatibility have not been verified.'),
       node('p', 'Have a qualified Nigerian payroll professional review your rules and deductions before live use. Enter reviewed PAYE and statutory amounts manually. Printing and PDF export are manual.'));
+  } else if (product.id === 'aluminium-job-costing') {
+    requirements.append(node('p', 'Macro-free workbook tested in Windows desktop Excel 16.0, build 13127. Other versions, Mac, web and mobile are unverified. One writer, NGN only, and separate Excel licensing costs.'),
+      node('p', 'All example fabrication rules, supplier prices and jobs are fictional and require competent fabricator review. This is a costing estimator, not engineering design, a cutting list, stock optimisation or validated manufacturer-system software. Pooled purchase quantities do not prove that actual cuts will fit the stock.'),
+      node('p', 'Quote snapshots, customer approvals, printing and PDF export are manual. Worksheet protection prevents accidents and is not data security or immutable history. No tax engine, bank connection, inventory, supplier feed or CNC output is included. Review the stated fixed capacities and record complete actual costs before relying on job profit.'));
+  } else if (product.id === 'school-fee-reconciliation') {
+    requirements.append(node('p', 'Macro-free offline workbook tested in Microsoft Excel desktop for Windows 16.0, build 13127. Other Excel releases, Mac, web and mobile are unverified. One school and one writer per file; an Excel licence may be required.'),
+      node('p', 'Prepared capacity: 100 rows per master table, 500 charges and allocations each, and 300 payments, credits, releases and returns each. Fees, optional charges, allocations, printing and PDF export are manual. Worksheet protection prevents accidental edits and is not data security.'),
+      node('p', 'Unallocated family credit is shown separately from student debt. Reconcile against actual bank and cash evidence. No bank connection, online school-fee collection, automated reminders or secure multi-user access is included.'));
+  } else if (product.id === 'drinks-stock-customer-book') {
+    requirements.append(node('p', 'Macro-free workbook designed for offline use by one user at one depot. The 1,000 transaction-line layout uses formula controls and moving weighted-average stock costing. The final workbook rebuild was not reopened in native Excel after the last formula correction; desktop Excel is recommended, and other versions are unverified.'),
+      node('p', 'Review each product’s unit conversions, opening balances, physical counts and dated purchase costs before use. Negative stock, duplicate IDs and invalid conversions require review in the reconciliation checks. Backdated entries can affect later running balances and moving average, so enter source transactions in date order and reconcile again after corrections.'),
+      node('p', 'Customer receipts reduce an aggregate customer beverage balance; they are not allocated to individual invoices. Container movements and charges are separate from beverage inventory and sales. Printing and PDF export are manual. Workbook protection is not data security. This is not bank reconciliation or accounting/tax compliance.'));
   } else if (product.id === 'bgm-collections-bank') {
     requirements.append(node('p', 'This is an offline Excel toolkit. It compares receipts, Paystack records, settlements, bank deposits and cashbook entries. It does not connect to your bank account.'),
       node('p', 'Ask BGM to confirm compatibility with your Excel version, input files and intended use before buying.'));
+  } else if (product.id === 'batch-and-balance') {
+    requirements.append(node('p', 'Macro-free .xlsx designed for current Microsoft 365 Excel on Windows, Mac and the web. It does not require Python. Only the synthetic demo’s batch and quote calculations were checked in Windows desktop Excel. Mac Excel has not been tested, and Excel for the web has not been verified because the demo workbook could not be opened to a worksheet grid.'),
+      node('p', 'The workbook uses one reporting currency and has no tax calculation or exchange-rate conversion. Quotes and history require a manual PDF and paste-values snapshot.'));
+  } else if (product.id === 'rental-income-arrears-ledger') {
+    requirements.append(node('p', 'Macro-free .xlsx tested in desktop Microsoft Excel 2019. Designed for one user working offline; prepared capacity is up to 300 charge and receipt rows. Other Excel versions, Mac and Excel for the web are unverified.'),
+      node('p', 'Enter charges and cash collections separately. Refundable deposits are tracked separately from rent income. Rent schedules, allocations, reminders, statements, receipts, rollover and PDF export are manual. No automatic proration, legal late-fee/notice logic, bank feed, multi-user editing, tax reporting or audited accounting features are included. Worksheet protection is not data security.'),
+      node('p', 'The example records are fictional. Confirm tenancy dates, agreed charges, deposits, payments and opening balances against your own records. This workbook is an operational record-keeping aid, not legal or accounting advice.'));
+  } else if (product.id === 'client-pack-assembler') {
+    requirements.append(node('p', 'Windows 10/11 x64, one user and one computer. The unsigned installer may show a Windows publisher warning. The packaged app was installed and launched in the current Windows environment; end-to-end GUI preflight and generation, clean-machine installation and Windows 10 behavior remain unverified. Source setup requires Node.js 22.12+ and npm. Excel is not required.'),
+      node('p', 'Accepts .xlsx/.csv manifests and PDF sources, up to 2,000 rows and 1 GB of input per manifest. Processing is local. The tool does not convert Office files or images, perform OCR, bypass PDF passwords, verify or preserve digital signatures, encrypt output, redact, or provide multi-user controls. Review packs before sharing; combining or stamping can invalidate existing PDF signatures.'));
+  } else if (product.id === 'furniture-quote-invoice') {
+    requirements.append(node('p', 'Macro-free .xlsx designed for Excel 2016 or later. Native Excel acceptance for this release has not been verified. One user at a time; numbering is manual, one quote builder handles up to 10 lines, and accepted quote snapshots require manual paste-values capture. Printing and PDF export are manual.'),
+      node('p', 'Starter specifications, component quantities and prices are fictional assumptions that a furniture maker must review. This workbook is a costing and document aid, not a furniture design tool, engineering standard, cut-list optimizer, inventory system or tax-compliance product. Configurable tax fields do not determine Nigerian tax treatment.'));
   } else if (product.status !== 'service') {
     requirements.append(node('p', 'These resources support preparation and practical work. They do not guarantee jobs, scholarships, clients or earnings. Ask BGM if you need a specific file format or have a question about suitability.'));
   } else requirements.append(node('p', 'Describe your workflow and required output. Scope, delivery and project terms are discussed in a proposal.'));
@@ -239,6 +279,45 @@ function renderDetail() {
   const access = node('section');
   access.append(node('h2', 'Your files & support'), node('p', 'After payment, return to the confirmation page to download your files. Keep the page in the same browser. For access on another device, contact support with your payment reference and checkout email.'));
   const support = node('a', 'Downloads, support & 7-day refunds →', 'text-link'); support.href = 'support.html'; access.append(support);
+  const dashboardPreview = campusDashboardPreviews[product.id];
+  if (dashboardPreview) {
+    const [file, title] = dashboardPreview;
+    const previewUrl = 'assets/' + file;
+    const section = node('section', undefined, 'dashboard-preview');
+    const figure = node('figure');
+    const image = node('img');
+    image.src = previewUrl;
+    image.alt = title + ' dashboard with fictional demonstration data';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const fullSize = node('a');
+    fullSize.href = previewUrl;
+    fullSize.setAttribute('aria-label', 'Open full-size ' + title + ' dashboard preview');
+    fullSize.append(image);
+    const dashboardIncluded = product.features.includes('Redesigned dashboard included');
+    const caption = dashboardIncluded ? 'Dashboard shown with fictional data.' : 'Dashboard design preview with fictional data. The current download uses the previous layout.';
+    figure.append(fullSize, node('figcaption', caption));
+    section.append(node('h2', title), figure);
+    content.append(section);
+  }
+  if (isHerbalWorkbook) {
+    const sample = node('section', undefined, 'dashboard-preview');
+    sample.id = 'herbal-dashboard';
+    const figure = node('figure');
+    const image = node('img');
+    image.src = 'assets/herbal-plant-research-workbook-dashboard.png';
+    image.alt = 'Research dashboard from the workbook showing linked-record KPIs, citation and taxonomy review flags, publication trends and plant-part counts.';
+    image.width = 2424;
+    image.height = 1003;
+    image.loading = 'lazy';
+    const fullSize = node('a');
+    fullSize.href = image.src;
+    fullSize.setAttribute('aria-label', 'Open the full-size herbal research dashboard');
+    fullSize.append(image);
+    figure.append(fullSize, node('figcaption', 'Dashboard from the included workbook with synthetic demonstration data.'));
+    sample.append(node('h2', 'Demo dashboard'), figure);
+    content.append(sample);
+  }
   if (isPayrollWorkbook) {
     const sample = node('section', undefined, 'dashboard-preview');
     sample.id = 'payroll-sample';
