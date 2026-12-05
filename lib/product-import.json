@@ -230,5 +230,28 @@
     "blob_pathnames": [
       "campus-bursary-documents/v0.1.1/campus-bursary-documents-setup-0.1.1.exe"
     ]
+  },
+  {
+    "id": "nursing-mathematics-mastery",
+    "name": "Nursing Mathematics and Dosage Calculation Mastery Centre",
+    "category": "Nursing Education Software",
+    "short": "Offline Excel learning suite for nursing mathematics practice. NGN 25,000; approx. US$18.05 at the 4 Dec 2026 CBN NFEM closing rate.",
+    "description": "For undergraduate nursing and midwifery students, tutors, clinical instructors, exam candidates and nursing education institutions seeking structured offline mathematics practice. This macro-free Excel learning suite contains Student Basic, Student Professional and Tutor editions, with separate blank and synthetic demonstration files.\n\nPractise fractions, decimals, percentages, ratios, dimensional analysis, scientific notation, metric conversions, simulated dose and weight-based calculations, infusion and drip-rate arithmetic, concentration, dilution, reconstitution, fluid balance, BMI, Mosteller BSA, nutrition, time and introductory epidemiological calculations. The student editions include seeded question variations, multiple-choice and numerical responses, unit-aware feedback, worked solutions, retries and performance summaries. Professional adds timed self-practice and additional charts. Tutor includes printable assessment papers, matching answer keys, learner-result imports and cohort summaries.\n\nRequires Microsoft Excel desktop. Verified in Excel for Microsoft 365 on Windows. Excel 2021 is a target. Mac, Excel Online and mobile compatibility are unverified. Timed assessments use manually entered timestamps and are not proctored. Workbook protection is not access control.\n\nThis is educational arithmetic practice using synthetic scenarios. It is not a clinical dosage calculator, medication administration system or patient-care decision support tool. The owner confirmed qualified nursing-professional review is complete. Keep patient identifiers and real patient records out of the workbooks. The bundle includes the six workbooks, user manual, quick-start guide, worked examples, data dictionary, compatibility notes and assessment documentation.\n\nNGN 25,000 one-time; the approximate US$18.05 reference uses the CBN NFEM closing rate of NGN 1,385.57 per US dollar dated 4 December 2026. Checkout charges NGN. A buyer's payment-provider conversion may differ. The published seven-day digital-product refund policy applies.",
+    "features": [
+      "Three editions with six blank and synthetic demonstration workbooks",
+      "18 mathematics topics with reproducible seeded variations at three difficulty levels",
+      "Practice, diagnostic and self-timed practice with unit-aware answer feedback",
+      "Topic mastery summaries, trends, error categories and revision prompts",
+      "Tutor examination papers, answer keys, student-result imports and cohort summaries",
+      "User manual, quick-start, worked examples, data dictionary and compatibility notes"
+    ],
+    "amounts": {
+      "NGN": 2500000
+    },
+    "status": "published",
+    "delivery_ready": true,
+    "blob_pathnames": [
+      "nursing-mathematics-mastery/v0.1.1/nursing-mathematics-mastery-v0.1.1-customer.zip"
+    ]
   }
 ]
