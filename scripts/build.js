@@ -1,11 +1,18 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const assets = ['index.html','404.html','product.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','styles.css','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','sitemap.xml'];
+const { staticPages, renderStaticPage, sharingImages } = require('../lib/seo');
+const assets = ['index.html','404.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt'];
 const output = path.resolve(__dirname, '../public');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
-for (const file of assets) fs.copyFileSync(path.resolve(__dirname, '..', file), path.join(output, file));
+for (const file of assets) {
+  const source = path.resolve(__dirname, '..', file);
+  const target = path.join(output, file);
+  const route = file === 'index.html' ? '/' : '/' + file;
+  if (staticPages.includes(route)) fs.writeFileSync(target, renderStaticPage(fs.readFileSync(source, 'utf8'), route));
+  else fs.copyFileSync(source, target);
+}
 fs.copyFileSync(path.resolve(__dirname, '../site.js'), path.join(output, 'site.js'));
 const images = ['bgm-guides-mockup','business-prompts','ai-side-hustles','remote-jobs','scholarships','upwork','five-guide-bundle','collections-bank','campus-bursary-a','campus-bursary-b','campus-bursary-full-excel','batch-and-balance','contractor-cash-flow-planner-mockup','school-fee-reconciliation','social-seller-bookkeeping'];
 fs.mkdirSync(path.join(output, 'assets'), { recursive: true });
@@ -47,4 +54,16 @@ for (const [, file] of dashboardPreviewBlock[1].matchAll(/: \['([^']+\.jpg)'/g))
 const sampleDir = path.join(output, 'assets', 'campus-documents-samples');
 fs.mkdirSync(sampleDir, { recursive: true });
 for (const name of ['receipt', 'statement', 'voucher']) fs.copyFileSync(path.resolve(__dirname, '../assets/campus-documents-samples', name + '.pdf'), path.join(sampleDir, name + '.pdf'));
+fs.copyFileSync(path.resolve(__dirname, '../assets/payroll-sample-payslip.png'), path.join(output, 'assets/payroll-sample-payslip.png'));
+fs.copyFileSync(path.resolve(__dirname, '../assets/service-invoice-example.pdf'), path.join(output, 'assets/service-invoice-example.pdf'));
+for (const [file, html] of require('./service-pages').generate()) {
+  const destination = path.join(output, file);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.writeFileSync(destination, html);
+}
+for (const asset of sharingImages.values()) {
+  const local = asset.slice(1);
+  const target = path.join(output, local);
+  if (!fs.existsSync(target)) fs.copyFileSync(path.resolve(__dirname, '..', local), target);
+}
 console.log(`Built ${assets.length} public assets. Server code, SQL, tests and documentation are excluded.`);

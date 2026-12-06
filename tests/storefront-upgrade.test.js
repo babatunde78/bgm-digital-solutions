@@ -23,6 +23,24 @@ function store(file = 'index.html', query = '', catalogue = [product]) {
   return dom;
 }
 
+test('a published product detail sends one anonymous product view', () => {
+  const events = [];
+  for (const id of ['guide', 'unavailable', 'service']) {
+    const dom = new JSDOM(fs.readFileSync('product.html', 'utf8'), {
+      url: `https://store.example/product.html?id=${id}`, runScripts: 'outside-only'
+    });
+    dom.window.PRODUCTS = [product, { ...product, id: 'service', status: 'service', paymentEnabled: false }];
+    dom.window.fetch = async (url, options) => events.push({
+      url, data: JSON.parse(options.body), credentials: options.credentials
+    });
+    dom.window.eval(fs.readFileSync('app.js', 'utf8'));
+    dom.window.close();
+  }
+  assert.deepEqual(events, [{
+    url: '/api/store-status', data: { event: 'product_viewed', productId: 'guide' }, credentials: 'omit'
+  }]);
+});
+
 test('navigation works before the catalogue is available and closes after choosing a destination', () => {
   const dom = new JSDOM(fs.readFileSync('index.html', 'utf8'), { url: 'https://store.example', runScripts: 'outside-only' });
   const { window } = dom;
@@ -80,6 +98,30 @@ test('USD reference values are visible beside naira without enabling dollar chec
   assert.equal(doc.querySelectorAll('#checkout-currency option').length, 1);
   assert.equal(doc.querySelector('#checkout-currency').value, 'NGN');
   assert.equal(doc.querySelector('#checkout-product-name').textContent.includes('US$12'), false);
+  dom.window.close();
+});
+
+test('restored products show their naira and dated USD references while checkout stays in naira', () => {
+  const restored = [
+    ['client-pack-assembler', '18.45', '17 Nov 2026'],
+    ['contractor-cash-flow-planner', '11.05', '17 Nov 2026'],
+    ['drinks-stock-customer-book', '9.24', '15 Nov 2026'],
+    ['furniture-quote-invoice', '14.82', '17 Nov 2026'],
+    ['rental-income-arrears-ledger', '9.3', '15 Nov 2026'],
+    ['sales-settlement-reconciler', '11.07', '17 Nov 2026'],
+    ['social-seller-bookkeeping', '11.01', '18 Nov 2026'],
+    ['training-certificate-generator', '33.02', '18 Nov 2026']
+  ];
+  const items = restored.map(([id]) => ({ ...product, id, price: 'NGN 15,000.00', amounts: { NGN: 1500000 }, paymentEnabled: true }));
+  const dom = store('index.html', '', items);
+  const doc = dom.window.document;
+  const prices = [...doc.querySelectorAll('.price')].map(element => element.textContent);
+  for (const [, usd, date] of restored) {
+    assert.ok(prices.some(text => text.includes(`US$${usd} approximate equivalent (rate date ${date})`)));
+  }
+  doc.querySelector('.buy').click();
+  assert.equal(doc.querySelectorAll('#checkout-currency option').length, 1);
+  assert.equal(doc.querySelector('#checkout-currency').value, 'NGN');
   dom.window.close();
 });
 
@@ -238,8 +280,13 @@ test('a single payment currency is displayed without asking the buyer to choose'
 test('session rejection shows the server reason and does not initialize a payment', async () => {
   const dom = store();
   const requests = [];
-  dom.window.fetch = async url => {
+  dom.window.fetch = async (url, options) => {
     requests.push(url);
+    if (url === '/api/store-status') {
+      assert.deepEqual(JSON.parse(options.body), { event: 'checkout_started', productId: 'guide' });
+      assert.equal(options.credentials, 'omit');
+      return { ok: true, status: 204 };
+    }
     return { ok: false, status: 403, json: async () => ({ error: 'Please submit this form from the store.' }) };
   };
   const doc = dom.window.document;
@@ -248,7 +295,7 @@ test('session rejection shows the server reason and does not initialize a paymen
   doc.querySelector('#checkout-form').dispatchEvent(new dom.window.Event('submit', { cancelable: true }));
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(doc.querySelector('#checkout-error').textContent, 'Please submit this form from the store.');
-  assert.deepEqual(requests, ['/api/session']);
+  assert.deepEqual(requests, ['/api/store-status', '/api/session']);
   assert.equal(doc.querySelector('#checkout-submit').disabled, false);
   dom.window.close();
 });
@@ -259,6 +306,7 @@ test('closing checkout while the session starts prevents payment initialization'
   let finishSession;
   dom.window.fetch = url => {
     requests.push(url);
+    if (url === '/api/store-status') return Promise.resolve({ ok: true, status: 204 });
     if (url === '/api/session') return new Promise(resolve => { finishSession = resolve; });
     return Promise.resolve({ ok: false, json: async () => ({ error: 'Unexpected initialization' }) });
   };
@@ -270,7 +318,7 @@ test('closing checkout while the session starts prevents payment initialization'
   finishSession({ ok: true });
   await new Promise(resolve => setImmediate(resolve));
   dom.window.close();
-  assert.deepEqual(requests, ['/api/session']);
+  assert.deepEqual(requests, ['/api/store-status', '/api/session']);
 });
 
 test('download buttons are hidden while payment access is being rechecked', async () => {

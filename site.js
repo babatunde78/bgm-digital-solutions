@@ -31,11 +31,14 @@ if (menu && navigation) {
 const storeHelp = document.querySelector('#store-help');
 if (storeHelp) {
   storeHelp.addEventListener('click', event => {
-    if (event.target.closest('a')) storeHelp.open = false;
+    const link = event.target.closest('a');
+    if (!link) return;
+    storeHelp.open = false;
+    if (link.hash === '#faq') document.querySelector('#faq-heading').focus();
   });
   storeHelp.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !storeHelp.open) return;
-    event.preventDefault();
+    event.stopPropagation();
     storeHelp.open = false;
     storeHelp.querySelector('summary').focus();
   });
