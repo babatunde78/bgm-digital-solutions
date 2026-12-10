@@ -49,10 +49,26 @@ test('sitemap deduplicates valid published routes and excludes drafts and invali
   assert.deepEqual([...xml.querySelectorAll('loc')].map(loc => loc.textContent), [
     'https://www.bgmsolutions.site/', 'https://www.bgmsolutions.site/support.html',
     'https://www.bgmsolutions.site/campus-bursary.html', 'https://www.bgmsolutions.site/campus-documents.html',
+    'https://www.bgmsolutions.site/international.html',
     'https://www.bgmsolutions.site/services.html',
     ...topics.map(topic => `https://www.bgmsolutions.site/services/${topic.id}.html`),
     canonical
   ]);
+});
+
+test('international customer guide has one canonical page and accurate market limitations', () => {
+  const source = readFileSync('international.html', 'utf8');
+  const page = new JSDOM(renderStaticPage(source, '/international.html')).window.document;
+  assert.equal(page.querySelectorAll('h1').length, 1);
+  assert.equal(page.title, 'International customers | BGM Digital Solutions');
+  assert.deepEqual([...page.querySelectorAll('link[rel=canonical]')].map(link => link.href), ['https://www.bgmsolutions.site/international.html']);
+  assert.match(page.querySelector('main').textContent, /NGN only/);
+  assert.match(page.querySelector('main').textContent, /Some BGM workbooks and tools use Nigerian business terms/i);
+  assert.match(page.querySelector('main').textContent, /Paystack account settings/i);
+  assert.match(page.querySelector('main').textContent, /United States.*Canada.*United Kingdom/s);
+  assert.ok(page.querySelector('a[href="/product.html?id=client-pack-assembler"]'));
+  assert.ok(page.querySelector('a[href="/services.html#quote"]'));
+  assert.equal(page.querySelectorAll('link[rel=alternate][hreflang]').length, 0);
 });
 
 test('static homepage retains metadata and identifies the business and website consistently', () => {

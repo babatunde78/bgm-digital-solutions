@@ -28,6 +28,8 @@ test('task shortcut opens a local quote form with all six services', () => {
     runScripts: 'outside-only'
   });
   const { window } = dom;
+  const events = [];
+  window.fetch = async (url, options) => events.push(JSON.parse(options.body));
   window.eval(fs.readFileSync('services.js', 'utf8'));
   const form = window.document.querySelector('#quote-form');
   assert.equal(form.elements.service.value, 'accounting-workflows');
@@ -38,6 +40,10 @@ test('task shortcut opens a local quote form with all six services', () => {
   Object.assign(form.elements.email, { value: 'buyer@example.test' });
   Object.assign(form.elements.country, { value: 'Nigeria' });
   Object.assign(form.elements.industry, { value: 'Retail' });
+  Object.assign(form.elements.businessType, { value: 'Small business' });
+  Object.assign(form.elements.productInterest, { value: 'Client Pack Assembler' });
+  Object.assign(form.elements.customization, { value: 'Use our invoice template' });
+  form.elements.contactMethod.value = 'whatsapp';
   Object.assign(form.elements.problem, { value: 'Repeated reconciliation' });
   Object.assign(form.elements.result, { value: 'Clear monthly report' });
   form.elements.consent.checked = true;
@@ -45,7 +51,17 @@ test('task shortcut opens a local quote form with all six services', () => {
 
   assert.equal(window.document.querySelector('#quote-output').hidden, false);
   assert.ok(window.document.querySelector('#quote-brief').value.includes('Accounting Workflow Automation'));
+  assert.match(window.document.querySelector('#quote-brief').value, /Business type — Small business/);
+  assert.match(window.document.querySelector('#quote-brief').value, /Product of interest — Client Pack Assembler/);
+  assert.match(window.document.querySelector('#quote-brief').value, /Customization requirements — Use our invoice template/);
+  assert.match(window.document.querySelector('#share-brief').href, /^https:\/\/wa\.me\/2349031921294\?text=/);
+  assert.ok(decodeURIComponent(window.document.querySelector('#share-brief').href).includes('buyer@example.test'));
   assert.match(window.document.querySelector('#quote-status').textContent, /on this device/);
+  window.document.querySelector('#share-brief').click();
+  assert.deepEqual(events, [
+    { event: 'service_enquiry_brief_prepared', serviceId: 'accounting-workflows' },
+    { event: 'service_enquiry_contact_opened', serviceId: 'accounting-workflows', contactMethod: 'whatsapp' }
+  ]);
   dom.window.close();
 });
 

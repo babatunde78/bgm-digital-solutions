@@ -51,7 +51,9 @@ function formMarkup() {
   const controls = [
     ['name', 'Name', 'text', 100, true, 'name'], ['business','Business or organization','text',140,true,'organization'],
     ['email','Email','email',254,true,'email'], ['country','Country','text',80,true,'country-name'],
+    ['businessType','Business type','text',120,false], ['productInterest','Product of interest','text',160,false],
     ['industry','Industry','text',120,true], ['software','Existing software','text',160,false],
+    ['customization','Customization requirements','textarea',500,false],
     ['problem','Current business problem','textarea',800,true], ['result','Expected result','textarea',800,true],
     ['volume','Transaction volume','text',100,false], ['date','Preferred delivery date','date'],
     ['budget','Estimated budget and currency','text',100,false]
@@ -65,14 +67,15 @@ function formMarkup() {
   const service = '<label>Required service <span aria-hidden="true">*</span><select name="service" required><option value="">Choose a service</option>' +
     packages.map(item => '<option value="' + item.id + '">' + escape(item.name) + '</option>').join('') +
     '<option value="other">Other, including training and consulting</option></select></label>';
-  fields.splice(5, 0, service, '<label>What would you like?<select name="intent"><option value="quote">A quotation</option><option value="demo">A demonstration</option></select></label>');
+  fields.splice(7, 0, service, '<label>What would you like?<select name="intent"><option value="quote">A quotation</option><option value="demo">A demonstration</option></select></label>',
+    '<label>Preferred contact method <select name="contactMethod"><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></label>');
   return '<section id="quote" class="service-brief" aria-labelledby="quote-title"><h2 id="quote-title">Request a quote or demonstration</h2>' +
     '<p id="quote-help">Fields marked * are required. Describe the workflow in general terms. Leave out financial records, passwords and customer details. The form prepares a brief on this device for you to share.</p>' +
     '<form id="quote-form" method="post" aria-describedby="quote-help"><div class="service-fields">' + fields.join('') + '</div>' +
     '<label class="service-consent"><input type="checkbox" name="consent" required> I agree that BGM may contact me about this enquiry if I share the brief.</label>' +
     '<button class="btn primary" type="submit" disabled>Prepare enquiry brief</button><noscript><p>Enable JavaScript to prepare a brief, or use the contact links below.</p></noscript></form>' +
     '<p id="quote-status" role="status"></p><div id="quote-output" hidden><label>Prepared brief<textarea id="quote-brief" readonly rows="10"></textarea></label>' +
-    '<div class="service-actions"><button class="btn" id="save-brief" type="button">Download brief</button>' + enquiryLinks + '</div></div></section>';
+    '<div class="service-actions"><button class="btn" id="save-brief" type="button">Download brief</button><a class="text-link" id="share-brief" href="mailto:bgmsolutionsdigital@gmail.com?subject=Custom%20workflow%20enquiry">Share prepared brief</a></div></div></section>';
 }
 
 function generate() {
