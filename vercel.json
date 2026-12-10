@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/*.js": { "maxDuration": 180, "includeFiles": ["product.html", "prompts/seo-content/*.md"] }
+    "api/*.js": { "maxDuration": 180, "includeFiles": "{product.html,prompts/seo-content/*.md}" }
   },
   "rewrites": [
     { "source": "/product.html", "destination": "/api/catalog?__bgm_seo=product" },
