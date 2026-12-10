@@ -43,7 +43,9 @@ The existing analytics endpoint can record `international_page_viewed`, `service
 
 ## Deploy and rollback
 
-The work is isolated on local branch `preview-phase-f` in `work/phase-f-git`; it has not been pushed or deployed. To preview, publish this reviewed branch to a Vercel Preview deployment after the owner authorizes that external action. Check `/international.html`, its canonical and sitemap entry, test the enquiry brief without sending it, and verify Preview analytics if configured. Do not alter Production or payment settings for this phase.
+The work is isolated on branch `preview-phase-f` in `work/phase-f-git`, commit `3b280138ff402f70789284af06965719085e8cce`. Vercel Preview deployment [`bgm-digital-solutions-58xbnyssz-babatunde1.vercel.app`](https://bgm-digital-solutions-58xbnyssz-babatunde1.vercel.app/) reached `READY`. `/international.html` and `/sitemap.xml` both returned HTTP 200; the sitemap contains the canonical international URL. The preview response sets `X-Robots-Tag: noindex`, and the page canonical points to `https://www.bgmsolutions.site/international.html`. Production was not promoted or changed. The enquiry brief was validated locally without sending it. Preview analytics behavior is covered by automated tests; no real customer data or contact was sent.
+
+For a later Preview refresh, push the reviewed `preview-phase-f` branch. Before considering Production, review the Preview page, test the enquiry brief without sending it, verify analytics configuration, and complete a safe payment/regression review. Do not change Production or payment settings for this phase.
 
 If a Preview release causes an issue, restore the prior Preview deployment in Vercel. Production is unchanged. Source rollback is to revert the Phase F changes on `preview-phase-f`; do not reset or overwrite the separate, uncommitted main workspace.
 
