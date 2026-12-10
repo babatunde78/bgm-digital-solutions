@@ -24,7 +24,7 @@ Implemented an isolated, private content preparation workspace on the dedicated 
 
 ## Files created
 
-- `api/seo-content.js`
+- `lib/seo-content-api.js` (dispatched through the existing catalogue function to stay within the Vercel Hobby function limit)
 - `lib/seo-content.js`
 - `seo-content.html`, `seo-content.css`, `seo-content.js`
 - `prompts/seo-content/draft.md`, `prompts/seo-content/review.md`
@@ -38,9 +38,9 @@ Implemented an isolated, private content preparation workspace on the dedicated 
 - `.env.example` — documented the new flag and existing admin credential name only; no secret values.
 - `lib/config.js` — checks that the feature is explicitly enabled and the existing admin credential meets the minimum length.
 - `scripts/build.js`, `scripts/dev.js` — include the standalone workspace assets.
-- `robots.txt`, `vercel.json` — keep the page out of crawl/index and apply noindex/no-store headers; include prompt templates only with the server function.
+- `api/catalog.js`, `robots.txt`, `vercel.json` -- route the private API through the existing catalogue function, keep the page out of crawl/index, apply noindex/no-store headers, and include prompt templates with the server function.
 
-Existing catalogue, product records, prices, imagery, comparison, product administration, checkout, payments, downloads, customer records, analytics, and service pages were not edited.
+Catalogue data, product records, prices, imagery, comparison behavior, product administration, checkout, payments, downloads, customer records, analytics, and service-page content were not changed.
 
 ## Database and environment
 
@@ -60,7 +60,7 @@ The example remains disabled. Production should stay disabled until separately a
 - Full existing test suite: **157 passed, 0 failed**. This includes existing checkout/payment, purchase access, product comparison, product pages, service enquiries, SEO metadata, sitemap, and Campus product checks. Payment tests use test fixtures; no real transaction was made.
 - `npm.cmd run check`: passed for 99 JavaScript files.
 - `npm.cmd run build`: passed; generated 23 public assets. The workspace adds its own page, stylesheet and script; storefront application scripts and payment/download paths were not modified.
-- The additive migration was applied only to the isolated Preview database. No Vercel deployment, Search Console request, AI call, or Production change has been made yet.
+- The additive migration was applied only to the isolated Preview database. The Preview deployment was checked after publish; no Search Console request, AI call, or Production change was made.
 
 ## Security, performance, and limitations
 
@@ -72,14 +72,15 @@ The example remains disabled. Production should stay disabled until separately a
 
 ## Preview deployment and rollback
 
-1. Use the existing `bgm-digital-solutions-sl4g` Vercel project, whose Preview catalogue returns the same 39 published products as the isolated `BGM Digital Solutions Preview` database.
-2. The additive migration is applied there and its table grants/RLS were verified.
-3. Set `SEO_CONTENT_WORKSPACE_ENABLED=true` only for the `preview-phase-e` branch. Use the existing Preview `BGM_ADMIN_SECRET` as the login credential.
-4. Deploy `preview-phase-e` to Vercel Preview and check `/seo-content.html`, authorized save/revision/calendar operations, unauthenticated API denial, `robots.txt`, and that the workspace page is absent from `/sitemap.xml`.
-5. Keep the primary domain project and Production feature flag off. Do not deploy Production without a separate owner approval.
+1. Preview deployment: https://bgm-digital-solutions-sl4g-git-preview-phase-e-babatunde1.vercel.app (branch alias for `preview-phase-e`).
+2. This is the existing `bgm-digital-solutions-sl4g` project, whose Preview catalogue returns 39 published products from the isolated `BGM Digital Solutions Preview` database. The additive migration is applied there and its table grants/RLS were verified.
+3. `SEO_CONTENT_WORKSPACE_ENABLED=true` is set only for the `preview-phase-e` branch. Sign in at `/seo-content.html` using the existing Preview `BGM_ADMIN_SECRET` to exercise authorized draft save, revision and calendar operations. The credential value was not read or disclosed during deployment.
+4. Deployment checks passed: workspace HTML returned 200 with `noindex` and `no-store`; unauthenticated `/api/seo-content` returned 401 with `private, no-store`; `/robots.txt` disallows the workspace page; `/sitemap.xml` excludes it; `/api/catalog` returned 200 with 39 products.
+5. The full test suite passed after routing the API through the existing catalogue function to remain within the Hobby function limit. This dedicated Preview route change does not alter payment, download, or catalog data behavior.
+6. The primary domain project has no Phase E feature flag, and Production was not promoted or modified.
 
 To roll back, first export all drafts from the workspace and disable `SEO_CONTENT_WORKSPACE_ENABLED` for the Phase E Preview branch. If removing the database objects is necessary, run `supabase/rollback/202612100001_seo_content_workspace.sql` against the same isolated development project. That rollback permanently deletes workspace drafts and revision history; retain the export first.
 
 ## Readiness
 
-The isolated Preview database is prepared and verified. Next is deployment and end-to-end review on the dedicated Vercel Preview project. Production and the primary domain project remain untouched.
+Phase E is deployed to the isolated Vercel Preview project and its public, noindex, sitemap and unauthenticated-access checks are verified. Owner sign-in is needed to verify the authenticated workspace flow. Production and the primary domain feature remain untouched.
