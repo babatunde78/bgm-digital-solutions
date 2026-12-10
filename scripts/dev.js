@@ -4,7 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { staticPages, renderStaticPage, sharingImages } = require('../lib/seo');
-const assets = new Set(['index.html','404.html','product.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','sitemap.xml']);
+const assets = new Set(['index.html','404.html','product.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','sitemap.xml','seo-content.html','seo-content.css','seo-content.js']);
 const servicePages = require('./service-pages').generate();
 const port = Number(process.env.PORT || 3000);
 const cataloguePreview = process.argv.includes('--preview-catalogue');
@@ -49,7 +49,7 @@ http.createServer(async (req,res) => {
     req.query = Object.fromEntries(url.searchParams);
     try {
       const chunks=[]; let size=0;
-      for await (const chunk of req) { size+=chunk.length; if(size>262144) { res.statusCode=413;res.end();return; } chunks.push(chunk); }
+      for await (const chunk of req) { size+=chunk.length; if(size>1100000) { res.statusCode=413;res.end();return; } chunks.push(chunk); }
       const raw=Buffer.concat(chunks);
       if(url.pathname==='/api/paystack-webhook') req.body=raw;
       else if(raw.length) req.body=JSON.parse(raw.toString());

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { staticPages, renderStaticPage, sharingImages } = require('../lib/seo');
-const assets = ['index.html','404.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt'];
+const assets = ['index.html','404.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','seo-content.html','seo-content.css','seo-content.js'];
 const output = path.resolve(__dirname, '../public');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
