@@ -6,6 +6,7 @@
     "api/*.js": { "maxDuration": 180, "includeFiles": "{product.html,prompts/seo-content/*.md}" }
   },
   "rewrites": [
+    { "source": "/api/seo-content", "destination": "/api/catalog?__bgm_seo_content=1" },
     { "source": "/product.html", "destination": "/api/catalog?__bgm_seo=product" },
     { "source": "/sitemap.xml", "destination": "/api/catalog?__bgm_seo=sitemap" },
     { "source": "/solutions", "destination": "/api/catalog?__bgm_seo=solutions" },

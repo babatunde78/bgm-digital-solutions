@@ -6,6 +6,7 @@ const catalogue = endpoint('GET', async (req, res) => res.status(200).json({ pro
 module.exports = (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const route = req.query?.__bgm_seo ?? url.searchParams.get('__bgm_seo');
+  if (req.query?.__bgm_seo_content === '1' || url.searchParams.get('__bgm_seo_content') === '1') return require('../lib/seo-content-api')(req, res);
   if (url.pathname === '/solutions' || url.pathname.startsWith('/solutions/')) {
     return require('../lib/solution-response')(req, res, url.pathname);
   }

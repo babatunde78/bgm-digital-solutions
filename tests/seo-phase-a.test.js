@@ -101,6 +101,9 @@ test('SEO endpoints preserve existing route semantics and return retryable error
   const xml = await request('/api/catalog?__bgm_seo=sitemap');
   assert.equal(xml.headers['Content-Type'], 'application/xml; charset=utf-8');
   assert.match(xml.body, /product\.html\?id=ai-side-hustles/);
+  const privateWorkspace = await request('/api/catalog?__bgm_seo_content=1');
+  assert.equal(privateWorkspace.statusCode, 503);
+  assert.equal(privateWorkspace.body.code, 'seo_workspace_unavailable');
   catalog.getPublicProducts.mock.mockImplementation(async () => { throw new Error('Catalogue offline'); });
   const unavailableSitemap = await request('/sitemap.xml');
   assert.equal(unavailableSitemap.statusCode, 503);

@@ -24,7 +24,7 @@ before(() => {
 });
 after(() => { global.fetch = originalFetch; for (const key of Object.keys(process.env)) if (!(key in originalEnv)) delete process.env[key]; Object.assign(process.env, originalEnv); });
 function response() { return { headers: {}, setHeader(key, value) { this.headers[key] = value; }, status(code) { this.statusCode = code; return this; }, json(body) { this.body = body; return this; }, destroy() {} }; }
-async function call(req) { const res = response(); await require('../api/seo-content')(req, res); return res; }
+async function call(req) { const res = response(); await require('../lib/seo-content-api')(req, res); return res; }
 
 test('content workspace requires the existing admin credential', async () => {
   const beforeCalls = rateCalls;
