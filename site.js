@@ -45,3 +45,11 @@ if (storeHelp) {
 }
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+if (document.body.dataset.analyticsPage === 'international') {
+  fetch('/api/store-status', {
+    method: 'POST',
+    credentials: 'omit',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event: 'international_page_viewed', pageId: 'international' })
+  }).catch(() => {});
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive"><title>BGM Growth Intelligence</title>
+  <link rel="stylesheet" href="/growth-intelligence.css">
+  <script src="/growth-intelligence-core.js" defer></script><script src="/growth-intelligence.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">BGM <span>Growth Intelligence</span></a><span id="mode-badge" class="badge">Disconnected</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">ADMINISTRATION · READ ONLY</p><h1>Growth Intelligence</h1><p>Search visibility, product interest and verified sales in one place.</p></div><div class="actions"><button id="demo-button" class="secondary">View demo</button><button id="print-button" class="secondary">Print report</button></div></section>
+    <section id="access-panel" class="panel access"><label for="admin-token">Administrator access key</label><div><input id="admin-token" type="password" autocomplete="off" placeholder="Enter BGM admin key"><button id="connect-button">Connect</button></div><p id="status" role="status">Live metrics remain hidden until administrator access is supplied.</p></section>
+    <section id="dashboard" hidden>
+      <div class="notice" id="data-notice">Live records and imported Search Console data are shown separately. Missing connections are marked unavailable.</div>
+      <section class="panel filters" aria-label="Dashboard filters">
+        <label>From <input id="date-from" type="date"></label><label>To <input id="date-to" type="date"></label><label>Product <select id="product-filter"><option value="">All products</option></select></label><label>Category <select id="category-filter"><option value="">All categories</option></select></label><label>Country <select id="country-filter"><option value="">All countries</option></select></label><label>Source <select id="source-filter"><option value="all">All sources</option><option value="search">Search Console</option><option value="orders">Verified store orders</option></select></label><label>Compare <select id="compare-filter"><option value="none">No comparison</option><option value="previous">Previous period</option></select></label><label>Query contains <input id="query-filter" type="search" placeholder="Filter imported queries"></label><label>Currency <select id="currency-filter"><option value="">All currencies</option></select></label>
+        <label class="upload">Search Console CSV <input id="csv-file" type="file" accept=".csv,text/csv"></label><button id="clear-csv" class="secondary">Clear import</button>
+      </section>
+      <div class="source-grid" id="source-status"></div>
+      <section class="panel" aria-labelledby="checkout-health-heading"><h2 id="checkout-health-heading">Protected checkout configuration status</h2><div id="checkout-health" class="source-grid"></div><p class="fine">Configuration checks reveal only ready / missing status to the signed-in administrator; secret values are never returned. This does not make a payment or test customer-file access.</p></section>
+      <section><h2>Executive overview</h2><div class="kpis" id="kpis"></div></section>
+      <section class="grid">
+        <article class="panel"><h2>Search performance</h2><div id="search-summary" class="metric-chart"></div><div class="table-wrap"><table><thead><tr><th>Query or page</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Position</th></tr></thead><tbody id="search-rows"></tbody></table></div><p class="fine">Search Console CSV is parsed in this browser session only. Import Query, Pages, Countries or Date export to show those rows. Date controls filter date-series data; aggregate exports retain their original date range.</p></article>
+        <article class="panel"><h2>Customer acquisition funnel</h2><div id="funnel" class="funnel"></div><p class="fine">Product-view and checkout events are sent to PostHog but there is no read-only reporting credential configured here. Purchases are counted from verified, non-revoked live orders. These sources cannot be joined into a conversion rate.</p></article>
+        <article class="panel"><h2>Product performance</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Verified purchases</th></tr></thead><tbody id="product-rows"></tbody></table></div><p class="fine">Product views and checkout starts: unavailable. Product enquiries: not stored by the website.</p></article>
+        <article class="panel"><h2>Revenue by currency</h2><div id="revenue"></div><p class="fine">Gross paid order totals only; each currency stays separate. This is not profit. Organic attribution and refunds are unavailable.</p></article>
+        <article class="panel"><h2>Market activity</h2><div id="markets" class="unavailable">Country-level store purchases are not recorded. Search Console countries require a CSV export.</div></article>
+        <article class="panel"><h2>SEO issue register & content</h2><p>Import a weekly JSON report downloaded from the private CI artifact. Imported issues stay in this browser’s local storage and are visible only after admin access is verified.</p><label class="upload">SEO health report JSON <input id="seo-report-file" type="file" accept=".json,application/json"></label> <button id="export-seo-issues" class="secondary">Export issue register</button><p id="seo-report-status" role="status" class="fine">No weekly report imported.</p><div class="table-wrap"><table><thead><tr><th>Finding</th><th>URL</th><th>Severity</th><th>Status</th><th>Evidence / action</th><th>Verified</th><th></th></tr></thead><tbody id="issue-rows"></tbody></table></div><p>Use the private <a href="/seo-content.html">content workspace</a> for editorial status. Search Console performance and indexing require a verified export; the public audit does not invent those metrics.</p></article>
+      </section>
+      <section class="panel definitions"><h2>Metric definitions</h2><dl><dt>Search clicks / impressions</dt><dd>Google Search Console counts; they are not website sessions.</dd><dt>CTR</dt><dd>Search clicks divided by impressions in the imported rows.</dd><dt>Average position</dt><dd>Impression-weighted Search Console position when provided.</dd><dt>Verified purchases</dt><dd>Orders marked paid in the live store and not revoked.</dd><dt>Gross sales</dt><dd>Sum of stored paid order amounts in that currency; no costs or refunds deducted.</dd><dt>Visitors, views, enquiries, conversion, refunds and organic-attributed revenue</dt><dd>Unavailable until a verified compatible data source exists.</dd></dl></section>
+      <section class="panel exports"><h2>Reports</h2><button id="export-search" class="secondary">Search performance CSV</button><button id="export-weekly" class="secondary">Weekly SEO CSV</button><button id="export-monthly" class="secondary">Monthly acquisition CSV</button><button id="export-sales" class="secondary">Sales summary CSV</button><button id="export-products" class="secondary">Product performance CSV</button><button id="export-markets" class="secondary">Country activity CSV</button><button id="export-conversion" class="secondary">Conversion status CSV</button><button id="export-issues" class="secondary">SEO issue register CSV</button><span id="updated-at" class="fine"></span></section>
+      <p id="comparison-results" class="notice" hidden></p>
+    </section>
+  </main>
+  <footer>BGM Digital Solutions · Private administrative reporting</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Private SEO Content Workspace | BGM Digital Solutions</title>
+  <link rel="stylesheet" href="/seo-content.css">
+  <script src="/seo-content.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a href="/" aria-label="BGM Digital Solutions home">BGM Digital Solutions</a><p>Private SEO content workspace</p></header>
+    <section id="login-panel" class="panel login-panel" aria-labelledby="login-title">
+      <h1 id="login-title">Sign in to the content workspace</h1>
+      <p>Use the SEO workspace credential configured by the site owner. Drafts stay private and are never published from this workspace.</p>
+      <form id="login-form"><label for="admin-secret">Workspace credential</label><input id="admin-secret" type="password" autocomplete="current-password" required><button class="primary" type="submit">Open workspace</button></form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+    <section id="workspace" hidden>
+      <header class="workspace-heading"><div><p class="eyebrow">Draft preparation and editorial planning</p><h1>SEO content workspace</h1><p>Research → Draft → Quality review → Human approval. Approval marks publication eligibility; it does not publish content.</p></div><button id="logout" class="quiet" type="button">Lock workspace</button></header>
+      <div class="toolbar"><button id="new-item" class="primary" type="button">New draft</button><button id="export-items" type="button">Export drafts</button><label class="import-button">Import drafts<input id="import-items" type="file" accept="application/json,.json"></label><span id="workspace-message" role="status"></span></div>
+      <div class="layout">
+        <aside class="panel items-panel"><h2>Drafts</h2><label for="item-filter">Filter drafts</label><input id="item-filter" type="search" placeholder="Search titles, products or keywords"><div id="item-list" class="item-list"></div></aside>
+        <section class="panel editor-panel" aria-labelledby="editor-title"><h2 id="editor-title">Prepare content</h2>
+          <form id="content-form">
+            <div class="form-grid">
+              <label>Content title<input name="title" maxlength="240" required></label>
+              <label>Content type<select name="contentType" required></select></label>
+              <label>Target product<select name="productId"><option value="">No product selected</option></select></label>
+              <label>Target audience<input name="targetAudience" maxlength="500" required></label>
+              <label>Primary keyword<input name="primaryKeyword" maxlength="200" required></label>
+              <label>Secondary keywords<textarea name="secondaryKeywords" rows="2" placeholder="One per line"></textarea></label>
+              <label>Search intent<select name="searchIntent" required><option value="informational">Informational</option><option value="commercial">Commercial</option><option value="transactional">Transactional</option><option value="navigational">Navigational</option></select></label>
+              <label>Fact verification<select name="factVerificationStatus" required><option value="unverified">Unverified</option><option value="needs_review">Needs review</option><option value="verified">Verified by human review</option></select></label>
+              <label class="wide">Draft content<textarea name="draftContent" rows="12" maxlength="20000" required></textarea></label>
+              <label class="wide">Source references (one URL per line)<textarea name="sourceReferences" rows="3" placeholder="https://..."></textarea></label>
+              <label>SEO title preview<input name="seoTitle" maxlength="240" required></label>
+              <label>Meta description preview<textarea name="metaDescription" rows="2" maxlength="500" required></textarea></label>
+              <label>Approval status<select name="approvalStatus" required><option value="research">Research</option><option value="draft">Draft</option><option value="in_review">Quality review</option><option value="approved">Human approved</option><option value="archived">Archived</option></select></label>
+              <label>Planned publication date<input name="publicationDate" type="date"></label>
+            </div>
+            <div class="actions"><button class="primary" type="submit">Save draft</button><button id="draft-prompt" type="button">Copy draft prompt</button><button id="review-prompt" type="button">Copy review prompt</button><span id="revision-label"></span></div>
+          </form>
+          <section class="quality" aria-labelledby="quality-title"><h3 id="quality-title">Quality review</h3><p id="quality-status">Save a draft to run the checks.</p><ul id="quality-list"></ul><p class="preview-label">Search preview</p><div class="search-preview"><strong id="preview-title">SEO title appears here</strong><p id="preview-description">Meta description appears here.</p></div></section>
+          <details class="history"><summary>Revision history</summary><ol id="revision-list"></ol></details>
+        </section>
+      </div>
+      <section class="panel calendar-panel"><div><p class="eyebrow">Planning only</p><h2>Editorial calendar</h2><p>Scheduled items remain unpublished until separately authorized and published through an approved release process.</p></div>
+        <form id="targets-form" class="targets"><label>Weekly target<input name="weeklyTarget" type="number" min="0" max="100" required></label><label>Monthly target<input name="monthlyTarget" type="number" min="0" max="500" required></label><button type="submit">Save targets</button></form>
+        <p id="calendar-summary"></p><ul id="calendar-list"></ul>
+      </section>
+      <section class="panel priorities"><h2>Product planning signals</h2><p>Product readiness uses published catalogue availability. Product-specific Search Console demand is not present in the verified Phase C evidence, so these are planning candidates, not proven keyword opportunities.</p><ul id="product-signals"></ul></section>
+    </section>
+  </main>
+  <footer>Unpublished content is private. No AI API is connected. No action on this page publishes or changes storefront content.</footer>
+</body>
+</html>

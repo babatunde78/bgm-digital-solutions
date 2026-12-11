@@ -11,8 +11,9 @@ if (quoteForm) {
   const brief = document.querySelector('#quote-brief');
   const status = document.querySelector('#quote-status');
   const fieldLabels = {
-    name:'Name', business:'Business or organization', email:'Email', country:'Country', industry:'Industry',
-    software:'Existing software', problem:'Current business problem', result:'Expected result',
+    name:'Name', business:'Business or organization', email:'Email', country:'Country', businessType:'Business type',
+    productInterest:'Product of interest', industry:'Industry', software:'Existing software',
+    customization:'Customization requirements', problem:'Current business problem', result:'Expected result',
     volume:'Transaction volume', date:'Preferred delivery date', budget:'Estimated budget'
   };
   quoteForm.addEventListener('input', event => {
@@ -38,6 +39,23 @@ if (quoteForm) {
     const nextBrief = lines.join('\n\n');
     if (!output.hidden && brief.value === nextBrief) return;
     brief.value = nextBrief;
+    const contactMethod = data.get('contactMethod') || 'email';
+    const share = document.querySelector('#share-brief');
+    const message = encodeURIComponent(nextBrief);
+    share.href = contactMethod === 'whatsapp'
+      ? 'https://wa.me/2349031921294?text=' + message
+      : 'mailto:bgmsolutionsdigital@gmail.com?subject=' + encodeURIComponent('Custom workflow enquiry') + '&body=' + message;
+    const analytics = (eventName, properties) => {
+      if (typeof fetch !== 'function') return;
+      fetch('/api/store-status', {
+        method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: eventName, ...properties })
+      }).catch(() => {});
+    };
+    analytics('service_enquiry_brief_prepared', { serviceId: String(data.get('service')) });
+    share.onclick = () => analytics('service_enquiry_contact_opened', {
+      serviceId: String(data.get('service')), contactMethod
+    });
     output.hidden = false;
     status.textContent = 'Brief prepared on this device. Share it with BGM to make the enquiry.';
     brief.focus();

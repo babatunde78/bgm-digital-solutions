@@ -22,7 +22,7 @@ test('school-fee page explains tested compatibility and keeps USD out of checkou
   assert.match(text, /16\.0.*13127/);
   assert.match(text, /worksheet protection.*not data security/i);
   assert.match(text, /manual.*print|print.*manual/i);
-  assert.match(text, /US\$7\.39/);
+  assert.match(text, /US\$39\.72/);
   assert.equal(dom.window.document.querySelector('#product-detail img').getAttribute('src'), 'assets/school-fee-reconciliation.jpg');
   dom.window.document.querySelector('.buy').click();
   assert.deepEqual([...dom.window.document.querySelectorAll('#checkout-currency option')].map(option => option.value), ['NGN']);

@@ -1,0 +1,14 @@
+.solution-page { padding-bottom: 4rem; }
+.solution-page section { margin-top: clamp(2rem, 5vw, 4rem); }
+.solution-breadcrumb { display: flex; flex-wrap: wrap; gap: .45rem .7rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.solution-breadcrumb li + li::before { content: "/"; margin-right: .7rem; }
+.solution-intro { max-width: 54rem; }
+.solution-intro .actions { margin-top: 1.25rem; }
+.solution-grid, .solution-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.solution-topics { list-style: none; padding: 0; }
+.solution-card { min-width: 0; border: 1px solid #cbd9d3; background: #fff; border-radius: .75rem; overflow: hidden; color: #16312c; }
+.solution-card-body, .solution-topics li { padding: 1rem; }
+.solution-card h3 { margin: 0 0 .6rem; }
+.solution-cover { aspect-ratio: 8 / 5; background: #edf4f0; }
+.solution-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.solution-reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

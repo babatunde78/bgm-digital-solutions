@@ -1,0 +1,2720 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05",
+  "marketContext": "Nigeria is the primary market stated by BGM. Geographic keyword demand is unverified.",
+  "searchConsoleContext": {
+    "available": true,
+    "source": "Google Search Console live Performance report observed in browser on 2026-12-05",
+    "property": "sc-domain:bgmsolutions.site",
+    "searchType": "Web",
+    "dateRange": {
+      "startDate": "2026-11-06",
+      "endDate": "2026-12-03",
+      "days": 28
+    },
+    "aggregateBaseline": {
+      "clicks": 14,
+      "impressions": 103,
+      "ctrPercent": 13.6,
+      "averagePosition": 5.9
+    },
+    "queryRowsAvailable": true,
+    "observedQueries": [
+      {
+        "query": "bgm solutions",
+        "classification": "branded",
+        "clicks": 10,
+        "impressions": 22
+      },
+      {
+        "query": "bgm solution",
+        "classification": "branded",
+        "clicks": 1,
+        "impressions": 4
+      },
+      {
+        "query": "bgm digital",
+        "classification": "branded",
+        "clicks": 0,
+        "impressions": 3
+      }
+    ],
+    "visibleQueryCoverage": {
+      "visibleRows": 3,
+      "visibleClicks": 11,
+      "visibleImpressions": 29,
+      "note": "Visible query rows do not account for all aggregate clicks or impressions. Do not infer missing query terms."
+    },
+    "topPageRows": [
+      {
+        "url": "https://www.bgmsolutions.site/",
+        "clicks": 12,
+        "impressions": 95
+      },
+      {
+        "url": "https://bgmsolutions.site/",
+        "clicks": 1,
+        "impressions": 2
+      },
+      {
+        "url": "http://www.bgmsolutions.site/",
+        "clicks": 1,
+        "impressions": 1
+      },
+      {
+        "url": "https://www.bgmsolutions.site/product.html?id=school-fee-reconciliation",
+        "clicks": 0,
+        "impressions": 12
+      },
+      {
+        "url": "https://www.bgmsolutions.site/#about",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "url": "https://www.bgmsolutions.site/#products",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "url": "https://www.bgmsolutions.site/#services",
+        "clicks": 0,
+        "impressions": 1
+      },
+      {
+        "url": "https://www.bgmsolutions.site/support.html",
+        "clicks": 0,
+        "impressions": 1
+      }
+    ],
+    "productPageEvidence": {
+      "path": "/product.html?id=school-fee-reconciliation",
+      "clicks": 0,
+      "impressions": 12
+    },
+    "interpretation": "Visible queries are branded. The page report shows product-page impressions, but the query-to-page association and product search terms were not inspected; product keyword suggestions remain unverified."
+  },
+  "records": [
+    {
+      "id": "product:nursing-mathematics-mastery",
+      "entityType": "product",
+      "productId": "nursing-mathematics-mastery",
+      "name": "Nursing Mathematics and Dosage Calculation Mastery Centre",
+      "canonicalPath": "/product.html?id=nursing-mathematics-mastery",
+      "relatedLandingPages": [
+        "/solutions/education/nursing-mathematics"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "nursing mathematics practice workbook"
+        ],
+        "secondary": [
+          "nursing mathematics and dosage calculation mastery centre",
+          "nursing education software"
+        ],
+        "longTail": [
+          "nursing mathematics practice workbook in Nigeria"
+        ],
+        "commercial": [
+          "nursing mathematics practice workbook price"
+        ],
+        "transactional": [
+          "buy nursing mathematics practice workbook",
+          "download nursing mathematics practice workbook"
+        ],
+        "informational": [
+          "how to choose a nursing mathematics practice workbook"
+        ],
+        "industrySpecific": [
+          "nursing education software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "nursing mathematics practice workbook for small businesses",
+          "nursing mathematics practice workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For undergraduate nursing and midwifery students, tutors, clinical instructors, exam candidates and nursing education institutions seeking structured offline mathematics practice.",
+      "metadataPreview": {
+        "title": "Nursing Mathematics and Dosage Calculation Mastery Centre | BGM Digital Solutions",
+        "description": "Offline Excel learning suite for nursing mathematics practice. NGN 25,000; approx. US$18.05 at the 4 Dec 2026 CBN NFEM closing rate."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:smartquote-offline",
+      "entityType": "product",
+      "productId": "smartquote-offline",
+      "name": "BGM SmartQuote Offline for Windows",
+      "canonicalPath": "/product.html?id=smartquote-offline",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/invoice-and-pdf-automation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "offline quotation and invoice software for Windows"
+        ],
+        "secondary": [
+          "bgm smartquote offline for windows",
+          "business software"
+        ],
+        "longTail": [
+          "offline quotation and invoice software for Windows in Nigeria"
+        ],
+        "commercial": [
+          "offline quotation and invoice software for Windows price"
+        ],
+        "transactional": [
+          "buy offline quotation and invoice software for Windows",
+          "download offline quotation and invoice software for Windows"
+        ],
+        "informational": [
+          "how to choose a offline quotation and invoice software for Windows"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "offline quotation and invoice software for Windows for small businesses",
+          "offline quotation and invoice software for Windows comparison"
+        ]
+      },
+      "overlapGroups": [
+        "quotation-and-invoice-tools"
+      ],
+      "customerProblemStatementDraft": "A one-time purchase of SmartQuote Offline, a local Windows x64 quoting and recordkeeping tool for one small business on one computer.",
+      "metadataPreview": {
+        "title": "BGM SmartQuote Offline for Windows | BGM Digital Solutions",
+        "description": "Price quotes, prepare pilot invoice PDFs and track payments locally on one Windows PC. NGN 24,900 one-time."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:sales-to-bank-reconciliation-assistant",
+      "entityType": "product",
+      "productId": "sales-to-bank-reconciliation-assistant",
+      "name": "Sales-to-Bank Reconciliation Assistant",
+      "canonicalPath": "/product.html?id=sales-to-bank-reconciliation-assistant",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/sales-to-bank-reconciliation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "sales to bank reconciliation workbook"
+        ],
+        "secondary": [
+          "sales-to-bank reconciliation assistant",
+          "business software"
+        ],
+        "longTail": [
+          "sales to bank reconciliation workbook in Nigeria"
+        ],
+        "commercial": [
+          "sales to bank reconciliation workbook price"
+        ],
+        "transactional": [
+          "buy sales to bank reconciliation workbook",
+          "download sales to bank reconciliation workbook"
+        ],
+        "informational": [
+          "how to choose a sales to bank reconciliation workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "sales to bank reconciliation workbook for small businesses",
+          "sales to bank reconciliation workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "settlement-reconciliation"
+      ],
+      "customerProblemStatementDraft": "For SMEs, retailers and accountants reconciling sales, processor transactions and bank deposits.",
+      "metadataPreview": {
+        "title": "Sales-to-Bank Reconciliation Assistant | BGM Digital Solutions",
+        "description": "Trace sales through processor batches, fees and bank credits in an offline Excel workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:interactive-customer-sales-order-receivables",
+      "entityType": "product",
+      "productId": "interactive-customer-sales-order-receivables",
+      "name": "Interactive Customer, Sales Order and Receivables Management System in Excel",
+      "canonicalPath": "/product.html?id=interactive-customer-sales-order-receivables",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/customer-debt-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "customer sales order and receivables Excel system"
+        ],
+        "secondary": [
+          "interactive customer, sales order and receivables management system in excel",
+          "business software"
+        ],
+        "longTail": [
+          "customer sales order and receivables Excel system in Nigeria"
+        ],
+        "commercial": [
+          "customer sales order and receivables Excel system price"
+        ],
+        "transactional": [
+          "buy customer sales order and receivables Excel system",
+          "download customer sales order and receivables Excel system"
+        ],
+        "informational": [
+          "how to choose a customer sales order and receivables Excel system"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "customer sales order and receivables Excel system for small businesses",
+          "customer sales order and receivables Excel system comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A linked customer-to-cash workbook for small wholesalers, service providers, distributors, project businesses and sellers.",
+      "metadataPreview": {
+        "title": "Interactive Customer, Sales Order and Receivables Management System in Excel | BGM Digital Solutions",
+        "description": "Link customer records, quotes, orders, invoices, payments and follow-ups; review open balances from one macro-free Excel system."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:budget-cashflow-planning",
+      "entityType": "product",
+      "productId": "budget-cashflow-planning",
+      "name": "Interactive Budgeting, Cashflow and Financial Planning Workbook",
+      "canonicalPath": "/product.html?id=budget-cashflow-planning",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/excel-accounting-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "business budgeting and cash flow Excel workbook"
+        ],
+        "secondary": [
+          "interactive budgeting, cashflow and financial planning workbook",
+          "business software"
+        ],
+        "longTail": [
+          "business budgeting and cash flow Excel workbook in Nigeria"
+        ],
+        "commercial": [
+          "business budgeting and cash flow Excel workbook price"
+        ],
+        "transactional": [
+          "buy business budgeting and cash flow Excel workbook",
+          "download business budgeting and cash flow Excel workbook"
+        ],
+        "informational": [
+          "how to choose a business budgeting and cash flow Excel workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "business budgeting and cash flow Excel workbook for small businesses",
+          "business budgeting and cash flow Excel workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A macro-free Excel planning and recordkeeping workbook for Nigerian small businesses and owner-managers.",
+      "metadataPreview": {
+        "title": "Interactive Budgeting, Cashflow and Financial Planning Workbook | BGM Digital Solutions",
+        "description": "Plan a small business budget, record cash activity once and review monthly cashflow in a macro-free Excel workbook. ₦15,000; approx. US$11.14 at the CBN reference rate dated 30 Oct 2026."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:interactive-sales-business-performance-tracker",
+      "entityType": "product",
+      "productId": "interactive-sales-business-performance-tracker",
+      "name": "Interactive Sales and Business Performance Tracker in Excel",
+      "canonicalPath": "/product.html?id=interactive-sales-business-performance-tracker",
+      "relatedLandingPages": [
+        "/solutions/business-operations/offline-excel-business-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "sales performance tracker Excel workbook"
+        ],
+        "secondary": [
+          "interactive sales and business performance tracker in excel",
+          "business software"
+        ],
+        "longTail": [
+          "sales performance tracker Excel workbook in Nigeria"
+        ],
+        "commercial": [
+          "sales performance tracker Excel workbook price"
+        ],
+        "transactional": [
+          "buy sales performance tracker Excel workbook",
+          "download sales performance tracker Excel workbook"
+        ],
+        "informational": [
+          "how to choose a sales performance tracker Excel workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "sales performance tracker Excel workbook for small businesses",
+          "sales performance tracker Excel workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For small businesses, retailers, distributors, service firms and owner-managers who need to understand what is selling, which customers return and where gross profit or targets need attention.",
+      "metadataPreview": {
+        "title": "Interactive Sales and Business Performance Tracker in Excel | BGM Digital Solutions",
+        "description": "Record sales once, review margins and returns, compare targets, and investigate customers and products in a macro-free Excel workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:interactive-inventory-stock",
+      "entityType": "product",
+      "productId": "interactive-inventory-stock",
+      "name": "Interactive Inventory and Stock Management System in Excel",
+      "canonicalPath": "/product.html?id=interactive-inventory-stock",
+      "relatedLandingPages": [
+        "/solutions/inventory-and-retail/inventory-and-reorder-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "inventory and stock management Excel workbook"
+        ],
+        "secondary": [
+          "interactive inventory and stock management system in excel",
+          "business software"
+        ],
+        "longTail": [
+          "inventory and stock management Excel workbook in Nigeria"
+        ],
+        "commercial": [
+          "inventory and stock management Excel workbook price"
+        ],
+        "transactional": [
+          "buy inventory and stock management Excel workbook",
+          "download inventory and stock management Excel workbook"
+        ],
+        "informational": [
+          "how to choose a inventory and stock management Excel workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "inventory and stock management Excel workbook for small businesses",
+          "inventory and stock management Excel workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Track stock by SKU and location with a protected movement-led balance.",
+      "metadataPreview": {
+        "title": "Interactive Inventory and Stock Management System in Excel | BGM Digital Solutions",
+        "description": "Track receipts, sales, returns, stock counts and reorder needs across locations in one offline Excel workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:rent-collection-owner-payout-manager",
+      "entityType": "product",
+      "productId": "rent-collection-owner-payout-manager",
+      "name": "BGM Rent Collection & Owner Payout Manager",
+      "canonicalPath": "/product.html?id=rent-collection-owner-payout-manager",
+      "relatedLandingPages": [
+        "/solutions/property-and-rent/rental-property-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "rent collection and owner payout workbook"
+        ],
+        "secondary": [
+          "bgm rent collection & owner payout manager",
+          "business software"
+        ],
+        "longTail": [
+          "rent collection and owner payout workbook in Nigeria"
+        ],
+        "commercial": [
+          "rent collection and owner payout workbook price"
+        ],
+        "transactional": [
+          "buy rent collection and owner payout workbook",
+          "download rent collection and owner payout workbook"
+        ],
+        "informational": [
+          "how to choose a rent collection and owner payout workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "rent collection and owner payout workbook for small businesses",
+          "rent collection and owner payout workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "rental-management"
+      ],
+      "customerProblemStatementDraft": "For property managers and letting agents who collect rent directly from tenants.",
+      "metadataPreview": {
+        "title": "BGM Rent Collection & Owner Payout Manager | BGM Digital Solutions",
+        "description": "Allocate tenant receipts, review rent arrears and track owner payouts in one offline Excel workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:rental-payout-dashboard",
+      "entityType": "product",
+      "productId": "rental-payout-dashboard",
+      "name": "BGM Rental Payout Dashboard",
+      "canonicalPath": "/product.html?id=rental-payout-dashboard",
+      "relatedLandingPages": [
+        "/solutions/property-and-rent/rental-property-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "short-let rental payout reconciliation dashboard"
+        ],
+        "secondary": [
+          "bgm rental payout dashboard",
+          "business tools"
+        ],
+        "longTail": [
+          "short-let rental payout reconciliation dashboard in Nigeria"
+        ],
+        "commercial": [
+          "short-let rental payout reconciliation dashboard price"
+        ],
+        "transactional": [
+          "buy short-let rental payout reconciliation dashboard",
+          "download short-let rental payout reconciliation dashboard"
+        ],
+        "informational": [
+          "how to choose a short-let rental payout reconciliation dashboard"
+        ],
+        "industrySpecific": [
+          "business tools"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "short-let rental payout reconciliation dashboard for small businesses",
+          "short-let rental payout reconciliation dashboard comparison"
+        ]
+      },
+      "overlapGroups": [
+        "rental-management"
+      ],
+      "customerProblemStatementDraft": "For short-let managers who need to connect platform payouts and booking activity to bank receipts and prepare monthly owner statements.",
+      "metadataPreview": {
+        "title": "BGM Rental Payout Dashboard | BGM Digital Solutions",
+        "description": "Reconcile short-let payouts, close the month and prepare owner statements in an offline dashboard."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:herbal-plant-research-workbook",
+      "entityType": "product",
+      "productId": "herbal-plant-research-workbook",
+      "name": "Integrated Herbal Plant and Ethnobotanical Research Workbook",
+      "canonicalPath": "/product.html?id=herbal-plant-research-workbook",
+      "relatedLandingPages": [
+        "/solutions/education/academic-research-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "herbal plant research workbook"
+        ],
+        "secondary": [
+          "integrated herbal plant and ethnobotanical research workbook",
+          "business software"
+        ],
+        "longTail": [
+          "herbal plant research workbook in Nigeria"
+        ],
+        "commercial": [
+          "herbal plant research workbook price"
+        ],
+        "transactional": [
+          "buy herbal plant research workbook",
+          "download herbal plant research workbook"
+        ],
+        "informational": [
+          "how to choose a herbal plant research workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "herbal plant research workbook for small businesses",
+          "herbal plant research workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For university and postgraduate researchers, pharmacognosists, ethnobotanists, natural-product researchers and herbal-product R&D teams.",
+      "metadataPreview": {
+        "title": "Integrated Herbal Plant and Ethnobotanical Research Workbook | BGM Digital Solutions",
+        "description": "Connect ethnobotanical research records in Excel and an offline, browser-based local workspace."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:questionnaire-research-design-alignment",
+      "entityType": "product",
+      "productId": "questionnaire-research-design-alignment",
+      "name": "Questionnaire Research Design Alignment Pack",
+      "canonicalPath": "/product.html?id=questionnaire-research-design-alignment",
+      "relatedLandingPages": [
+        "/solutions/education/academic-research-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "questionnaire research design alignment pack"
+        ],
+        "secondary": [
+          "questionnaire research design alignment pack",
+          "research tools"
+        ],
+        "longTail": [
+          "questionnaire research design alignment pack in Nigeria"
+        ],
+        "commercial": [
+          "questionnaire research design alignment pack price"
+        ],
+        "transactional": [
+          "buy questionnaire research design alignment pack",
+          "download questionnaire research design alignment pack"
+        ],
+        "informational": [
+          "how to choose a questionnaire research design alignment pack"
+        ],
+        "industrySpecific": [
+          "research tools"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "questionnaire research design alignment pack for small businesses",
+          "questionnaire research design alignment pack comparison"
+        ]
+      },
+      "overlapGroups": [
+        "research-workflows"
+      ],
+      "customerProblemStatementDraft": "Plan your first questionnaire-based study with 11 editable worksheets and printable A4 copies.",
+      "metadataPreview": {
+        "title": "Questionnaire Research Design Alignment Pack | BGM Digital Solutions",
+        "description": "Connect research questions, variables, questionnaire items and proposed analyses before collecting responses."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:questionnaire-scale-scoring",
+      "entityType": "product",
+      "productId": "questionnaire-scale-scoring",
+      "name": "Questionnaire Scale Scoring & Descriptive Results Workbook",
+      "canonicalPath": "/product.html?id=questionnaire-scale-scoring",
+      "relatedLandingPages": [
+        "/solutions/education/academic-research-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "questionnaire scale scoring workbook"
+        ],
+        "secondary": [
+          "questionnaire scale scoring & descriptive results workbook",
+          "research tools"
+        ],
+        "longTail": [
+          "questionnaire scale scoring workbook in Nigeria"
+        ],
+        "commercial": [
+          "questionnaire scale scoring workbook price"
+        ],
+        "transactional": [
+          "buy questionnaire scale scoring workbook",
+          "download questionnaire scale scoring workbook"
+        ],
+        "informational": [
+          "how to choose a questionnaire scale scoring workbook"
+        ],
+        "industrySpecific": [
+          "research tools"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "questionnaire scale scoring workbook for small businesses",
+          "questionnaire scale scoring workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "research-workflows"
+      ],
+      "customerProblemStatementDraft": "For researchers who have a documented questionnaire scoring specification.",
+      "metadataPreview": {
+        "title": "Questionnaire Scale Scoring & Descriptive Results Workbook | BGM Digital Solutions",
+        "description": "Score questionnaire responses using documented rules. Use the offline guided companion or the native Excel scoring workbook. NGN 15,000; approx. US$10.76 at the 24 Nov 2026 CBN reference rate."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:questionnaire-data-checking",
+      "entityType": "product",
+      "productId": "questionnaire-data-checking",
+      "name": "Questionnaire Data Checking & Correction Workbook",
+      "canonicalPath": "/product.html?id=questionnaire-data-checking",
+      "relatedLandingPages": [
+        "/solutions/education/academic-research-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "questionnaire data checking workbook"
+        ],
+        "secondary": [
+          "questionnaire data checking & correction workbook",
+          "research tools"
+        ],
+        "longTail": [
+          "questionnaire data checking workbook in Nigeria"
+        ],
+        "commercial": [
+          "questionnaire data checking workbook price"
+        ],
+        "transactional": [
+          "buy questionnaire data checking workbook",
+          "download questionnaire data checking workbook"
+        ],
+        "informational": [
+          "how to choose a questionnaire data checking workbook"
+        ],
+        "industrySpecific": [
+          "research tools"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "questionnaire data checking workbook for small businesses",
+          "questionnaire data checking workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "research-workflows"
+      ],
+      "customerProblemStatementDraft": "A guided data checking package for first-time student researchers preparing one-row-per-respondent questionnaire data.",
+      "metadataPreview": {
+        "title": "Questionnaire Data Checking & Correction Workbook | BGM Digital Solutions",
+        "description": "Check questionnaire responses, record correction decisions and review the resulting dataset in Excel."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:nigeria-small-employer-payroll",
+      "entityType": "product",
+      "productId": "nigeria-small-employer-payroll",
+      "name": "Nigeria Small-Employer Payroll & Payslips Workbook",
+      "canonicalPath": "/product.html?id=nigeria-small-employer-payroll",
+      "relatedLandingPages": [
+        "/solutions/business-operations/payroll-and-payslips"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "Nigeria small business payroll and payslips workbook"
+        ],
+        "secondary": [
+          "nigeria small-employer payroll & payslips workbook",
+          "business software"
+        ],
+        "longTail": [
+          "Nigeria small business payroll and payslips workbook in Nigeria"
+        ],
+        "commercial": [
+          "Nigeria small business payroll and payslips workbook price"
+        ],
+        "transactional": [
+          "buy Nigeria small business payroll and payslips workbook",
+          "download Nigeria small business payroll and payslips workbook"
+        ],
+        "informational": [
+          "how to choose a Nigeria small business payroll and payslips workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "Nigeria small business payroll and payslips workbook for small businesses",
+          "Nigeria small business payroll and payslips workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Version 1.1 includes a clean macro-free workbook, a fictional demonstration workbook and a separate Power Query edition for local CSV and named-table Excel imports.",
+      "metadataPreview": {
+        "title": "Nigeria Small-Employer Payroll & Payslips Workbook | BGM Digital Solutions",
+        "description": "Run monthly payroll for up to 100 staff, review deductions and prepare individual payslips in Excel."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:client-pack-assembler",
+      "entityType": "product",
+      "productId": "client-pack-assembler",
+      "name": "BGM Client Pack Assembler",
+      "canonicalPath": "/product.html?id=client-pack-assembler",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/invoice-and-pdf-automation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "client document pack assembler"
+        ],
+        "secondary": [
+          "bgm client pack assembler",
+          "business software"
+        ],
+        "longTail": [
+          "client document pack assembler in Nigeria"
+        ],
+        "commercial": [
+          "client document pack assembler price"
+        ],
+        "transactional": [
+          "buy client document pack assembler",
+          "download client document pack assembler"
+        ],
+        "informational": [
+          "how to choose a client document pack assembler"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "client document pack assembler for small businesses",
+          "client document pack assembler comparison"
+        ]
+      },
+      "overlapGroups": [
+        "quotation-and-invoice-tools"
+      ],
+      "customerProblemStatementDraft": "A local Windows desktop utility for small accounting and professional-services teams that repeatedly assemble client or project PDFs.",
+      "metadataPreview": {
+        "title": "BGM Client Pack Assembler | BGM Digital Solutions",
+        "description": "Turn an Excel or CSV client list into ordered, reviewable PDF packs with preflight checks and a clear processing log."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:sales-settlement-reconciler",
+      "entityType": "product",
+      "productId": "sales-settlement-reconciler",
+      "name": "Sales & Settlement Reconciler",
+      "canonicalPath": "/product.html?id=sales-settlement-reconciler",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/sales-to-bank-reconciliation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "sales and settlement reconciliation software"
+        ],
+        "secondary": [
+          "sales & settlement reconciler",
+          "business software"
+        ],
+        "longTail": [
+          "sales and settlement reconciliation software in Nigeria"
+        ],
+        "commercial": [
+          "sales and settlement reconciliation software price"
+        ],
+        "transactional": [
+          "buy sales and settlement reconciliation software",
+          "download sales and settlement reconciliation software"
+        ],
+        "informational": [
+          "how to choose a sales and settlement reconciliation software"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "sales and settlement reconciliation software for small businesses",
+          "sales and settlement reconciliation software comparison"
+        ]
+      },
+      "overlapGroups": [
+        "settlement-reconciliation"
+      ],
+      "customerProblemStatementDraft": "A local Windows desktop utility for accountants comparing a sales-register .xlsx file with a bank or payment-settlement .xlsx export.",
+      "metadataPreview": {
+        "title": "Sales & Settlement Reconciler | BGM Digital Solutions",
+        "description": "Review sales-register and bank or settlement matches locally, with clear exceptions and manual confirmation for ambiguous pairs."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:furniture-quote-invoice",
+      "entityType": "product",
+      "productId": "furniture-quote-invoice",
+      "name": "Workshop Quote-to-Invoice Workbook",
+      "canonicalPath": "/product.html?id=furniture-quote-invoice",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/invoice-and-pdf-automation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "furniture quote and invoice workbook"
+        ],
+        "secondary": [
+          "workshop quote-to-invoice workbook",
+          "business software"
+        ],
+        "longTail": [
+          "furniture quote and invoice workbook in Nigeria"
+        ],
+        "commercial": [
+          "furniture quote and invoice workbook price"
+        ],
+        "transactional": [
+          "buy furniture quote and invoice workbook",
+          "download furniture quote and invoice workbook"
+        ],
+        "informational": [
+          "how to choose a furniture quote and invoice workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "furniture quote and invoice workbook for small businesses",
+          "furniture quote and invoice workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "quotation-and-invoice-tools"
+      ],
+      "customerProblemStatementDraft": "A macro-free Excel workbook for small Nigerian custom-furniture workshops.",
+      "metadataPreview": {
+        "title": "Workshop Quote-to-Invoice Workbook | BGM Digital Solutions",
+        "description": "Cost custom furniture jobs, revise quotes and track staged invoices with one editable offline workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:contractor-cash-flow-planner",
+      "entityType": "product",
+      "productId": "contractor-cash-flow-planner",
+      "name": "Contractor Cash Flow Planner for Nigeria (Excel)",
+      "canonicalPath": "/product.html?id=contractor-cash-flow-planner",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/excel-accounting-tools"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "contractor cash flow planner for Nigeria"
+        ],
+        "secondary": [
+          "contractor cash flow planner for nigeria (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "contractor cash flow planner for Nigeria in Nigeria"
+        ],
+        "commercial": [
+          "contractor cash flow planner for Nigeria price"
+        ],
+        "transactional": [
+          "buy contractor cash flow planner for Nigeria",
+          "download contractor cash flow planner for Nigeria"
+        ],
+        "informational": [
+          "how to choose a contractor cash flow planner for Nigeria"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "contractor cash flow planner for Nigeria for small businesses",
+          "contractor cash flow planner for Nigeria comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For small Nigerian installation and construction businesses planning when cash may be needed before and between customer payment milestones.",
+      "metadataPreview": {
+        "title": "Contractor Cash Flow Planner for Nigeria (Excel) | BGM Digital Solutions",
+        "description": "Plan cash needed between customer deposits, project milestones, retention releases and supplier payments in a rolling 13-week view."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:social-seller-bookkeeping",
+      "entityType": "product",
+      "productId": "social-seller-bookkeeping",
+      "name": "Social Seller Books & Settlement Check (Excel)",
+      "canonicalPath": "/product.html?id=social-seller-bookkeeping",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/sales-to-bank-reconciliation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "social seller bookkeeping and settlement workbook"
+        ],
+        "secondary": [
+          "social seller books & settlement check (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "social seller bookkeeping and settlement workbook in Nigeria"
+        ],
+        "commercial": [
+          "social seller bookkeeping and settlement workbook price"
+        ],
+        "transactional": [
+          "buy social seller bookkeeping and settlement workbook",
+          "download social seller bookkeeping and settlement workbook"
+        ],
+        "informational": [
+          "how to choose a social seller bookkeeping and settlement workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "social seller bookkeeping and settlement workbook for small businesses",
+          "social seller bookkeeping and settlement workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "settlement-reconciliation"
+      ],
+      "customerProblemStatementDraft": "An offline Excel bookkeeping workbook for Nigerian Instagram and WhatsApp sellers who record orders manually and receive money through Paystack, bank transfer, cash or cash on delivery.",
+      "metadataPreview": {
+        "title": "Social Seller Books & Settlement Check (Excel) | BGM Digital Solutions",
+        "description": "Track delivered orders, match customer payments and reconcile Paystack payouts without counting settlement transfers as new sales."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:training-certificate-generator",
+      "entityType": "product",
+      "productId": "training-certificate-generator",
+      "name": "BGM Training Certificate & Letter Generator",
+      "canonicalPath": "/product.html?id=training-certificate-generator",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/invoice-and-pdf-automation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "training certificate and letter generator"
+        ],
+        "secondary": [
+          "bgm training certificate & letter generator",
+          "business software"
+        ],
+        "longTail": [
+          "training certificate and letter generator in Nigeria"
+        ],
+        "commercial": [
+          "training certificate and letter generator price"
+        ],
+        "transactional": [
+          "buy training certificate and letter generator",
+          "download training certificate and letter generator"
+        ],
+        "informational": [
+          "how to choose a training certificate and letter generator"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "training certificate and letter generator for small businesses",
+          "training certificate and letter generator comparison"
+        ]
+      },
+      "overlapGroups": [
+        "quotation-and-invoice-tools"
+      ],
+      "customerProblemStatementDraft": "Create participant certificates and completion letters from an Excel roster with a local Windows desktop app.",
+      "metadataPreview": {
+        "title": "BGM Training Certificate & Letter Generator | BGM Digital Solutions",
+        "description": "Create certificates and completion letters from an Excel roster with 30 selectable designs and local batch PDF output."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:rental-income-arrears-ledger",
+      "entityType": "product",
+      "productId": "rental-income-arrears-ledger",
+      "name": "Nigeria Rent & Property Ledger Workbook",
+      "canonicalPath": "/product.html?id=rental-income-arrears-ledger",
+      "relatedLandingPages": [
+        "/solutions/property-and-rent/rental-property-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "Nigeria rent and property arrears ledger"
+        ],
+        "secondary": [
+          "nigeria rent & property ledger workbook",
+          "business software"
+        ],
+        "longTail": [
+          "Nigeria rent and property arrears ledger in Nigeria"
+        ],
+        "commercial": [
+          "Nigeria rent and property arrears ledger price"
+        ],
+        "transactional": [
+          "buy Nigeria rent and property arrears ledger",
+          "download Nigeria rent and property arrears ledger"
+        ],
+        "informational": [
+          "how to choose a Nigeria rent and property arrears ledger"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "Nigeria rent and property arrears ledger for small businesses",
+          "Nigeria rent and property arrears ledger comparison"
+        ]
+      },
+      "overlapGroups": [
+        "rental-management"
+      ],
+      "customerProblemStatementDraft": "A macro-free Excel workbook for small Nigerian landlords and property managers.",
+      "metadataPreview": {
+        "title": "Nigeria Rent & Property Ledger Workbook | BGM Digital Solutions",
+        "description": "Track rent due, tenant payments, arrears, service charges, deposits, property expenses and landlord payouts in one offline workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:drinks-stock-customer-book",
+      "entityType": "product",
+      "productId": "drinks-stock-customer-book",
+      "name": "BGM Drinks Stock & Customer Book",
+      "canonicalPath": "/product.html?id=drinks-stock-customer-book",
+      "relatedLandingPages": [
+        "/solutions/inventory-and-retail/inventory-and-reorder-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "drinks stock and customer credit workbook"
+        ],
+        "secondary": [
+          "bgm drinks stock & customer book",
+          "business software"
+        ],
+        "longTail": [
+          "drinks stock and customer credit workbook in Nigeria"
+        ],
+        "commercial": [
+          "drinks stock and customer credit workbook price"
+        ],
+        "transactional": [
+          "buy drinks stock and customer credit workbook",
+          "download drinks stock and customer credit workbook"
+        ],
+        "informational": [
+          "how to choose a drinks stock and customer credit workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "drinks stock and customer credit workbook for small businesses",
+          "drinks stock and customer credit workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Track beverage stock, customer credit and returnable bottles or crates in an offline Excel workbook for one depot.",
+      "metadataPreview": {
+        "title": "BGM Drinks Stock & Customer Book | BGM Digital Solutions",
+        "description": "Track beverage stock, customer credit and returnable bottles or crates in one offline Excel workbook."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:bakery-recipe-costing",
+      "entityType": "product",
+      "productId": "bakery-recipe-costing",
+      "name": "Bakery & Catering Recipe Costing Workbook",
+      "canonicalPath": "/product.html?id=bakery-recipe-costing",
+      "relatedLandingPages": [
+        "/solutions/business-operations/offline-excel-business-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "bakery recipe costing workbook"
+        ],
+        "secondary": [
+          "bakery & catering recipe costing workbook",
+          "business software"
+        ],
+        "longTail": [
+          "bakery recipe costing workbook in Nigeria"
+        ],
+        "commercial": [
+          "bakery recipe costing workbook price"
+        ],
+        "transactional": [
+          "buy bakery recipe costing workbook",
+          "download bakery recipe costing workbook"
+        ],
+        "informational": [
+          "how to choose a bakery recipe costing workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "bakery recipe costing workbook for small businesses",
+          "bakery recipe costing workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For Nigerian small bakers and caterers who want to update an ingredient purchase and see which products may need repricing.",
+      "metadataPreview": {
+        "title": "Bakery & Catering Recipe Costing Workbook | BGM Digital Solutions",
+        "description": "Offline recipe costing that connects actual pack prices, nested recipes, repricing checks and saved order costs."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:aluminium-job-costing",
+      "entityType": "product",
+      "productId": "aluminium-job-costing",
+      "name": "Aluminium Job Costing Workbook",
+      "canonicalPath": "/product.html?id=aluminium-job-costing",
+      "relatedLandingPages": [
+        "/solutions/business-operations/offline-excel-business-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "aluminium job costing workbook"
+        ],
+        "secondary": [
+          "aluminium job costing workbook",
+          "business software"
+        ],
+        "longTail": [
+          "aluminium job costing workbook in Nigeria"
+        ],
+        "commercial": [
+          "aluminium job costing workbook price"
+        ],
+        "transactional": [
+          "buy aluminium job costing workbook",
+          "download aluminium job costing workbook"
+        ],
+        "informational": [
+          "how to choose a aluminium job costing workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "aluminium job costing workbook for small businesses",
+          "aluminium job costing workbook comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "For small aluminium window and door fabricators in Nigeria who want one commercial record from measurements to quotation and job review.",
+      "metadataPreview": {
+        "title": "Aluminium Job Costing Workbook | BGM Digital Solutions",
+        "description": "Connect site measurements, editable costing rules, preserved quote versions, approved variations and actual job profit in offline Excel."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:school-fee-reconciliation",
+      "entityType": "product",
+      "productId": "school-fee-reconciliation",
+      "name": "Interactive Secondary School Management and Fees System for Nigeria and Other African Schools",
+      "canonicalPath": "/product.html?id=school-fee-reconciliation",
+      "relatedLandingPages": [
+        "/solutions/education/school-fees-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "school fees management system for Nigeria"
+        ],
+        "secondary": [
+          "interactive secondary school management and fees system for nigeria and other african schools",
+          "business software"
+        ],
+        "longTail": [
+          "school fees management system for Nigeria in Nigeria"
+        ],
+        "commercial": [
+          "school fees management system for Nigeria price"
+        ],
+        "transactional": [
+          "buy school fees management system for Nigeria",
+          "download school fees management system for Nigeria"
+        ],
+        "informational": [
+          "how to choose a school fees management system for Nigeria"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "school fees management system for Nigeria for small businesses",
+          "school fees management system for Nigeria comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "An offline-first school operations bundle for Nigerian and other African private secondary schools.",
+      "metadataPreview": {
+        "title": "Interactive Secondary School Management and Fees System for Nigeria and Other African Schools | BGM Digital Solutions",
+        "description": "Manage student records, school-fee billing, payments and balances through an offline browser app and Excel workbooks."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      },
+      "searchConsolePageFilter": {
+        "displayedStartDate": "2026-11-05",
+        "displayedEndDate": "2026-12-03",
+        "clicks": 0,
+        "impressions": 12,
+        "ctrPercent": 0,
+        "averagePosition": 7.4,
+        "visibleQueryRows": 0,
+        "note": "The three-month selection contained only this available date span; no older results were shown."
+      },
+      "metadataRecommendationDraft": {
+        "approvalStatus": "pending",
+        "title": "School Fees Management System for Secondary Schools | BGM",
+        "description": "Manage student records, school-fee billing, payments and balances with BGM?s offline-first browser app and Excel workbooks for private secondary schools.",
+        "basis": "Shorter category-first wording is a readability proposal based on verified product facts. The 12 impressions and zero visible query rows are too little evidence to infer search intent or promise a click improvement.",
+        "publishCondition": "Review against future query-to-page evidence and approve before publishing."
+      }
+    },
+    {
+      "id": "product:paint-job-ledger",
+      "entityType": "product",
+      "productId": "paint-job-ledger",
+      "name": "Paint Job Ledger: Residential Painting Estimates & Job Costs (Excel)",
+      "canonicalPath": "/product.html?id=paint-job-ledger",
+      "relatedLandingPages": [
+        "/solutions/business-operations/offline-excel-business-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "painting job estimates and cost ledger"
+        ],
+        "secondary": [
+          "paint job ledger: residential painting estimates & job costs (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "painting job estimates and cost ledger in Nigeria"
+        ],
+        "commercial": [
+          "painting job estimates and cost ledger price"
+        ],
+        "transactional": [
+          "buy painting job estimates and cost ledger",
+          "download painting job estimates and cost ledger"
+        ],
+        "informational": [
+          "how to choose a painting job estimates and cost ledger"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "painting job estimates and cost ledger for small businesses",
+          "painting job estimates and cost ledger comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A macro-free Excel workbook for small residential painting contractors.",
+      "metadataPreview": {
+        "title": "Paint Job Ledger: Residential Painting Estimates & Job Costs (Excel) | BGM Digital Solutions",
+        "description": "Turn room measurements into a reviewable painting estimate, track approved changes and compare estimated costs with job results."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:rent-clear",
+      "entityType": "product",
+      "productId": "rent-clear",
+      "name": "Rent Clear: Rental Payment Allocation Ledger (Excel)",
+      "canonicalPath": "/product.html?id=rent-clear",
+      "relatedLandingPages": [
+        "/solutions/property-and-rent/rental-property-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "rental payment allocation ledger"
+        ],
+        "secondary": [
+          "rent clear: rental payment allocation ledger (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "rental payment allocation ledger in Nigeria"
+        ],
+        "commercial": [
+          "rental payment allocation ledger price"
+        ],
+        "transactional": [
+          "buy rental payment allocation ledger",
+          "download rental payment allocation ledger"
+        ],
+        "informational": [
+          "how to choose a rental payment allocation ledger"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "rental payment allocation ledger for small businesses",
+          "rental payment allocation ledger comparison"
+        ]
+      },
+      "overlapGroups": [
+        "rental-management"
+      ],
+      "customerProblemStatementDraft": "Rent Clear is a macro-free Excel workbook for landlords managing monthly, quarterly or annual rent, including partial and irregular payments.",
+      "metadataPreview": {
+        "title": "Rent Clear: Rental Payment Allocation Ledger (Excel) | BGM Digital Solutions",
+        "description": "Track rent due, partial payments, explicit allocations and property cash flow for 1–20 units. Windows-tested Excel release candidate."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:batch-and-balance",
+      "entityType": "product",
+      "productId": "batch-and-balance",
+      "name": "Batch & Balance",
+      "canonicalPath": "/product.html?id=batch-and-balance",
+      "relatedLandingPages": [
+        "/solutions/business-operations/offline-excel-business-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "batch and balance workbook for business records"
+        ],
+        "secondary": [
+          "batch & balance",
+          "business tools"
+        ],
+        "longTail": [
+          "batch and balance workbook for business records in Nigeria"
+        ],
+        "commercial": [
+          "batch and balance workbook for business records price"
+        ],
+        "transactional": [
+          "buy batch and balance workbook for business records",
+          "download batch and balance workbook for business records"
+        ],
+        "informational": [
+          "how to choose a batch and balance workbook for business records"
+        ],
+        "industrySpecific": [
+          "business tools"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "batch and balance workbook for business records for small businesses",
+          "batch and balance workbook for business records comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Batch & Balance helps custom cake sellers and small home bakeries understand what an order takes to make before quoting—and learn from the actual result after fulfilment.",
+      "metadataPreview": {
+        "title": "Batch & Balance | BGM Digital Solutions",
+        "description": "See the full cost of custom cake orders, plan whole batches, prepare customer quotes and learn from actual results."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:campus-bursary-documents",
+      "entityType": "product",
+      "productId": "campus-bursary-documents",
+      "name": "Campus Bursary Documents",
+      "canonicalPath": "/product.html?id=campus-bursary-documents",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "university bursary document generator"
+        ],
+        "secondary": [
+          "campus bursary documents",
+          "business software"
+        ],
+        "longTail": [
+          "university bursary document generator in Nigeria"
+        ],
+        "commercial": [
+          "university bursary document generator price"
+        ],
+        "transactional": [
+          "buy university bursary document generator",
+          "download university bursary document generator"
+        ],
+        "informational": [
+          "how to choose a university bursary document generator"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "university bursary document generator for small businesses",
+          "university bursary document generator comparison"
+        ]
+      },
+      "overlapGroups": [
+        "university-bursary-tools",
+        "settlement-reconciliation"
+      ],
+      "customerProblemStatementDraft": "Version 0.1.2 for Windows 11 x64 on one computer.",
+      "metadataPreview": {
+        "title": "Campus Bursary Documents | BGM Digital Solutions",
+        "description": "Focused offline Windows software for CSV-validated receipts, student statements and payment vouchers; complements the broader Campus Excel suites."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:campus-bursary-package-b",
+      "entityType": "product",
+      "productId": "campus-bursary-package-b",
+      "name": "Campus Bursary: Budget-to-Payment Control (Excel)",
+      "canonicalPath": "/product.html?id=campus-bursary-package-b",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "university bursary budget and payment control workbook"
+        ],
+        "secondary": [
+          "campus bursary: budget-to-payment control (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "university bursary budget and payment control workbook in Nigeria"
+        ],
+        "commercial": [
+          "university bursary budget and payment control workbook price"
+        ],
+        "transactional": [
+          "buy university bursary budget and payment control workbook",
+          "download university bursary budget and payment control workbook"
+        ],
+        "informational": [
+          "how to choose a university bursary budget and payment control workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "university bursary budget and payment control workbook for small businesses",
+          "university bursary budget and payment control workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "university-bursary-tools"
+      ],
+      "customerProblemStatementDraft": "Designed for bursary teams that need to see how budgets turn into obligations and actual expenditure.",
+      "metadataPreview": {
+        "title": "Campus Bursary: Budget-to-Payment Control (Excel) | BGM Digital Solutions",
+        "description": "Follow budgets, commitments, supplier bills, advances and actuals through reviewable schedules that keep obligations and payments distinct."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:campus-bursary-full-excel",
+      "entityType": "product",
+      "productId": "campus-bursary-full-excel",
+      "name": "Campus Bursary: Complete Bursary Control Suite (Excel)",
+      "canonicalPath": "/product.html?id=campus-bursary-full-excel",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "university bursary control suite in Excel"
+        ],
+        "secondary": [
+          "campus bursary: complete bursary control suite (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "university bursary control suite in Excel in Nigeria"
+        ],
+        "commercial": [
+          "university bursary control suite in Excel price"
+        ],
+        "transactional": [
+          "buy university bursary control suite in Excel",
+          "download university bursary control suite in Excel"
+        ],
+        "informational": [
+          "how to choose a university bursary control suite in Excel"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "university bursary control suite in Excel for small businesses",
+          "university bursary control suite in Excel comparison"
+        ]
+      },
+      "overlapGroups": [
+        "university-bursary-tools"
+      ],
+      "customerProblemStatementDraft": "Bring student revenue and expenditure-control workflows together in one package: both operational workbook sets plus a Full Suite workbook with manual journals, a trial balance and mapped control-account checks.",
+      "metadataPreview": {
+        "title": "Campus Bursary: Complete Bursary Control Suite (Excel) | BGM Digital Solutions",
+        "description": "Both operational packages plus a Full Suite workbook for manual journals, trial balance and mapped control-account checks."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:campus-bursary-package-a",
+      "entityType": "product",
+      "productId": "campus-bursary-package-a",
+      "name": "Campus Bursary: Student Fees & Treasury Control (Excel)",
+      "canonicalPath": "/product.html?id=campus-bursary-package-a",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "student fees and treasury control workbook"
+        ],
+        "secondary": [
+          "campus bursary: student fees & treasury control (excel)",
+          "business software"
+        ],
+        "longTail": [
+          "student fees and treasury control workbook in Nigeria"
+        ],
+        "commercial": [
+          "student fees and treasury control workbook price"
+        ],
+        "transactional": [
+          "buy student fees and treasury control workbook",
+          "download student fees and treasury control workbook"
+        ],
+        "informational": [
+          "how to choose a student fees and treasury control workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "student fees and treasury control workbook for small businesses",
+          "student fees and treasury control workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "university-bursary-tools"
+      ],
+      "customerProblemStatementDraft": "Designed for university bursary and treasury teams that need to follow student fee activity without blending separate financial events.",
+      "metadataPreview": {
+        "title": "Campus Bursary: Student Fees & Treasury Control (Excel) | BGM Digital Solutions",
+        "description": "Trace student fees from invoice through receipt allocation to bank-settlement exceptions with linked schedules and visible review checks."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:ai-side-hustles",
+      "entityType": "product",
+      "productId": "ai-side-hustles",
+      "name": "AI Side Hustles Blueprint",
+      "canonicalPath": "/product.html?id=ai-side-hustles",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/freelancer-business-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "AI side hustles guide for business owners"
+        ],
+        "secondary": [
+          "ai side hustles blueprint",
+          "business resources"
+        ],
+        "longTail": [
+          "AI side hustles guide for business owners in Nigeria"
+        ],
+        "commercial": [
+          "AI side hustles guide for business owners price"
+        ],
+        "transactional": [
+          "buy AI side hustles guide for business owners",
+          "download AI side hustles guide for business owners"
+        ],
+        "informational": [
+          "how to choose a AI side hustles guide for business owners"
+        ],
+        "industrySpecific": [
+          "business resources"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "AI side hustles guide for business owners for small businesses",
+          "AI side hustles guide for business owners comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Covers practical AI-assisted offers, workflows, pricing and capacity planning, customer acquisition and quality-controlled delivery.",
+      "metadataPreview": {
+        "title": "AI Side Hustles Blueprint | BGM Digital Solutions",
+        "description": "A practical guide to selecting, validating and delivering AI-assisted service opportunities."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:first-upwork-client",
+      "entityType": "product",
+      "productId": "first-upwork-client",
+      "name": "How to Get Your First Upwork Client",
+      "canonicalPath": "/product.html?id=first-upwork-client",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/freelancer-business-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "guide to getting a first Upwork client"
+        ],
+        "secondary": [
+          "how to get your first upwork client",
+          "career guides"
+        ],
+        "longTail": [
+          "guide to getting a first Upwork client in Nigeria"
+        ],
+        "commercial": [
+          "guide to getting a first Upwork client price"
+        ],
+        "transactional": [
+          "buy guide to getting a first Upwork client",
+          "download guide to getting a first Upwork client"
+        ],
+        "informational": [
+          "how to choose a guide to getting a first Upwork client"
+        ],
+        "industrySpecific": [
+          "career guides"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "guide to getting a first Upwork client for small businesses",
+          "guide to getting a first Upwork client comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Designed for skilled beginners seeking a disciplined route to their first Upwork contract without unrealistic income promises.",
+      "metadataPreview": {
+        "title": "How to Get Your First Upwork Client | BGM Digital Solutions",
+        "description": "A practical guide to portfolios, proposals, job screening and safe project delivery on Upwork."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:bgm-collections-bank",
+      "entityType": "product",
+      "productId": "bgm-collections-bank",
+      "name": "BGM University Collections-to-Bank Evidence Assistant",
+      "canonicalPath": "/product.html?id=bgm-collections-bank",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "university collections to bank reconciliation workbook"
+        ],
+        "secondary": [
+          "bgm university collections-to-bank evidence assistant",
+          "business software"
+        ],
+        "longTail": [
+          "university collections to bank reconciliation workbook in Nigeria"
+        ],
+        "commercial": [
+          "university collections to bank reconciliation workbook price"
+        ],
+        "transactional": [
+          "buy university collections to bank reconciliation workbook",
+          "download university collections to bank reconciliation workbook"
+        ],
+        "informational": [
+          "how to choose a university collections to bank reconciliation workbook"
+        ],
+        "industrySpecific": [
+          "business software"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "university collections to bank reconciliation workbook for small businesses",
+          "university collections to bank reconciliation workbook comparison"
+        ]
+      },
+      "overlapGroups": [
+        "university-bursary-tools"
+      ],
+      "customerProblemStatementDraft": "An evidence-based reconciliation toolkit for university bursaries and treasury departments.",
+      "metadataPreview": {
+        "title": "BGM University Collections-to-Bank Evidence Assistant | BGM Digital Solutions",
+        "description": "An offline Excel toolkit for reconciling university receipts, Paystack settlements, bank deposits and cashbook records."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:five-guide-bundle",
+      "entityType": "product",
+      "productId": "five-guide-bundle",
+      "name": "BGM Five-Guide Bundle",
+      "canonicalPath": "/product.html?id=five-guide-bundle",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/career-and-study-guides"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "business and career digital guide bundle"
+        ],
+        "secondary": [
+          "bgm five-guide bundle",
+          "bundles"
+        ],
+        "longTail": [
+          "business and career digital guide bundle in Nigeria"
+        ],
+        "commercial": [
+          "business and career digital guide bundle price"
+        ],
+        "transactional": [
+          "buy business and career digital guide bundle",
+          "download business and career digital guide bundle"
+        ],
+        "informational": [
+          "how to choose a business and career digital guide bundle"
+        ],
+        "industrySpecific": [
+          "bundles"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "business and career digital guide bundle for small businesses",
+          "business and career digital guide bundle comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Includes the five BGM guides and their supplied companion buyer materials.",
+      "metadataPreview": {
+        "title": "BGM Five-Guide Bundle | BGM Digital Solutions",
+        "description": "All five BGM guides in one digital collection at a bundled price."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:scholarships-abroad",
+      "entityType": "product",
+      "productId": "scholarships-abroad",
+      "name": "How to Win Scholarships Abroad",
+      "canonicalPath": "/product.html?id=scholarships-abroad",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/career-and-study-guides"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "scholarship application guide for international study"
+        ],
+        "secondary": [
+          "how to win scholarships abroad",
+          "education guides"
+        ],
+        "longTail": [
+          "scholarship application guide for international study in Nigeria"
+        ],
+        "commercial": [
+          "scholarship application guide for international study price"
+        ],
+        "transactional": [
+          "buy scholarship application guide for international study",
+          "download scholarship application guide for international study"
+        ],
+        "informational": [
+          "how to choose a scholarship application guide for international study"
+        ],
+        "industrySpecific": [
+          "education guides"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "scholarship application guide for international study for small businesses",
+          "scholarship application guide for international study comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Covers eligibility, funding coverage, application planning, research proposals, references, interviews and scam detection.",
+      "metadataPreview": {
+        "title": "How to Win Scholarships Abroad | BGM Digital Solutions",
+        "description": "A practical guide to finding suitable funding opportunities and preparing credible applications."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:remote-job-2026-2027",
+      "entityType": "product",
+      "productId": "remote-job-2026-2027",
+      "name": "How to Get a Remote Job: 2026/2027 Edition",
+      "canonicalPath": "/product.html?id=remote-job-2026-2027",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/career-and-study-guides"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "remote job search guide 2026 2027"
+        ],
+        "secondary": [
+          "how to get a remote job: 2026/2027 edition",
+          "career guides"
+        ],
+        "longTail": [
+          "remote job search guide 2026 2027 in Nigeria"
+        ],
+        "commercial": [
+          "remote job search guide 2026 2027 price"
+        ],
+        "transactional": [
+          "buy remote job search guide 2026 2027",
+          "download remote job search guide 2026 2027"
+        ],
+        "informational": [
+          "how to choose a remote job search guide 2026 2027"
+        ],
+        "industrySpecific": [
+          "career guides"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "remote job search guide 2026 2027 for small businesses",
+          "remote job search guide 2026 2027 comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A practical guide to identifying suitable remote roles, preparing credible evidence and applications, screening vacancies and preparing for interviews.",
+      "metadataPreview": {
+        "title": "How to Get a Remote Job: 2026/2027 Edition | BGM Digital Solutions",
+        "description": "A structured guide to remote-job readiness, applications, interviews and safer vacancy screening."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "product:500-business-prompts",
+      "entityType": "product",
+      "productId": "500-business-prompts",
+      "name": "500 ChatGPT Prompts for Business Owners",
+      "canonicalPath": "/product.html?id=500-business-prompts",
+      "relatedLandingPages": [
+        "/solutions/freelance-and-career/career-and-study-guides"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "ChatGPT prompts for business owners"
+        ],
+        "secondary": [
+          "500 chatgpt prompts for business owners",
+          "business resources"
+        ],
+        "longTail": [
+          "ChatGPT prompts for business owners in Nigeria"
+        ],
+        "commercial": [
+          "ChatGPT prompts for business owners price"
+        ],
+        "transactional": [
+          "buy ChatGPT prompts for business owners",
+          "download ChatGPT prompts for business owners"
+        ],
+        "informational": [
+          "how to choose a ChatGPT prompts for business owners"
+        ],
+        "industrySpecific": [
+          "business resources"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "ChatGPT prompts for business owners for small businesses",
+          "ChatGPT prompts for business owners comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A workbook of 500 prompts covering business planning, marketing, sales, customer service and operations.",
+      "metadataPreview": {
+        "title": "500 ChatGPT Prompts for Business Owners | BGM Digital Solutions",
+        "description": "Practical AI prompts for everyday business tasks."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_live_public_catalogue_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:excel-automation",
+      "entityType": "service",
+      "serviceId": "excel-automation",
+      "name": "Customized Excel automation",
+      "canonicalPath": "/services/excel-automation.html",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/custom-excel-solutions"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "custom Excel automation for business workflows"
+        ],
+        "secondary": [
+          "customized excel automation",
+          "custom automation services"
+        ],
+        "longTail": [
+          "custom Excel automation for business workflows in Nigeria"
+        ],
+        "commercial": [
+          "custom Excel automation for business workflows price"
+        ],
+        "transactional": [
+          "buy custom Excel automation for business workflows",
+          "download custom Excel automation for business workflows"
+        ],
+        "informational": [
+          "how to choose a custom Excel automation for business workflows"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "custom Excel automation for business workflows for small businesses",
+          "custom Excel automation for business workflows comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "A small team spends too much time copying figures into the same report.",
+      "metadataPreview": {
+        "title": "Customized Excel automation | BGM Digital Solutions",
+        "description": "Replace repetitive copying, validation and reporting with an Excel workflow designed around your source files."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:invoice-pdf-automation",
+      "entityType": "service",
+      "serviceId": "invoice-pdf-automation",
+      "name": "Invoice and PDF automation",
+      "canonicalPath": "/services/invoice-pdf-automation.html",
+      "relatedLandingPages": [
+        "/solutions/document-and-excel-automation/invoice-and-pdf-automation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "invoice and PDF automation service"
+        ],
+        "secondary": [
+          "invoice and pdf automation",
+          "custom automation services"
+        ],
+        "longTail": [
+          "invoice and PDF automation service in Nigeria"
+        ],
+        "commercial": [
+          "invoice and PDF automation service price"
+        ],
+        "transactional": [
+          "buy invoice and PDF automation service",
+          "download invoice and PDF automation service"
+        ],
+        "informational": [
+          "how to choose a invoice and PDF automation service"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "invoice and PDF automation service for small businesses",
+          "invoice and PDF automation service comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Staff retype the same customer and transaction records into branded documents.",
+      "metadataPreview": {
+        "title": "Invoice and PDF automation | BGM Digital Solutions",
+        "description": "Turn customer and transaction files into consistent branded invoices and PDFs, with an exception report before issue."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:accounting-bank-reconciliation",
+      "entityType": "service",
+      "serviceId": "accounting-bank-reconciliation",
+      "name": "Accounting and bank reconciliation",
+      "canonicalPath": "/services/accounting-bank-reconciliation.html",
+      "relatedLandingPages": [
+        "/solutions/accounting-and-finance/sales-to-bank-reconciliation"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "accounting and bank reconciliation service"
+        ],
+        "secondary": [
+          "accounting and bank reconciliation",
+          "custom automation services"
+        ],
+        "longTail": [
+          "accounting and bank reconciliation service in Nigeria"
+        ],
+        "commercial": [
+          "accounting and bank reconciliation service price"
+        ],
+        "transactional": [
+          "buy accounting and bank reconciliation service",
+          "download accounting and bank reconciliation service"
+        ],
+        "informational": [
+          "how to choose a accounting and bank reconciliation service"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "accounting and bank reconciliation service for small businesses",
+          "accounting and bank reconciliation service comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Finance teams struggle to trace differences between sales, settlements and bank deposits.",
+      "metadataPreview": {
+        "title": "Accounting and bank reconciliation | BGM Digital Solutions",
+        "description": "Match sales and settlements to bank deposits, then review differences with a traceable exception report."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:payroll-payslip-automation",
+      "entityType": "service",
+      "serviceId": "payroll-payslip-automation",
+      "name": "Payroll and payslip automation",
+      "canonicalPath": "/services/payroll-payslip-automation.html",
+      "relatedLandingPages": [
+        "/solutions/business-operations/payroll-and-payslips"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "payroll and payslip automation for small businesses"
+        ],
+        "secondary": [
+          "payroll and payslip automation",
+          "custom automation services"
+        ],
+        "longTail": [
+          "payroll and payslip automation for small businesses in Nigeria"
+        ],
+        "commercial": [
+          "payroll and payslip automation for small businesses price"
+        ],
+        "transactional": [
+          "buy payroll and payslip automation for small businesses",
+          "download payroll and payslip automation for small businesses"
+        ],
+        "informational": [
+          "how to choose a payroll and payslip automation for small businesses"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "payroll and payslip automation for small businesses for small businesses",
+          "payroll and payslip automation for small businesses comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Multiple sheets or exports turn weekly reporting into manual reconciliation.",
+      "metadataPreview": {
+        "title": "Payroll and payslip automation | BGM Digital Solutions",
+        "description": "Standardize approved payroll inputs and prepare clear payslips for review and controlled distribution."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:inventory-management-automation",
+      "entityType": "service",
+      "serviceId": "inventory-management-automation",
+      "name": "Inventory management automation",
+      "canonicalPath": "/services/inventory-management-automation.html",
+      "relatedLandingPages": [
+        "/solutions/inventory-and-retail/inventory-and-reorder-management"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "inventory management automation service"
+        ],
+        "secondary": [
+          "inventory management automation",
+          "custom automation services"
+        ],
+        "longTail": [
+          "inventory management automation service in Nigeria"
+        ],
+        "commercial": [
+          "inventory management automation service price"
+        ],
+        "transactional": [
+          "buy inventory management automation service",
+          "download inventory management automation service"
+        ],
+        "informational": [
+          "how to choose a inventory management automation service"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "inventory management automation service for small businesses",
+          "inventory management automation service comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Multiple sheets or exports turn weekly reporting into manual reconciliation.",
+      "metadataPreview": {
+        "title": "Inventory management automation | BGM Digital Solutions",
+        "description": "Bring stock receipts, sales and reorder checks into a repeatable workflow with validated units and opening balances."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    },
+    {
+      "id": "service:institutional-financial-systems",
+      "entityType": "service",
+      "serviceId": "institutional-financial-systems",
+      "name": "Institutional financial systems",
+      "canonicalPath": "/services/institutional-financial-systems.html",
+      "relatedLandingPages": [
+        "/solutions/education/university-bursary-software"
+      ],
+      "status": "draft",
+      "approvalStatus": "pending",
+      "lastReviewed": "2026-12-05",
+      "keywords": {
+        "primary": [
+          "institutional financial workflow automation"
+        ],
+        "secondary": [
+          "institutional financial systems",
+          "custom automation services"
+        ],
+        "longTail": [
+          "institutional financial workflow automation in Nigeria"
+        ],
+        "commercial": [
+          "institutional financial workflow automation price"
+        ],
+        "transactional": [
+          "buy institutional financial workflow automation",
+          "download institutional financial workflow automation"
+        ],
+        "informational": [
+          "how to choose a institutional financial workflow automation"
+        ],
+        "industrySpecific": [
+          "custom automation services"
+        ],
+        "geographic": [
+          "Nigeria"
+        ],
+        "relatedSearchTerms": [
+          "institutional financial workflow automation for small businesses",
+          "institutional financial workflow automation comparison"
+        ]
+      },
+      "overlapGroups": [],
+      "customerProblemStatementDraft": "Teams need consistent financial records and handoffs across a department.",
+      "metadataPreview": {
+        "title": "Institutional financial systems | BGM Digital Solutions",
+        "description": "Map financial approvals and handoffs for student fees, bursary documents or departmental reporting."
+      },
+      "evidence": {
+        "status": "unverified_suggestion",
+        "catalogueFacts": "verified_from_versioned_service_offerings_2026-12-05",
+        "searchConsole": "no_product_query_evidence_in_visible_rows",
+        "note": "Unverified keyword suggestion based on published BGM catalogue and existing site taxonomy. The visible Search Console query rows contain only branded terms; product-specific query mapping remains unverified."
+      }
+    }
+  ]
+}

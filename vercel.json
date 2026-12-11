@@ -3,14 +3,24 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/*.js": { "maxDuration": 180 }
+    "api/*.js": { "maxDuration": 180, "includeFiles": "{product.html,prompts/seo-content/*.md}" }
   },
+  "rewrites": [
+    { "source": "/api/seo-content", "destination": "/api/catalog?__bgm_seo_content=1" },
+    { "source": "/product.html", "destination": "/api/catalog?__bgm_seo=product" },
+    { "source": "/sitemap.xml", "destination": "/api/catalog?__bgm_seo=sitemap" },
+    { "source": "/solutions", "destination": "/api/catalog?__bgm_seo=solutions" },
+    { "source": "/solutions/:parent", "destination": "/api/catalog?__bgm_seo=solutions&__bgm_path=:parent" },
+    { "source": "/solutions/:parent/:child", "destination": "/api/catalog?__bgm_seo=solutions&__bgm_path=:parent/:child" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "Referrer-Policy", "value": "no-referrer" },
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" }
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' https://assets.vidiq.com; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" }
     ] },
-    { "source": "/payment-success.html", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    { "source": "/payment-success.html", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/seo-content.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/growth-intelligence.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Cache-Control", "value": "no-store" }] }
   ]
 }

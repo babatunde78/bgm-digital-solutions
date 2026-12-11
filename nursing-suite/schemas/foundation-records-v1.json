@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "records"],
+  "properties": {
+    "schema": {"const": "bgm.foundation-records"},
+    "version": {"const": 1},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "date"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "date": {"type": "string", "format": "date"}
+        }
+      }
+    }
+  }
+}
