@@ -1,0 +1,29 @@
+{
+  "suite": "bgm-nursing",
+  "foundation": {
+    "id": "bgm-nursing-foundation",
+    "version": "0.1.0",
+    "status": "internal-foundation",
+    "exchangeSchema": "bgm.foundation-records",
+    "exchangeVersion": 1
+  },
+  "products": [
+    {
+      "id": "nursing-mathematics-mastery",
+      "name": "Nursing Mathematics and Dosage Calculation Mastery Centre",
+      "version": "0.1.1",
+      "status": "published",
+      "editions": ["student-basic", "student-professional", "tutor"],
+      "clinicalReview": "owner-confirmed-complete",
+      "published": true,
+      "proposedPrice": {
+        "currency": "NGN",
+        "minorUnits": 2500000,
+        "usdReference": 18.05,
+        "referenceRate": 1385.57,
+        "rateSource": "CBN NFEM closing rate",
+        "rateDate": "2026-12-04"
+      }
+    }
+  ]
+}

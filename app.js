@@ -23,6 +23,7 @@ const taskKeywords = {
   careers: /\b(?:career guides?|job (?:search|applications?|seekers?)|remote jobs?|upwork|scholarships?)\b/i
 };
 const presentations = {
+  'smartquote-offline': { image: 'smartquote-offline-mockup-v1', width: 1200, height: 800 },
   'rent-collection-owner-payout-manager': { image: 'rent-collection-owner-payout-manager-v1', usdReference: 34.87, usdRateDate: '2026-11-27', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'Excel payout review and sample approved owner statement', format: 'Offline rent collection and owner payout workbook', audience: 'For property managers and letting agents who collect rent from tenants and reconcile transfers to property owners.' },
   'rental-payout-dashboard': { image: 'rental-payout-dashboard-v17', usdReference: 48.85, usdRateDate: '2026-11-26', usdRateSource: 'Wise mid-market reference of NGN 1,431 per US dollar', imageAlt: 'BGM Rental Payout Dashboard overview and approved owner statement with fictional December data', format: 'Offline short-let reconciliation dashboard', audience: 'For short-let managers who reconcile booking platform payouts against bank receipts and prepare statements for property owners.' },
   'bakery-recipe-costing': { image: 'bakery-recipe-costing', width: 1536, height: 1024, usdReference: 18.49, usdRateDate: '2026-11-14', usdRateSource: 'CEII mid-market reference (ExchangeRate-API)' },
@@ -320,20 +321,25 @@ function renderDetail() {
   target.setAttribute('aria-busy', 'false');
   const id = new URLSearchParams(location.search).get('id');
   const product = products.find(item => item.id === id);
+  const serverDetail = target.querySelector('[data-seo-product]');
   if (!product) {
-    const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; document.head.append(robots);
+    if (serverDetail && !$('#catalog-retry').hidden) return;
+    const robots = document.head.querySelector('meta[name="robots"]') || document.createElement('meta');
+    robots.name = 'robots'; robots.content = 'noindex'; document.head.append(robots);
     target.replaceChildren(node('h1', 'This resource is not available.'), node('p', 'Return to the collection to see current resources, or contact BGM for help.'));
     return;
   }
   document.title = product.name + ' | BGM Digital Solutions';
-  document.querySelector('meta[name="description"]').content = product.short;
-  const canonical = document.createElement('link'); canonical.rel = 'canonical'; canonical.href = 'https://www.bgmsolutions.site/product.html?id=' + encodeURIComponent(product.id); document.head.append(canonical);
+  if (product.short?.trim()) document.querySelector('meta[name="description"]').content = product.short;
+  const canonical = document.head.querySelector('link[rel="canonical"]') || document.createElement('link');
+  canonical.rel = 'canonical'; canonical.href = 'https://www.bgmsolutions.site/product.html?id=' + encodeURIComponent(product.id); document.head.append(canonical);
   const presentation = presentations[product.id];
   const intro = node('div', undefined, 'detail-intro'), summary = node('div', undefined, 'detail-summary');
   const visual = node('figure', undefined, 'detail-visual'); visual.append(cover(product));
   if (product.status !== 'service') visual.append(node('figcaption', 'Illustrative mockup. Digital download; no physical product.'));
   const detailImage = visual.querySelector('img');
   if (detailImage) { detailImage.loading = 'eager'; detailImage.fetchPriority = 'high'; }
+  if (!serverDetail && product.status === 'live') {
   const structuredData = document.createElement('script');
   structuredData.id = 'product-structured-data';
   structuredData.type = 'application/ld+json';
@@ -358,6 +364,7 @@ function renderDetail() {
     } : {})
   });
   document.head.append(structuredData);
+  }
   const isHerbalWorkbook = product.id === 'herbal-plant-research-workbook';
   const price = node('div', displayPrice(product), 'detail-price');
   summary.append(node('p', product.category, 'eyebrow'), node('h1', product.name));
@@ -444,6 +451,32 @@ function renderDetail() {
   const access = node('section');
   access.append(node('h2', 'Your files & support'), node('p', 'After payment, return to the confirmation page to download your files. Keep the page in the same browser. For access on another device, contact support with your payment reference and checkout email.'));
   const support = node('a', 'Downloads, support & 7-day refunds →', 'text-link'); support.href = 'support.html'; access.append(support);
+  const campusDashboardVideoPosters = {
+    'campus-bursary-package-a': 'assets/campus-package-a-dashboard.jpg',
+    'campus-bursary-package-b': 'assets/campus-package-b-dashboard.jpg',
+    'campus-bursary-full-excel': 'assets/campus-full-excel-dashboard.jpg'
+  };
+  const campusPoster = campusDashboardVideoPosters[product.id];
+  if (campusPoster) {
+    const preview = node('section', undefined, 'campus-video-preview dashboard-preview');
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.poster = campusPoster;
+    video.setAttribute('aria-label', 'Silent Campus Bursary dashboard preview');
+    const videoSource = document.createElement('source');
+    videoSource.src = 'https://assets.vidiq.com/compositions/4c3f39ac-4f49-4706-9de1-b7996cb7c215/zccp673aa19tyfsoejpw061m.mp4';
+    videoSource.type = 'video/mp4';
+    video.append(videoSource);
+    const fileLink = node('a', 'Open the video preview in a new tab', 'text-link');
+    fileLink.href = videoSource.src;
+    fileLink.target = '_blank';
+    fileLink.rel = 'noopener noreferrer';
+    preview.append(node('p', 'Short video preview', 'eyebrow'), node('h2', 'Preview the Campus dashboards'), video,
+      node('p', 'This silent preview shows the layouts of Packages A, B and Full Excel. All figures are fictional demo data.', 'small'), fileLink);
+    content.append(preview);
+  }
   const dashboardPreview = campusDashboardPreviews[product.id];
   if (dashboardPreview) {
     const [file, title] = dashboardPreview;

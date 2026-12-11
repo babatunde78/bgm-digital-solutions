@@ -21,6 +21,33 @@ test('session requires same-origin POST and uses secure HttpOnly cookie',async()
   const rejected=response();await handler({method:'POST',headers:{origin:'https://evil.example'}},rejected);assert.equal(rejected.statusCode,403);
 });
 
+test('store analytics accepts only anonymous international and enquiry signals', async () => {
+  Object.assign(process.env, { POSTHOG_PROJECT_TOKEN: 'phc_synthetic', POSTHOG_REGION: 'eu' });
+  const calls = [];
+  global.fetch = async (url, options) => { calls.push({ url, body: JSON.parse(options.body) }); return reply({}); };
+  const handler = require('../api/store-status');
+  for (const input of [
+    { event: 'international_page_viewed', pageId: 'international' },
+    { event: 'service_enquiry_brief_prepared', serviceId: 'accounting-workflows' },
+    { event: 'service_enquiry_contact_opened', serviceId: 'accounting-workflows', contactMethod: 'whatsapp' }
+  ]) {
+    const res = response();
+    await handler({ method: 'POST', headers: { origin: 'https://store.example', 'content-type': 'application/json' }, body: input }, res);
+    assert.equal(res.statusCode, 204);
+  }
+  assert.deepEqual(calls.map(call => call.body.event), [
+    'international_page_viewed', 'service_enquiry_brief_prepared', 'service_enquiry_contact_opened'
+  ]);
+  assert.deepEqual(calls[0].body.properties, { page_id: 'international', $process_person_profile: false });
+  assert.deepEqual(calls[1].body.properties, { service_id: 'accounting-workflows', $process_person_profile: false });
+  assert.deepEqual(calls[2].body.properties, { service_id: 'accounting-workflows', contact_method: 'whatsapp', $process_person_profile: false });
+  assert.equal(Object.hasOwn(calls[2].body.properties, 'email'), false);
+  const invalid = response();
+  await handler({ method: 'POST', headers: { origin: 'https://store.example', 'content-type': 'application/json' }, body: { event: 'service_enquiry_brief_prepared', serviceId: 'unknown-service', email: 'buyer@example.test' } }, invalid);
+  assert.equal(invalid.statusCode, 400);
+  assert.equal(calls.length, 3);
+});
+
 test('production session accepts the canonical custom domain and rejects the former deployment origin', async () => {
   process.env.SITE_URL = 'https://www.bgmsolutions.site';
   const handler = require('../api/session');

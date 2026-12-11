@@ -54,6 +54,16 @@ test('navigation works before the catalogue is available and closes after choosi
   dom.window.close();
 });
 
+test('international guide records an anonymous page interest event without visitor details', async () => {
+  const dom = new JSDOM(fs.readFileSync('international.html', 'utf8'), { url: 'https://store.example/international.html', runScripts: 'outside-only' });
+  const events = [];
+  dom.window.fetch = async (url, options) => events.push({ url, body: JSON.parse(options.body), credentials: options.credentials });
+  dom.window.eval(fs.readFileSync('site.js', 'utf8'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events, [{ url: '/api/store-status', body: { event: 'international_page_viewed', pageId: 'international' }, credentials: 'omit' }]);
+  dom.window.close();
+});
+
 test('service details do not promise digital delivery or a product refund', () => {
   const service = { ...product, id: 'service', status: 'service', paymentEnabled: false };
   const dom = store('product.html', '?id=service', [service]);

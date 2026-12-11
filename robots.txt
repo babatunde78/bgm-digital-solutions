@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /seo-content.html
+Disallow: /growth-intelligence.html
 
 Sitemap: https://www.bgmsolutions.site/sitemap.xml
