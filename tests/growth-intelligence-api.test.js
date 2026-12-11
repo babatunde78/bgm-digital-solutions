@@ -33,6 +33,7 @@ test('dashboard API exposes only aggregate verified order metrics and catalogue 
   const res = await call({ authorization: `Bearer ${process.env.BGM_ADMIN_SECRET}` });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body.purchases.map(({ currency, purchases, grossMinor }) => ({ currency, purchases, grossMinor })), [{ currency: 'NGN', purchases: 1, grossMinor: 9900 }]);
+  assert.ok(Object.values(res.body.checkoutConfiguration).every(value => typeof value === 'boolean'));
   assert.equal(JSON.stringify(res.body).includes('private@example.test'), false);
   assert.equal(JSON.stringify(res.body).includes('server-only-key'), false);
   assert.equal(res.headers['Cache-Control'], 'private, no-store');

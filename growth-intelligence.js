@@ -1,7 +1,8 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-const state = { token: '', live: null, imported: [], demo: false };
+const state = { token: '', live: null, imported: [], demo: false, auditIssues: [] };
+const issueStorageKey = 'bgm-seo-health-issues-v1';
 const money = (minor, currency) => new Intl.NumberFormat('en-NG', { style: 'currency', currency, maximumFractionDigits: 2 }).format(minor / 100);
 const formatNumber = value => new Intl.NumberFormat().format(value);
 const issueRegister = [
@@ -10,6 +11,24 @@ const issueRegister = [
   ['Organic attribution', '11 Dec 2026', 'No verified click-to-purchase attribution exists; do not label store sales as organic.']
 ];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+function loadAuditIssues() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(issueStorageKey) || '[]');
+    return Array.isArray(saved) ? saved.filter(item => typeof item.id === 'string' && typeof item.url === 'string' && typeof item.type === 'string') : [];
+  } catch { return []; }
+}
+
+function renderAuditIssues() {
+  const rows = (state.live ? state.auditIssues : []).map(issue => `<tr><td>${escape(issue.type)}</td><td>${escape(issue.url)}</td><td>${escape(issue.severity)}</td><td>${escape(issue.status || 'open')}</td><td>${escape(issue.evidence)}<br>${escape(issue.recommendation)}</td><td>${escape(issue.lastVerifiedAt || issue.detectedAt || '')}</td><td>${issue.status === 'resolved' ? '' : `<button class="secondary resolve-issue" data-issue-id="${escape(issue.id)}">Mark resolved</button>`}</td></tr>`);
+  const summaryRows = issueRegister.map(([title, date, action]) => `<tr><td>${escape(title)}</td><td>Search Console / prior snapshot</td><td>Informational</td><td>Open</td><td>${escape(action)}</td><td>${escape(date)}</td><td></td></tr>`);
+  $('#issue-rows').innerHTML = [...summaryRows, ...rows].join('');
+}
+
+function saveAuditIssues() {
+  localStorage.setItem(issueStorageKey, JSON.stringify(state.auditIssues));
+  renderAuditIssues();
+}
 
 function currentDataset() {
   if (state.demo) return demoData();
@@ -151,7 +170,9 @@ function render() {
     kpi('International activity', data.demo ? 'Demo only' : 'Unavailable', 'No country fields on live orders')
   ].join('');
   renderSources(data.sources);
-  $('#issue-rows').innerHTML = issueRegister.map(([finding, date, action]) => `<tr><td>${escape(finding)}</td><td>${escape(date)}</td><td>${escape(action)}</td></tr>`).join('');
+  const checkout = data.checkoutConfiguration;
+  $('#checkout-health').innerHTML = checkout ? Object.entries(checkout).map(([name, ready]) => `<div class="source"><strong>${escape(name.replace(/[A-Z]/g, letter => ' ' + letter).replace(/^./, letter => letter.toUpperCase()))}</strong><span>${ready ? 'Configured' : 'Needs review'}</span></div>`).join('') : '<p class="unavailable">Configuration status is unavailable in this data snapshot.</p>';
+  renderAuditIssues();
   renderSearch(rows, clicks, impressions);
   renderFunnel(data.demo, $('#source-filter').value === 'search' || !ordersAvailable ? 'Unavailable' : purchaseCount);
   renderProducts(data, totals, ordersAvailable);
@@ -233,6 +254,36 @@ function monthlyOrderRows() {
 
 $('#connect-button').addEventListener('click', connect);
 $('#admin-token').addEventListener('keydown', event => { if (event.key === 'Enter') connect(); });
+$('#seo-report-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || !state.live) return;
+  if (file.size > 2_000_000) { $('#seo-report-status').textContent = 'Report exceeds the 2 MB import limit.'; return; }
+  try {
+    const report = JSON.parse(await file.text());
+    if (!report || !Array.isArray(report.issues) || !Array.isArray(report.resolved || []) || report.issues.some(issue => !issue || typeof issue.id !== 'string' || typeof issue.url !== 'string' || typeof issue.type !== 'string')) throw new TypeError('Report format is not recognized.');
+    const prior = new Map(state.auditIssues.map(issue => [issue.id, issue]));
+    const liveIds = new Set(report.issues.map(issue => issue.id));
+    const current = report.issues.map(issue => ({ ...issue, status: prior.get(issue.id)?.status === 'resolved' ? 'open' : issue.status || 'open' }));
+    const resolved = (report.resolved || []).map(issue => ({ ...issue, status: 'resolved', lastVerifiedAt: issue.lastVerifiedAt || report.generatedAt || new Date().toISOString() }));
+    const absent = report.comparisonComplete === false ? [] : [...prior.values()].filter(issue => !liveIds.has(issue.id) && !(report.resolved || []).some(item => item.id === issue.id)).map(issue => ({ ...issue, status: 'resolved', lastVerifiedAt: report.generatedAt || new Date().toISOString() }));
+    state.auditIssues = [...new Map([...prior.values(), ...current, ...resolved, ...absent].map(issue => [issue.id, issue])).values()];
+    saveAuditIssues();
+    $('#seo-report-status').textContent = `Imported ${current.length} current findings and ${resolved.length} resolved findings from ${report.generatedAt || 'an undated report'}.`;
+  } catch (error) { $('#seo-report-status').textContent = error.message; }
+});
+$('#issue-rows').addEventListener('click', event => {
+  const button = event.target.closest('.resolve-issue');
+  if (!button || !state.live) return;
+  state.auditIssues = state.auditIssues.map(issue => issue.id === button.dataset.issueId ? { ...issue, status: 'resolved', lastVerifiedAt: new Date().toISOString() } : issue);
+  saveAuditIssues();
+});
+$('#export-seo-issues').addEventListener('click', () => {
+  if (!state.live) return;
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), issues: state.auditIssues }, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'bgm-seo-issue-register.json'; link.click(); URL.revokeObjectURL(link.href);
+});
+state.auditIssues = loadAuditIssues();
 $('#demo-button').addEventListener('click', () => {
   if (state.demo) {
     state.demo = false;
