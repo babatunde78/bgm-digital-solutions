@@ -43,11 +43,15 @@ The existing analytics endpoint can record `international_page_viewed`, `service
 
 ## Deploy and rollback
 
-The work is isolated on branch `preview-phase-f` in `work/phase-f-git`, commit `3b280138ff402f70789284af06965719085e8cce`. Vercel Preview deployment [`bgm-digital-solutions-58xbnyssz-babatunde1.vercel.app`](https://bgm-digital-solutions-58xbnyssz-babatunde1.vercel.app/) reached `READY`. `/international.html` and `/sitemap.xml` both returned HTTP 200; the sitemap contains the canonical international URL. The preview response sets `X-Robots-Tag: noindex`, and the page canonical points to `https://www.bgmsolutions.site/international.html`. Production was not promoted or changed. The enquiry brief was validated locally without sending it. Preview analytics behavior is covered by automated tests; no real customer data or contact was sent.
+The work is on branch `preview-phase-f` in `work/phase-f-git`. The Phase F Preview deployment `bgm-digital-solutions-58xbnyssz-babatunde1.vercel.app` reached `READY`; `/international.html` and `/sitemap.xml` returned HTTP 200, the sitemap contains the canonical international URL, and the Preview response has `X-Robots-Tag: noindex`.
 
-For a later Preview refresh, push the reviewed `preview-phase-f` branch. Before considering Production, review the Preview page, test the enquiry brief without sending it, verify analytics configuration, and complete a safe payment/regression review. Do not change Production or payment settings for this phase.
+On 11 December 2026, the reviewed branch commit `90cdce8949587fe4933227b7b56e5ee05dab1e9b` was staged with Production environment settings and no domain assignment, checked, then promoted as deployment `dpl_22uzULxm4f9wr4NSNaa2cNnfQyCh`. This release contains the cumulative approved Phase A–F changes because Production had been at `4c0c0a3` before rollout. Live checks returned HTTP 200 for the homepage, `/international.html`, `/sitemap.xml`, `/product.html?id=client-pack-assembler`, `/campus-bursary.html`, `/services.html`, and `/app.js`. The homepage navigation links to the international page; canonical and sitemap URL are correct; Production pages do not carry `X-Robots-Tag: noindex`. The deployed app script still contains the product-comparison and Campus video-preview code. Vercel reported no runtime errors for the release in the first 30-minute check. No checkout or transaction was initiated.
 
-If a Preview release causes an issue, restore the prior Preview deployment in Vercel. Production is unchanged. Source rollback is to revert the Phase F changes on `preview-phase-f`; do not reset or overwrite the separate, uncommitted main workspace.
+The Phase E SEO content workspace remains disabled in Production: its production feature flag and admin credential are not configured, and its additive tables were applied only to the isolated Preview database. The storefront release does not expose those drafts or require that migration. The enquiry brief was validated locally without sending it; analytics records only the privacy-limited events described above.
+
+For a later Preview refresh, push the reviewed `preview-phase-f` branch. Do not enable the private content workspace or apply its migration to Production without a separate reviewed rollout and valid owner-managed credential. Keep payment currencies and checkout environment unchanged.
+
+If this release causes an issue, roll Production back in Vercel to its previous deployment, `dpl_Ca9JeYVaM549kNGfPTudagJc3gTm`. Source rollback is to revert the Phase F changes on `preview-phase-f`; do not reset or overwrite the separate, uncommitted main workspace.
 
 ## Limitations and next step
 
