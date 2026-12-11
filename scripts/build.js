@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { staticPages, renderStaticPage, sharingImages } = require('../lib/seo');
-const assets = ['index.html','404.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','international.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','seo-content.html','seo-content.css','seo-content.js'];
+const assets = ['index.html','404.html','support.html','payment-success.html','campus-bursary.html','campus-documents.html','international.html','campus-documents.css','campus-documents-release.json','rent-owner-statement-sample.html','styles.css','solutions.css','services.css','services.js','app.js','site.js','products.js','catalog-loader.js','purchase.js','campus-preview.js','robots.txt','seo-content.html','seo-content.css','seo-content.js','growth-intelligence.html','growth-intelligence.css','growth-intelligence.js'];
 const output = path.resolve(__dirname, '../public');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
@@ -14,6 +14,7 @@ for (const file of assets) {
   else fs.copyFileSync(source, target);
 }
 fs.copyFileSync(path.resolve(__dirname, '../site.js'), path.join(output, 'site.js'));
+fs.copyFileSync(path.resolve(__dirname, '../lib/growth-intelligence.js'), path.join(output, 'growth-intelligence-core.js'));
 const images = ['bgm-guides-mockup','business-prompts','ai-side-hustles','remote-jobs','scholarships','upwork','five-guide-bundle','collections-bank','campus-bursary-a','campus-bursary-b','campus-bursary-full-excel','batch-and-balance','contractor-cash-flow-planner-mockup','school-fee-reconciliation','social-seller-bookkeeping'];
 fs.mkdirSync(path.join(output, 'assets'), { recursive: true });
 for (const file of ['campus-package-a-dashboard.jpg', 'campus-package-b-dashboard.jpg', 'campus-full-excel-dashboard.jpg']) fs.copyFileSync(path.resolve(__dirname, '../assets', file), path.join(output, 'assets', file));
