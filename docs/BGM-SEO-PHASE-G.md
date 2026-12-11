@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented locally on the isolated `preview-phase-g` branch. No deployment, production configuration, database migration, or external account change was made. The dashboard feature flag is off by default.
+Implemented on the isolated `preview-phase-g` branch and deployed to the separate Vercel Preview project. Production settings and domain routing were not changed. The dashboard feature flag remains off by default except for this Preview branch.
 
 ## Repository audit
 
@@ -34,7 +34,7 @@ Modified: `api/catalog.js`, `lib/config.js`, `scripts/build.js`, `scripts/check.
 
 No database change or new table is required. The read path uses existing `products` and `store_orders` only.
 
-To enable in an isolated Preview environment, configure `GROWTH_INTELLIGENCE_ENABLED=true` and a strong `BGM_ADMIN_SECRET` (at least 32 characters), plus the existing server-only Supabase URL/service-role key and `DELIVERY_SECRET` needed by the current database/rate-limit utilities. Do not configure the feature flag in Production until a separate explicit approval. No Search Console OAuth or PostHog reporting credential is needed for CSV-based operation.
+The isolated `preview-phase-g` Vercel branch has `GROWTH_INTELLIGENCE_ENABLED=true`; the existing Preview `BGM_ADMIN_SECRET`, Supabase credentials, and `DELIVERY_SECRET` are reused server-side. The feature flag is not enabled for Production. No Search Console OAuth or PostHog reporting credential is needed for CSV-based operation.
 
 ## Metric definitions and limits
 
@@ -53,15 +53,17 @@ To enable in an isolated Preview environment, configure `GROWTH_INTELLIGENCE_ENA
 - `npm.cmd test`: **168 passed, 0 failed**, including existing checkout/payment, delivery, product comparison, Campus preview and SEO tests.
 - `npm.cmd run check`: passed for **105 JavaScript files**.
 - `npm.cmd run build`: passed and produced **27 public assets**. The built admin page contains noindex metadata, is disallowed by `robots.txt`, and includes the browser metric parser.
-- Vercel configuration JSON parsed successfully. No deployment was performed.
+- Vercel configuration JSON parsed successfully. No Production deployment was performed.
+- Vercel Preview deployment `dpl_D8cT9Q7NkeMSXJuasmfuWRRL8GvC` built from `b75261d3bc7cac80f42142732830284cf105f167` and reached **READY**. The page returned HTTP 200 with `X-Robots-Tag: noindex, nofollow, noarchive` and `Cache-Control: no-store`.
+- An unauthenticated dashboard API request returned HTTP 401 with `Cache-Control: private, no-store`. The authenticated live-data response was not manually exercised because the Preview admin credential is intentionally not displayed in the report.
 - No real payment, Search Console mutation, analytics event write, or Production operation was performed.
 
 ## Deployment and rollback
 
-1. Review this branch and run the documented checks.
-2. Deploy only to the isolated Preview environment and keep `GROWTH_INTELLIGENCE_ENABLED=false` until its branch-specific admin credential is configured. The dashboard remains demo-only until an administrator signs in.
-3. Never add the feature flag or admin credential to Production without explicit approval.
-4. Roll back by setting `GROWTH_INTELLIGENCE_ENABLED=false` or reverting the Phase G branch. No data migration or stored CSV cleanup is needed.
+1. Preview link: https://bgm-digital-solutions-sl4g-git-preview-phase-g-babatunde1.vercel.app/growth-intelligence.html
+2. Vercel SSO protects the Preview deployment. Choose **View demo** to inspect synthetic metrics; use the existing Preview BGM admin key to request live catalogue/order summaries.
+3. Production has not been changed. Never add the feature flag or admin credential to Production without separate explicit approval.
+4. Roll back by setting `GROWTH_INTELLIGENCE_ENABLED=false` for the `preview-phase-g` branch or reverting the Phase G branch. No data migration or stored CSV cleanup is needed.
 
 ## Known limitations
 
